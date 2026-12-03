@@ -1,4 +1,4 @@
-let examState = JSON.parse(localStorage.getItem("math_exams_v7")) || {
+let examState = JSON.parse(localStorage.getItem("math_exams_v8")) || {
   exams: DEFAULT_EXAMS,
   currentExamId: "de-bai-11",
   submissions: []
@@ -6,7 +6,7 @@ let examState = JSON.parse(localStorage.getItem("math_exams_v7")) || {
 let showAllSolutionsMode = false;
 
 function saveExamState() {
-  localStorage.setItem("math_exams_v7", JSON.stringify(examState));
+  localStorage.setItem("math_exams_v8", JSON.stringify(examState));
 }
 
 function getCurrentExam() {

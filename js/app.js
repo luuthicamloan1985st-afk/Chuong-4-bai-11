@@ -1,5 +1,5 @@
 // State (v7 storage key for full bilingual structure + bilingual quiz options + genuine .docx export)
-let appState = JSON.parse(localStorage.getItem("math_edu_portal_v29")) || DEFAULT_DATA;
+let appState = JSON.parse(localStorage.getItem("math_edu_portal_v30")) || DEFAULT_DATA;
 let currentGrade = 10;
 let currentLessonId = "bai-11";
 let uiLang = "vi";
@@ -20,7 +20,7 @@ function getLesson() {
 }
 
 function saveAllChanges() {
-  localStorage.setItem("math_edu_portal_v29", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v30", JSON.stringify(appState));
   if (!isEditMode) renderMath();
   showToast("Đã lưu toàn bộ nội dung giáo án (Việt & Anh) vào trình duyệt!");
 }
@@ -207,7 +207,7 @@ function toggleDigitalCompBox(show) {
 function updateLessonField(field, value) {
   const lesson = getLesson();
   lesson[field] = value;
-  localStorage.setItem("math_edu_portal_v29", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v30", JSON.stringify(appState));
 }
 
 function toggleEditMode() {
@@ -604,11 +604,20 @@ const CUSTOM_PPT_SLIDES = {
       "speakEn": "Lesson 11: The Dot Product of Two Vectors. Chapter 4: Vectors."
     },
     {
-      "tag": "MỞ ĐẦU · WARM-UP",
-      "title": "Mở đầu",
-      "subtitle": "Warm-up",
-      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n    <div class=\"space-y-2\">\n      <p>&bull; Trong các bài học trước, ta đã dùng vectơ để biểu diễn các đại lượng lực, vận tốc và dùng phép toán vectơ để tính hợp lực và tổng hợp vận tốc.</p>\n      <p>&bull; Bài học này tiếp tục xây dựng khái niệm <strong>tích vô hướng giữa hai vectơ</strong> – đối tượng toán học còn được dùng để định nghĩa khái niệm công sinh bởi một lực trong Vật lí.</p>\n    </div>\n    <hr class=\"border-sky-200\"/>\n    <div class=\"space-y-2 text-sky-700 italic\">\n      <p>&bull; In previous lessons, we used vectors to represent force and velocity, and vector operations to calculate resultant forces and velocities.</p>\n      <p>&bull; This lesson introduces the <strong>dot product of two vectors</strong>—a mathematical concept also used to define the work done by a force in Physics.</p>\n    </div>\n  </div>\n  <div class=\"md:col-span-5 flex flex-col items-center\">\n    <img src=\"assets/bai11-hinh-5.png\" alt=\"Công sinh bởi lực F\" class=\"max-h-56 w-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\"/>\n  </div>\n</div>",
-      "speakEn": "In previous lessons, we used vectors to represent force and velocity. This lesson introduces the dot product of two vectors, which is also used to define work done by a force in Physics."
+      "tag": "MỞ ĐẦU · TÌNH HUỐNG KÉO VALI",
+      "title": "Mở đầu: Kéo chiếc vali",
+      "subtitle": "Warm-up: Pulling a suitcase",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p>Minh kéo chiếc vali bằng lực không đổi $|\\overrightarrow{F}| = 50$ N đi thẳng $10$ m trên sàn nằm ngang. Dây kéo hợp với hướng đi một góc $\\varphi$.</p><p>① $\\varphi = 0^\\circ$ (kéo song song sàn) &nbsp; ② $\\varphi = 60^\\circ$ &nbsp; ③ $\\varphi = 90^\\circ$ (kéo thẳng lên)</p><p><strong>Dự đoán nhanh (cặp đôi, 30 giây):</strong> cách nào giúp vali tiến nhiều nhất? Cách ③ có giúp vali tiến lên không?</p><hr class=\"border-sky-200\"/><p class=\"text-sky-700 italic\">Minh pulls a suitcase with a constant force of $50$ N along a straight $10$ m path. The handle makes angle $\\varphi$ with the direction of motion. Predict: which way is most effective? Does pulling straight up ($\\varphi = 90^\\circ$) move it forward?</p>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n<p>Công $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{OM}| \\cdot \\cos\\varphi$:</p><p>① $A = 50 \\cdot 10 \\cdot \\cos 0^\\circ = 500$ J &nbsp; ② $A = 50 \\cdot 10 \\cdot \\cos 60^\\circ = 250$ J &nbsp; ③ $A = 50 \\cdot 10 \\cdot \\cos 90^\\circ = 0$ J</p><p>Góc càng nhỏ, công càng lớn; lực vuông góc với hướng chuyển động không sinh công.</p>\n</div>",
+      "speakEn": "Warm-up. Minh pulls a suitcase with a constant force of 50 newtons along a straight path of 10 meters. Predict which angle, 0, 60 or 90 degrees, is most effective."
+    },
+    {
+      "tag": "MỞ ĐẦU · CÂU HỎI CỦA SGK",
+      "title": "Mở đầu: Biểu thức này gọi là gì?",
+      "subtitle": "Warm-up: What is this expression called?",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p>Trong Vật lí, nếu lực $\\overrightarrow{F}$ không đổi tác động vào một vật tại điểm $O$ và làm vật di chuyển một quãng đường $s = OM$ thì công của lực là $$A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{OM}| \\cdot \\cos\\varphi$$ ($\\varphi$ là góc giữa $\\overrightarrow{OM}$ và $\\overrightarrow{F}$; công $A$ tính bằng Jun).</p><p><strong>Trong toán học, giá trị của biểu thức trên (không kể đơn vị đo) được gọi là gì?</strong></p><hr class=\"border-sky-200\"/><p class=\"text-sky-700 italic\">In Physics, the work done by a constant force $\\overrightarrow{F}$ moving an object from $O$ to $M$ is $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{OM}| \\cdot \\cos\\varphi$. In Mathematics, what is this value (without units) called?</p>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n<p>Đó là <strong>tích vô hướng</strong> của hai vectơ $\\overrightarrow{F}$ và $\\overrightarrow{OM}$. Bài học hôm nay: <em>Tích vô hướng của hai vectơ</em>.</p><p class=\"text-sky-700 italic\">It is called the dot product (scalar product) of the two vectors.</p>\n</div>",
+      "speakEn": "In Mathematics, this value is called the dot product, or scalar product, of the two vectors F and OM."
     },
     {
       "tag": "1. GÓC GIỮA HAI VECTƠ · HOẠT ĐỘNG 1",
@@ -679,6 +688,22 @@ const CUSTOM_PPT_SLIDES = {
       "speakEn": "Practice 2: Given triangle ABC with sides a, b, and c. Express the dot product of AB and AC in terms of a, b, and c."
     },
     {
+      "tag": "2. DOT PRODUCT · QUICK CHECK 1/2",
+      "title": "Quick Check (1/2)",
+      "subtitle": "Choose the correct answer",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p><strong>1.</strong> Two nonzero vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$ have $|\\overrightarrow{u}| = 3$, $|\\overrightarrow{v}| = 4$ and $(\\overrightarrow{u}, \\overrightarrow{v}) = 60^\\circ$. What is $\\overrightarrow{u} \\cdot \\overrightarrow{v}$?</p>\n<p class=\"pl-4\"><strong>A.</strong> $12$ &nbsp;&nbsp; <strong>B.</strong> $6$ &nbsp;&nbsp; <strong>C.</strong> $6\\sqrt{3}$ &nbsp;&nbsp; <strong>D.</strong> $7$</p><hr class=\"border-sky-200\"/><p><strong>2.</strong> Which statement is TRUE for two nonzero vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$?</p>\n<p class=\"pl-4\"><strong>A.</strong> $\\overrightarrow{u} \\cdot \\overrightarrow{v}$ is a vector &nbsp;&nbsp; <strong>B.</strong> $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$ if and only if $\\overrightarrow{u} \\perp \\overrightarrow{v}$ &nbsp;&nbsp; <strong>C.</strong> $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}||\\overrightarrow{v}|\\sin(\\overrightarrow{u}, \\overrightarrow{v})$ &nbsp;&nbsp; <strong>D.</strong> $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}||\\overrightarrow{v}|$ always</p>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n<p><strong>1 – B.</strong> $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 3 \\cdot 4 \\cdot \\cos 60^\\circ = 6$.</p><p><strong>2 – B.</strong> The dot product is a number, and it equals $0$ exactly when $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = 0$, i.e. the vectors are perpendicular.</p>\n</div>",
+      "speakEn": "Quick check one. Question one: the magnitudes are 3 and 4, and the angle is 60 degrees. What is the dot product? Question two: which statement is true?"
+    },
+    {
+      "tag": "2. DOT PRODUCT · QUICK CHECK 2/2",
+      "title": "Quick Check (2/2)",
+      "subtitle": "Choose the correct answer",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p><strong>3.</strong> $ABC$ is an equilateral triangle with side $2$. What is $\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$?</p>\n<p class=\"pl-4\"><strong>A.</strong> $4$ &nbsp;&nbsp; <strong>B.</strong> $2$ &nbsp;&nbsp; <strong>C.</strong> $-2$ &nbsp;&nbsp; <strong>D.</strong> $0$</p><hr class=\"border-sky-200\"/><p><strong>4.</strong> In triangle $ABC$, $AB = 3$, $AC = 4$ and $BC = 5$. What is $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$?</p>\n<p class=\"pl-4\"><strong>A.</strong> $0$ &nbsp;&nbsp; <strong>B.</strong> $6$ &nbsp;&nbsp; <strong>C.</strong> $12$ &nbsp;&nbsp; <strong>D.</strong> $5$</p>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n<p><strong>3 – C.</strong> $(\\overrightarrow{AB}, \\overrightarrow{BC}) = 120^\\circ$, so $\\overrightarrow{AB} \\cdot \\overrightarrow{BC} = 2 \\cdot 2 \\cdot \\cos 120^\\circ = -2$.</p><p><strong>4 – A.</strong> By Practice 2, $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\dfrac{AB^2 + AC^2 - BC^2}{2} = \\dfrac{9 + 16 - 25}{2} = 0$ (a 3-4-5 right triangle).</p>\n</div>",
+      "speakEn": "Quick check two. Question three: an equilateral triangle with side 2. Find AB dot BC. Question four: a triangle with sides 3, 4 and 5. Find AB dot AC."
+    },
+    {
       "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · HOẠT ĐỘNG 2",
       "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng – Hoạt động 2",
       "subtitle": "3. Coordinate Expression and Properties of the Dot Product – Activity 2",
@@ -713,9 +738,9 @@ const CUSTOM_PPT_SLIDES = {
       "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · LUYỆN TẬP 3",
       "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng – Luyện tập 3",
       "subtitle": "3. Coordinate Expression and Properties of the Dot Product – Practice 3",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <p>Tính tích vô hướng giữa hai vectơ $\\overrightarrow{u} = (0; -5)$ và $\\overrightarrow{v} = (3; 1)$.</p>\n  <hr class=\"border-sky-200\"/>\n  <p class=\"text-sky-700 italic\">Compute the dot product of the two vectors $\\overrightarrow{u} = (0; -5)$ and $\\overrightarrow{v} = (3; 1)$.</p>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p>Ta có: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0 \\cdot 3 + (-5) \\cdot 1 = -5$.</p>\n</div>",
-      "speakEn": "Practice 3: Compute the dot product of the two vectors u equals 0, negative 5 and v equals 3, 1."
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <p>Tính tích vô hướng và góc giữa hai vectơ $\\overrightarrow{u} = (0; -5)$ và $\\overrightarrow{v} = (3; 1)$.</p>\n  <hr class=\"border-sky-200\"/>\n  <p class=\"text-sky-700 italic\">Compute the dot product and the angle between the two vectors $\\overrightarrow{u} = (0; -5)$ and $\\overrightarrow{v} = (3; 1)$.</p>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p>Ta có: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0 \\cdot 3 + (-5) \\cdot 1 = -5$.</p>\n  <p>$|\\overrightarrow{u}| = 5$, $|\\overrightarrow{v}| = \\sqrt{10}$ nên $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\dfrac{-5}{5\\sqrt{10}} = -\\dfrac{1}{\\sqrt{10}} \\Rightarrow (\\overrightarrow{u}, \\overrightarrow{v}) \\approx 108{,}4^\\circ$.</p>\n</div>",
+      "speakEn": "Practice 3: Compute the dot product and the angle between the two vectors u equals 0, negative 5 and v equals 3, 1."
     },
     {
       "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · HOẠT ĐỘNG 4",
@@ -731,6 +756,14 @@ const CUSTOM_PPT_SLIDES = {
       "subtitle": "3. Coordinate Expression and Properties of the Dot Product",
       "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-blue-50 border-l-4 border-blue-700 p-4 rounded-r-xl space-y-2\">\n    <div class=\"space-y-1\">\n      <p>Với ba vectơ $\\overrightarrow{u}, \\overrightarrow{v}, \\overrightarrow{w}$ bất kì và mọi số thực $k$, ta có:</p>\n      <p>&bull; $\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\overrightarrow{v} \\cdot \\overrightarrow{u}$ &nbsp; <em>(tính chất giao hoán)</em></p>\n      <p>&bull; $\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w}) = \\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$ &nbsp; <em>(tính chất phân phối)</em></p>\n      <p>&bull; $(k\\overrightarrow{u}) \\cdot \\overrightarrow{v} = k(\\overrightarrow{u} \\cdot \\overrightarrow{v}) = \\overrightarrow{u} \\cdot (k\\overrightarrow{v})$.</p>\n    </div>\n    <hr class=\"border-blue-200\"/>\n    <div class=\"space-y-1 text-sky-700 italic\">\n      <p>For any three vectors $\\overrightarrow{u}, \\overrightarrow{v}, \\overrightarrow{w}$ and any real number $k$:</p>\n      <p>&bull; $\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\overrightarrow{v} \\cdot \\overrightarrow{u}$ &nbsp; (commutative property)</p>\n      <p>&bull; $\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w}) = \\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$ &nbsp; (distributive property)</p>\n      <p>&bull; $(k\\overrightarrow{u}) \\cdot \\overrightarrow{v} = k(\\overrightarrow{u} \\cdot \\overrightarrow{v}) = \\overrightarrow{u} \\cdot (k\\overrightarrow{v})$.</p>\n    </div>\n  </div>\n  <div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-1.5\">\n    <div class=\"font-extrabold text-amber-950\">Chú ý / Note:</div>\n    <p>&bull; $(\\overrightarrow{u} + \\overrightarrow{v})^2 = \\overrightarrow{u}^2 + 2\\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{v}^2$</p>\n    <p>&bull; $(\\overrightarrow{u} - \\overrightarrow{v})^2 = \\overrightarrow{u}^2 - 2\\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{v}^2$</p>\n    <p>&bull; $(\\overrightarrow{u} + \\overrightarrow{v})(\\overrightarrow{u} - \\overrightarrow{v}) = \\overrightarrow{u}^2 - \\overrightarrow{v}^2$.</p>\n  </div>\n</div>",
       "speakEn": "Properties of the dot product: Commutative property, distributive property, and scalar associativity."
+    },
+    {
+      "tag": "3. PROPERTIES · TEAM CHALLENGE (GROUPS OF 4)",
+      "title": "Team Challenge: The Vector Detectives",
+      "subtitle": "Groups of 4 · English only · 8 minutes",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p><strong>Given:</strong> $|\\overrightarrow{u}| = 2$, $|\\overrightarrow{v}| = 3$ and $(\\overrightarrow{u}, \\overrightarrow{v}) = 60^\\circ$. Use $(\\overrightarrow{u} \\pm \\overrightarrow{v})^2 = \\overrightarrow{u}^2 \\pm 2\\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{v}^2$.</p><p><strong>Student 1:</strong> find $\\overrightarrow{u} \\cdot \\overrightarrow{v}$ and tell your team first. &nbsp; <strong>Student 2:</strong> find $|\\overrightarrow{u} + \\overrightarrow{v}|^2$. &nbsp; <strong>Student 3:</strong> find $|\\overrightarrow{u} - \\overrightarrow{v}|^2$. &nbsp; <strong>Student 4:</strong> find $(\\overrightarrow{u} + \\overrightarrow{v}) \\cdot (\\overrightarrow{u} - \\overrightarrow{v})$.</p><p><strong>Team check:</strong> verify that $|\\overrightarrow{u} + \\overrightarrow{v}|^2 + |\\overrightarrow{u} - \\overrightarrow{v}|^2 = 2(|\\overrightarrow{u}|^2 + |\\overrightarrow{v}|^2)$.</p><p><strong>Rules:</strong> 1) Work alone for 3 minutes. 2) Share answers round-robin, one voice at a time. 3) The team writes ONE answer sheet. 4) Your reporter explains in English: <em>\"First, we found ... because ... Therefore ...\"</em></p>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n<p><strong>S1:</strong> $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 2 \\cdot 3 \\cdot \\cos 60^\\circ = 3$.</p><p><strong>S2:</strong> $|\\overrightarrow{u} + \\overrightarrow{v}|^2 = 4 + 2 \\cdot 3 + 9 = 19$. &nbsp; <strong>S3:</strong> $|\\overrightarrow{u} - \\overrightarrow{v}|^2 = 4 - 6 + 9 = 7$.</p><p><strong>S4:</strong> $(\\overrightarrow{u} + \\overrightarrow{v}) \\cdot (\\overrightarrow{u} - \\overrightarrow{v}) = \\overrightarrow{u}^2 - \\overrightarrow{v}^2 = 4 - 9 = -5$.</p><p><strong>Team check:</strong> $19 + 7 = 26 = 2(4 + 9)$ ✓</p>\n</div>",
+      "speakEn": "Team challenge for groups of four. Given the magnitudes 2 and 3, and an angle of 60 degrees. Each student finds one result, then the team checks that the sum of the two squared magnitudes equals twice the sum of the squares."
     },
     {
       "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · VÍ DỤ 4",
@@ -753,7 +786,7 @@ const CUSTOM_PPT_SLIDES = {
       "title": "3. Biểu thức tọa độ và tính chất của tích vô hướng – Luyện tập 4",
       "subtitle": "3. Coordinate Expression and Properties of the Dot Product – Practice 4",
       "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-2.5 text-lg md:text-2xl\">\n    <div class=\"space-y-1.5\">\n      <p>Cho tam giác $ABC$ với $A(-1; 2)$, $B(8; -1)$, $C(8; 8)$. Gọi $H$ là trực tâm của tam giác.</p>\n      <p><strong>a.</strong> Chứng minh rằng $\\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0$ và $\\overrightarrow{BH} \\cdot \\overrightarrow{CA} = 0$.</p>\n      <p><strong>b.</strong> Tìm tọa độ của $H$.</p>\n      <p><strong>c.</strong> Giải tam giác $ABC$.</p>\n    </div>\n    <hr class=\"border-sky-200\"/>\n    <div class=\"space-y-1.5 text-sky-700 italic\">\n      <p>Given triangle $ABC$ with $A(-1; 2)$, $B(8; -1)$, and $C(8; 8)$. Let $H$ be the orthocenter of $\\triangle ABC$.</p>\n      <p><strong>a.</strong> Prove that $\\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0$ and $\\overrightarrow{BH} \\cdot \\overrightarrow{CA} = 0$.</p>\n      <p><strong>b.</strong> Find the coordinates of $H$.</p>\n      <p><strong>c.</strong> Solve triangle $ABC$.</p>\n    </div>\n  </div>\n  <div class=\"md:col-span-5\"><svg viewBox=\"0 0 300 210\" class=\"max-h-48 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <polygon points=\"115,30 45,175 255,175\" fill=\"#f0fdf4\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n  <line x1=\"115\" y1=\"30\" x2=\"115\" y2=\"175\" stroke=\"#0284c7\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"45\" y1=\"175\" x2=\"180\" y2=\"98\" stroke=\"#0284c7\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"115\" cy=\"135\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"122\" y=\"133\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">H</text>\n  <text x=\"110\" y=\"22\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text>\n  <text x=\"30\" y=\"186\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">B</text>\n  <text x=\"260\" y=\"186\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">C</text>\n</svg></div>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> Vì $H$ là trực tâm $\\triangle ABC$ nên $AH \\perp BC \\Rightarrow \\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0$ và $BH \\perp CA \\Rightarrow \\overrightarrow{BH} \\cdot \\overrightarrow{CA} = 0$.</p>\n  <p><strong>b.</strong> Gọi $H(x; y)$. Ta có $\\overrightarrow{AH} = (x+1; y-2)$, $\\overrightarrow{BC} = (0; 9)$, $\\overrightarrow{BH} = (x-8; y+1)$, $\\overrightarrow{CA} = (-9; -6)$.</p>\n  <p>Giải hệ $\\begin{cases} 9(y - 2) = 0 \\\\ -9(x - 8) - 6(y + 1) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} y = 2 \\\\ x = 6 \\end{cases}$. Vậy $H(6; 2)$.</p>\n  <p><strong>c.</strong> $AB = 3\\sqrt{10}$, $AC = 3\\sqrt{13}$, $BC = 9$; $\\cos A = \\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{AB\\cdot AC} = \\dfrac{99}{9\\sqrt{130}} \\Rightarrow \\widehat{BAC} \\approx 52^\\circ 13'$; tương tự $\\widehat{ABC} \\approx 71^\\circ 57'$, $\\widehat{ACB} \\approx 56^\\circ 30'$.</p>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p><strong>a.</strong> Vì $H$ là trực tâm $\\triangle ABC$ nên $AH \\perp BC \\Rightarrow \\overrightarrow{AH} \\cdot \\overrightarrow{BC} = 0$ và $BH \\perp CA \\Rightarrow \\overrightarrow{BH} \\cdot \\overrightarrow{CA} = 0$.</p>\n  <p><strong>b.</strong> Gọi $H(x; y)$. Ta có $\\overrightarrow{AH} = (x+1; y-2)$, $\\overrightarrow{BC} = (0; 9)$, $\\overrightarrow{BH} = (x-8; y+1)$, $\\overrightarrow{CA} = (-9; -6)$.</p>\n  <p>Giải hệ $\\begin{cases} 9(y - 2) = 0 \\\\ -9(x - 8) - 6(y + 1) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} y = 2 \\\\ x = 6 \\end{cases}$. Vậy $H(6; 2)$.</p>\n  <p><strong>c.</strong> $AB = 3\\sqrt{10}$, $AC = 3\\sqrt{13}$, $BC = 9$; $\\cos A = \\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{AB\\cdot AC} = \\dfrac{63}{9\\sqrt{130}} = \\dfrac{7}{\\sqrt{130}} \\Rightarrow \\widehat{BAC} \\approx 52^\\circ 8'$; tương tự $\\widehat{ABC} \\approx 71^\\circ 34'$, $\\widehat{ACB} \\approx 56^\\circ 19'$.</p>\n</div>",
       "speakEn": "Practice 4: Given triangle ABC with vertices A, B, and C, and orthocenter H. Prove perpendicularity conditions, find the coordinates of H, and solve triangle ABC."
     },
     {
