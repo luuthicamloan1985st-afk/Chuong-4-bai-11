@@ -1,0 +1,48 @@
+const COMPETENCY_CODES = [
+  { code: "1.1.NC1a", label: "Duyệt, tìm kiếm và lọc dữ liệu, thông tin và nội dung số" },
+  { code: "1.1.NC1b", label: "Áp dụng kỹ thuật tìm kiếm để lấy dữ liệu trong môi trường số" },
+  { code: "2.1.NC1a", label: "Sử dụng nhiều công nghệ số để tương tác trong lớp học" },
+  { code: "2.4.NC1a", label: "Hợp tác thông qua công nghệ số" },
+  { code: "5.2.NC1b", label: "Áp dụng công cụ số (GeoGebra) để giải quyết vấn đề toán học" },
+  { code: "5.3.NC1a", label: "Sử dụng sáng tạo công nghệ số" },
+  { code: "6.2.NC1a", label: "Lựa chọn và sử dụng công cụ AI phù hợp nâng cao hiệu suất" }
+];
+
+const IPA_HELPER_DICT = {
+  "vector": "/ˈvektər/",
+  "scalar": "/ˈskeɪlər/",
+  "scalar multiplication": "/ˈskeɪlər ˌmʌltɪplɪˈkeɪʃn/",
+  "collinear": "/kəˈlɪniər/",
+  "collinear vectors": "/kəˈlɪniər ˈvektərz/",
+  "same direction": "/seɪm dəˈrekʃn/",
+  "opposite direction": "/ˈɒpəzɪt dəˈrekʃn/",
+  "magnitude": "/ˈmæɡnɪtjuːd/",
+  "midpoint": "/ˈmɪdpɔɪnt/",
+  "centroid": "/ˈsentrɔɪd/",
+  "coordinate": "/kəʊˈɔːdɪnət/",
+  "coordinate plane": "/kəʊˈɔːdɪnət pleɪn/",
+  "origin": "/ˈɒrɪdʒɪn/",
+  "unit vector": "/ˈjuːnɪt ˈvektər/",
+  "proposition": "/ˌprɒpəˈzɪʃn/",
+  "set": "/set/",
+  "inequality": "/ˌɪnɪˈkwɒləti/",
+  "quadratic function": "/kwɒˈdrætɪk ˈfʌŋkʃn/",
+  "parabola": "/pəˈræbələ/",
+  "vertex": "/ˈvɜːteks/",
+  "axis of symmetry": "/ˈæksɪs əv ˈsɪmətri/",
+  "dot product": "/dɒt ˈprɒdʌkt/",
+  "angle between two vectors": "/ˈæŋɡl bɪˈtwiːn tuː ˈvektərz/",
+  "perpendicular": "/ˌpɜːpənˈdɪkjələr/",
+  "orthogonal": "/ɔːˈθɒɡənl/",
+  "scalar square": "/ˈskeɪlər skweər/",
+  "work done by a force": "/wɜːk dʌn baɪ ə fɔːs/",
+  "force": "/fɔːs/",
+  "displacement": "/dɪsˈpleɪsmənt/",
+  "coordinate expression": "/kəʊˈɔːdɪnət ɪkˈspreʃn/",
+  "commutative property": "/kəˈmjuːtətɪv ˈprɒpəti/",
+  "distributive property": "/dɪˈstrɪbjətɪv ˈprɒpəti/",
+  "orthocenter": "/ˈɔːθəʊˌsentər/",
+  "law of cosines": "/lɔː əv ˈkəʊsaɪnz/",
+  "projection": "/prəˈdʒekʃn/"
+};
+

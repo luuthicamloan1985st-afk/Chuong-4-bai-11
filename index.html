@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIÁO ÁN TOÁN THPT - HIGH-SCHOOL MATHS LESSON PLANNER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <!-- JSZip for generating genuine native Microsoft Word (.docx) files in browser -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <meta name="description" content="Giáo án Toán 10 – Bài 11: Tích vô hướng của hai vectơ (song ngữ Việt – Anh)." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%2790%27 font-size=%2790%27%3E%CE%A3%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER BAR -->
+  <header class="navy-header text-white px-4 py-3 shadow-md no-print">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-xl flex items-center justify-center shadow">
+          &Sigma;
+        </div>
+        <div>
+          <h1 id="app-main-title" class="text-lg md:text-xl font-extrabold tracking-wide text-amber-400 leading-tight">
+            GIÁO ÁN TOÁN THPT
+          </h1>
+          <p id="app-sub-title" class="text-xs text-slate-200">
+            2026–2027 &middot; Tích hợp năng lực số &middot; Song ngữ Việt – Anh
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span class="hidden sm:inline-flex items-center gap-1.5 bg-blue-900/70 border border-blue-400/30 text-emerald-300 text-xs font-semibold px-3 py-1.5 rounded-full">
+          <span>&#10003;</span> <span id="badge-interactive">Học liệu tương tác số</span>
+        </span>
+        <div class="bg-blue-950/80 p-1 rounded-full border border-blue-400/30 flex items-center text-xs font-bold" title="Chuyển đổi toàn bộ giáo án giữa Tiếng Việt và Tiếng Anh">
+          <button id="btn-lang-vi" onclick="setUILang('vi')" class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 transition">
+            Tiếng Việt
+          </button>
+          <button id="btn-lang-en" onclick="setUILang('en')" class="px-3 py-1 rounded-full text-slate-200 hover:text-white transition">
+            English
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="max-w-[1440px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-3 md:p-4">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside id="teacher-sidebar" class="lg:col-span-3 bg-white rounded-xl shadow-sm border border-slate-200 p-3 flex flex-col gap-3 no-print h-fit lg:sticky lg:top-3">
+      <div class="relative">
+        <input id="search-lesson" type="text" oninput="renderSidebar()" placeholder="Tìm bài học / Search lesson..."
+          class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+
+      <!-- Grade Selector -->
+      <div class="grid grid-cols-3 gap-1.5">
+        <button onclick="selectGrade(10)" id="grade-btn-10" class="py-1.5 text-xs font-bold rounded-lg pill-active transition">Lớp 10</button>
+        <button onclick="selectGrade(11)" id="grade-btn-11" class="py-1.5 text-xs font-bold rounded-lg pill-inactive transition">Lớp 11</button>
+        <button onclick="selectGrade(12)" id="grade-btn-12" class="py-1.5 text-xs font-bold rounded-lg pill-inactive transition">Lớp 12</button>
+      </div>
+
+      <!-- Chapter & Lesson Tree -->
+      <div id="sidebar-tree" class="space-y-3 max-h-[68vh] overflow-y-auto custom-scroll pr-1"></div>
+
+      <button onclick="openAddLessonModal()" class="w-full py-2 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition flex items-center justify-center gap-1">
+        <span>+</span> <span id="btn-add-lesson-txt">Thêm bài học mới</span>
+      </button>
+    </aside>
+
+    <!-- RIGHT CONTENT AREA -->
+    <main id="workspace-main" class="lg:col-span-9 flex flex-col gap-3 print-full">
+      
+      <!-- Voice status & Main Navigation Tabs -->
+      <div id="teacher-top-tabs" class="bg-white rounded-xl shadow-sm border border-slate-200 px-4 pt-2.5 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 text-xs text-slate-600">
+          <div class="flex items-center gap-2">
+            <span>&#127911;</span>
+            <span id="voice-status-label">Giọng đọc chuẩn đang dùng:</span>
+            <strong id="active-voice-name" class="text-blue-900">English Native TTS (Web Speech)</strong>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-toggle-edit" onclick="toggleEditMode()" class="inline-flex items-center gap-1.5 cursor-pointer bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-950 px-3 py-1.5 rounded-lg font-bold shadow-xs transition">
+              <span>&#9998;</span> <span id="lbl-edit-mode">Bật chế độ chỉnh sửa trực tiếp (Việt &amp; Anh)</span>
+            </button>
+            <button onclick="openAssignTab()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg font-bold shadow-xs transition">
+              &#128228; Giao bài tập
+            </button>
+            <button onclick="saveAllChanges()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-bold shadow-xs transition">
+              &#128190; Lưu thay đổi
+            </button>
+          </div>
+        </div>
+
+        <!-- Edit Mode Banner -->
+        <div id="edit-mode-banner" class="hidden bg-blue-600 text-white text-xs px-3 py-2 rounded-lg mt-2 flex items-center justify-between">
+          <span>&#9998; <strong>ĐANG BẬT CHẾ ĐỘ CHỈNH SỬA TRỰC TIẾP:</strong> Nhấp vào bất kỳ đoạn văn, bảng hoạt động hoặc tiêu đề nào (cả Tiếng Việt &amp; Tiếng Anh) để gõ sửa, sau đó bấm <strong>"Lưu thay đổi"</strong>.</span>
+          <button onclick="toggleEditMode()" class="bg-white text-blue-900 font-bold px-2.5 py-0.5 rounded ml-2 shrink-0">Hoàn tất sửa</button>
+        </div>
+
+        <!-- 6 Main Tabs -->
+        <nav class="flex items-center gap-1 md:gap-4 overflow-x-auto pt-1 text-sm font-medium text-slate-600">
+          <button onclick="switchMainTab('lesson')" id="tab-lesson" class="tab-active py-2.5 px-2 whitespace-nowrap flex items-center gap-1.5">
+            <span>&#128214;</span> <span data-i18n="tab_lesson">Giáo án</span>
+          </button>
+          <button onclick="switchMainTab('worksheet')" id="tab-worksheet" class="py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5">
+            <span>&#128221;</span> <span data-i18n="tab_worksheet">Phiếu học tập &amp; Bài tập</span>
+          </button>
+          <button onclick="switchMainTab('slides')" id="tab-slides" class="py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5">
+            <span>&#128253;</span> <span data-i18n="tab_slides">Trình chiếu &amp; Trò chơi</span>
+          </button>
+          <button onclick="switchMainTab('video')" id="tab-video" class="py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5">
+            <span>&#127916;</span> <span data-i18n="tab_video">Video tình huống</span>
+          </button>
+          <button onclick="switchMainTab('english')" id="tab-english" class="py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5">
+            <span class="text-xs font-extrabold text-blue-800">GB</span> <span data-i18n="tab_english">Tiếng Anh Toán</span>
+          </button>
+          <button onclick="switchMainTab('figures')" id="tab-figures" class="py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5">
+            <span>&#128208;</span> <span data-i18n="tab_figures">Thư viện hình</span>
+          </button>
+          <button onclick="switchMainTab('assignment')" id="tab-assignment" class="py-2.5 px-2 whitespace-nowrap hover:text-blue-900 flex items-center gap-1.5">
+            <span>&#128228;</span> <span data-i18n="tab_assignment">Giao bài tập</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- TAB 1: GIÁO ÁN (BILINGUAL LESSON PLAN) -->
+      <section id="panel-lesson" class="space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="lesson-breadcrumb" class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-md">
+                Lớp 10 &middot; Chương IV
+              </span>
+              <h2 id="lesson-heading" class="text-xl md:text-2xl font-extrabold text-slate-900">
+                Bài 9. Tích của một vectơ với một số
+              </h2>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-100 px-3 py-1 rounded-lg">
+              <span class="text-xs font-bold text-slate-600" data-i18n="periods_lbl">Số tiết</span>
+              <span id="lesson-periods" class="bg-blue-900 text-white text-xs font-extrabold px-2.5 py-0.5 rounded">2</span>
+            </div>
+          </div>
+
+          <!-- Digital competence toggle + Bilingual Display Mode -->
+          <div class="flex flex-wrap items-center gap-4 pt-2 border-t border-slate-100 no-print">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="chk-digital-comp" checked onchange="toggleDigitalCompBox(this.checked)" class="w-4 h-4 accent-amber-500" />
+              <span class="text-sm font-bold text-slate-800" data-i18n="dig_comp_lbl">Tích hợp năng lực số</span>
+            </label>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold text-blue-800">GB</span>
+              <span class="text-sm font-bold text-slate-700">Chế độ hiển thị &amp; xuất giáo án:</span>
+              <select id="lesson-plan-lang-mode" onchange="setPlanDisplayMode(this.value)" class="text-sm font-bold border border-blue-300 bg-blue-50 text-blue-950 rounded-lg px-2.5 py-1">
+                <option value="bilingual" selected>Song ngữ Việt – Anh (Bilingual)</option>
+                <option value="vi">Giáo án Tiếng Việt (100% Tiếng Việt)</option>
+                <option value="en">English Lesson Plan (100% English)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Digital Competence Selector Box -->
+          <div id="digital-comp-box" class="bg-amber-50/50 border border-amber-200/80 rounded-xl p-3.5 space-y-3 no-print">
+            <p class="text-xs font-bold text-amber-900">Chọn mã chỉ báo năng lực số (TT 02/2025/TT-BGDĐT):</p>
+            <div id="competency-pills" class="flex flex-wrap gap-1.5 text-xs"></div>
+            <div>
+              <label class="block text-xs font-bold text-amber-900 mb-1">Nội dung tích hợp (sửa được):</label>
+              <textarea id="digital-comp-text" rows="2" onchange="updateLessonField('digitalIntegration', this.value)"
+                class="w-full text-xs md:text-sm p-2.5 rounded-lg border border-amber-300 bg-white focus:outline-none focus:border-blue-600"></textarea>
+            </div>
+          </div>
+
+          <!-- Action Export Buttons -->
+          <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+            <button onclick="exportLessonDocx()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
+              <span>&#128196;</span> <span data-i18n="export_docx">Xuất giáo án Word (.docx)</span>
+            </button>
+            <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition">
+              <span>&#128424;</span> <span data-i18n="print_pdf">In / Lưu PDF</span>
+            </button>
+            <button onclick="switchMainTab('slides')" class="bg-purple-600 hover:bg-purple-700 text-white text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
+              <span>&#9654;</span> <span data-i18n="present_now">Trình chiếu ngay</span>
+            </button>
+            <button onclick="exportSlidesHTML()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs md:text-sm font-bold px-3.5 py-2 rounded-lg shadow-sm flex items-center gap-1.5 transition">
+              <span>&#128190;</span> <span data-i18n="export_slides">Xuất trình chiếu HTML</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Detailed Bilingual Lesson Plan Body -->
+        <div id="lesson-plan-body" class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 md:p-6 space-y-6 print-full"></div>
+      </section>
+
+      <!-- TAB 2: PHIẾU HỌC TẬP & BÀI TẬP TƯƠNG TÁC -->
+      <section id="panel-worksheet" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-blue-950">Phiếu Học Tập &amp; Luyện Tập Tương Tác (Song ngữ Việt – Anh)</h3>
+              <p class="text-xs text-slate-500">Đầy đủ câu hỏi và 4 phương án trả lời song ngữ Việt – Anh. Học sinh làm bài trực tiếp và chấm điểm tức thì.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button onclick="openAddQuestionModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg">
+                + Thêm câu hỏi bài tập
+              </button>
+              <button onclick="exportWorksheetDocx()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg">
+                &#128196; Xuất phiếu Word (.docx)
+              </button>
+            </div>
+          </div>
+
+          <div id="quiz-container" class="space-y-4"></div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-slate-200 no-print">
+            <button onclick="gradeQuiz()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm px-5 py-2.5 rounded-lg shadow">
+              &#10004; Nộp bài &amp; Chấm điểm ngay
+            </button>
+            <div id="quiz-score-banner" class="text-sm font-extrabold text-blue-900"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TRÌNH CHIẾU & TRÒ CHƠI HỌC TẬP -->
+      <section id="panel-slides" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button onclick="setSlideSubMode('deck')" id="btn-sub-deck" class="px-3.5 py-1.5 rounded-lg text-xs font-bold pill-active">
+              &#128253; Bài giảng trình chiếu
+            </button>
+            <button onclick="setSlideSubMode('game')" id="btn-sub-game" class="px-3.5 py-1.5 rounded-lg text-xs font-bold pill-inactive">
+              &#127918; Trò chơi tương tác trên lớp (Song ngữ)
+            </button>
+          </div>
+          <button onclick="openAddGameQuestionModal()" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+            + Thêm câu hỏi trò chơi
+          </button>
+        </div>
+
+        <div id="slide-deck-view" class="slide-stage-surface text-slate-900 rounded-2xl p-6 md:p-10 min-h-[600px] lg:min-h-[640px] flex flex-col justify-between relative overflow-hidden">
+          <div class="w-full h-2 bg-sky-100 rounded-full overflow-hidden mb-4 border border-sky-200/80">
+            <div id="slide-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-pink-400 to-sky-500 transition-all duration-300" style="width: 8%;"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs md:text-sm text-slate-700">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="slide-counter" class="bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 px-2.5 py-0.5 rounded-full font-extrabold shadow-2xs">Slide 1 / 12</span>
+              <span id="slide-deck-badge" class="bg-white/90 border border-sky-300 text-blue-900 px-2.5 py-0.5 rounded-full font-bold shadow-2xs">Bộ trình chiếu chuẩn SGK</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <label class="inline-flex items-center gap-1 cursor-pointer bg-white/90 hover:bg-white border border-sky-200 px-2 py-0.5 rounded-lg text-slate-800 font-semibold transition shadow-2xs">
+                <input type="checkbox" id="chk-include-vocab-slide" checked onchange="buildSlides()" class="accent-blue-600 w-3 h-3" />
+                <span>Kèm Từ vựng</span>
+              </label>
+              <button onclick="toggleSlideFullscreen()" class="bg-white hover:bg-amber-50 text-blue-950 border border-amber-400 px-2 py-0.5 rounded-lg font-bold transition shadow-2xs">
+                &#9974; Fullscreen
+              </button>
+            </div>
+          </div>
+
+          <div id="slide-stage" class="my-3 space-y-3 overflow-y-auto max-h-[68vh] pr-1"></div>
+
+          <div class="space-y-2 pt-2.5 border-t border-sky-200/90">
+            <div id="slide-jump-pills" class="flex flex-wrap items-center justify-center gap-1"></div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <button onclick="prevSlide()" class="bg-white hover:bg-sky-50 text-slate-800 border border-slate-300 px-2.5 py-1 rounded-lg text-xs md:text-sm font-bold transition shadow-2xs">&larr; Trước</button>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-toggle-slide-sol" onclick="toggleSlideSolution()" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white px-2.5 py-1 rounded-lg text-xs md:text-sm font-bold shadow-2xs transition">
+                  &#128161; Lời giải
+                </button>
+                <button onclick="speakCurrentSlide()" class="bg-sky-500 hover:bg-sky-600 text-white px-2.5 py-1 rounded-lg text-xs md:text-sm font-bold flex items-center gap-1 shadow-2xs transition">
+                  <span>&#128266;</span> Đọc EN
+                </button>
+              </div>
+              <button onclick="nextSlide()" class="bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-slate-950 px-2.5 py-1 rounded-lg text-xs md:text-sm font-bold shadow-2xs transition">Tiếp &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="classroom-game-view" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
+            <div class="flex items-center gap-2 text-xs md:text-sm font-extrabold text-blue-950">
+              <span>&#127918; TRÒ CHƠI TƯƠNG TÁC LỚP HỌC</span>
+              <span id="game-fullscreen-badge" class="hidden bg-amber-400 text-slate-950 text-[11px] px-2.5 py-0.5 rounded-full font-extrabold">FULLSCREEN MODE</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="adjustGameFontSize(-1)" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition" title="Thu nhỏ chữ">
+                A-
+              </button>
+              <button type="button" onclick="adjustGameFontSize(1)" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition" title="Phóng to chữ">
+                A+
+              </button>
+              <button type="button" id="btn-game-fullscreen" onclick="toggleGameFullscreen()" class="bg-blue-700 hover:bg-blue-800 text-white px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-extrabold shadow-xs transition flex items-center gap-1.5">
+                <span>&#9974;</span> <span id="lbl-game-fullscreen">Toàn màn hình (Fullscreen)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button type="button" onclick="selectGameType('bell')" id="gtype-bell" class="p-3.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-left transition">
+              <div class="font-extrabold text-sm md:text-base text-amber-950">&#128276; Golden Bell Battle (Quiz)</div>
+              <div class="text-xs md:text-sm text-slate-600 mt-0.5">10 English maths questions with instant scoring &amp; explanations.</div>
+            </button>
+            <button type="button" onclick="selectGameType('match')" id="gtype-match" class="p-3.5 rounded-xl border border-slate-200 bg-white text-left hover:border-blue-400 transition">
+              <div class="font-extrabold text-sm md:text-base text-blue-950">&#129513; Term Matching Challenge</div>
+              <div class="text-xs md:text-sm text-slate-600 mt-0.5">Match 10 English maths terms with their definitions &amp; IPA audio.</div>
+            </button>
+            <button type="button" onclick="selectGameType('wheel')" id="gtype-wheel" class="p-3.5 rounded-xl border border-slate-200 bg-white text-left hover:border-purple-400 transition">
+              <div class="font-extrabold text-sm md:text-base text-purple-950">&#127905; Spin &amp; Solve Challenge</div>
+              <div class="text-xs md:text-sm text-slate-600 mt-0.5">Randomly pick a team and solve 10 English vector challenges.</div>
+            </button>
+          </div>
+
+          <div id="game-arena" class="game-stage-enlarged bg-white rounded-xl shadow-sm border border-slate-200 p-5 md:p-7 min-h-[420px]"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: VIDEO TÌNH HUỐNG -->
+      <section id="panel-video" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-5 space-y-4">
+          <div class="chalkboard rounded-2xl p-5 md:p-8 text-white relative overflow-hidden min-h-[360px] flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                SITUATION VIDEO &middot; WARM-UP
+              </span>
+              <div class="w-16 h-16 border-4 border-amber-800 bg-sky-200 grid grid-cols-2 grid-rows-2 gap-0.5 p-0.5 rounded shadow">
+                <div class="bg-sky-300"></div><div class="bg-sky-300"></div>
+                <div class="bg-sky-300"></div><div class="bg-sky-300"></div>
+              </div>
+            </div>
+
+            <div class="text-center my-4 space-y-2">
+              <h3 id="video-board-title" class="text-2xl md:text-3xl font-extrabold text-white tracking-wide">
+                Scalar Multiplication of a Vector
+              </h3>
+              <p id="video-board-subtitle" class="text-xl md:text-2xl font-extrabold text-amber-300 tracking-widest">
+                WARM-UP SITUATION
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 items-end gap-3 mt-2">
+              <div class="md:col-span-2 flex flex-col items-center">
+                <div class="w-14 h-14 rounded-full bg-blue-900 border-2 border-white flex items-center justify-center text-2xl shadow">
+                  &#128104;&#8205;&#127979;
+                </div>
+                <span class="text-[11px] text-emerald-200 font-semibold mt-1">Teacher</span>
+              </div>
+
+              <div class="md:col-span-8 bg-white text-slate-900 rounded-2xl p-4 border-4 border-blue-600 shadow-lg relative">
+                <p id="video-dialogue-en" class="text-sm md:text-base font-semibold leading-relaxed"></p>
+                <p id="video-dialogue-vi" class="text-xs text-slate-600 italic mt-1.5 border-t border-slate-200 pt-1.5"></p>
+              </div>
+
+              <div class="md:col-span-2 flex flex-col items-center">
+                <div class="w-14 h-14 rounded-full bg-rose-100 border-2 border-white flex items-center justify-center text-2xl shadow">
+                  &#128105;&#8205;&#127891;
+                </div>
+                <span class="text-[11px] text-emerald-200 font-semibold mt-1">Student</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="playSituationVideo()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg shadow flex items-center gap-1.5">
+              <span>&#9654;</span> Phát video (có giọng đọc chuẩn)
+            </button>
+            <button onclick="stopSpeech()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs md:text-sm font-bold px-4 py-2 rounded-lg flex items-center gap-1.5">
+              <span>&#9632;</span> Dừng
+            </button>
+            <button onclick="exportVideoHTML()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs md:text-sm font-bold px-4 py-2 rounded-lg shadow flex items-center gap-1.5">
+              <span>&#128190;</span> Xuất video HTML
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: TIẾNG ANH TOÁN -->
+      <section id="panel-english" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setEnglishSubTab('lesson_vocab')" id="en-sub-lesson_vocab" class="px-3.5 py-2 rounded-full text-xs font-bold pill-active flex items-center gap-1.5">
+                <span>&#128216;</span> Từ vựng bài này
+              </button>
+              <button onclick="setEnglishSubTab('dictionary')" id="en-sub-dictionary" class="px-3.5 py-2 rounded-full text-xs font-bold pill-inactive flex items-center gap-1.5">
+                <span>&#128218;</span> Từ điển thuật ngữ
+              </button>
+              <button onclick="setEnglishSubTab('patterns')" id="en-sub-patterns" class="px-3.5 py-2 rounded-full text-xs font-bold pill-inactive flex items-center gap-1.5">
+                <span>&#128172;</span> Mẫu câu dạy Toán
+              </button>
+              <button onclick="setEnglishSubTab('tenses')" id="en-sub-tenses" class="px-3.5 py-2 rounded-full text-xs font-bold pill-inactive flex items-center gap-1.5">
+                <span>&#8987;</span> Các thì cơ bản
+              </button>
+            </div>
+
+            <button onclick="openAddVocabModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm">
+              + Bổ sung từ vựng tiếng Anh
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+            <div class="flex items-center gap-1.5">
+              <span class="font-semibold text-slate-600">Số từ:</span>
+              <span id="vocab-count-badge" class="bg-white border border-slate-300 px-2.5 py-1 rounded font-bold text-slate-800">10</span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <span class="font-semibold text-slate-600">Giọng:</span>
+              <select id="tts-gender" onchange="updateVoiceSelection()" class="bg-white border border-slate-300 rounded px-2 py-1 font-semibold">
+                <option value="female">Nữ (Female)</option>
+                <option value="male">Nam (Male)</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <span class="font-semibold text-slate-600">Giọng đọc:</span>
+              <select id="tts-accent" onchange="updateVoiceSelection()" class="bg-white border border-slate-300 rounded px-2 py-1 font-semibold">
+                <option value="en-US">Anh – Mỹ (US)</option>
+                <option value="en-GB">Anh – Anh (UK)</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <span class="font-semibold text-slate-600">Tốc độ đọc:</span>
+              <select id="tts-rate" onchange="updateVoiceSelection()" class="bg-white border border-slate-300 rounded px-2 py-1 font-semibold">
+                <option value="0.65">0.65x (Rất chậm)</option>
+                <option value="0.76" selected>0.76x (Chậm, dễ nghe)</option>
+                <option value="0.86">0.86x (Vừa phải)</option>
+                <option value="1">1.0x (Chuẩn)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 ml-auto">
+              <button onclick="exportVocabHTML()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1.5 rounded-lg flex items-center gap-1">
+                <span>&#127760;</span> Xuất HTML từ vựng (có đọc, phiên âm)
+              </button>
+              <button onclick="exportVocabDocx()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg flex items-center gap-1">
+                <span>&#128196;</span> Xuất Word từ vựng (.docx)
+              </button>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500">
+            Phiên âm quốc tế <strong>IPA</strong> chuẩn xác. Bấm <span class="text-blue-600 font-bold">&#128266;</span> để nghe phát âm từ, bấm <span class="text-blue-600 font-bold">&#9654;</span> để nghe đọc câu ví dụ.
+          </p>
+
+          <div id="english-content-area"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: THƯ VIỆN HÌNH TRỰC QUAN -->
+      <section id="panel-figures" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-blue-950">Thư Viện Hình Minh Họa &amp; Tương Tác Trực Quan</h3>
+              <p class="text-xs text-slate-500">Kéo thanh trượt hệ số $k$ để quan sát sự thay đổi hướng và độ dài của vectơ $k\overrightarrow{a}$ trực tiếp trên lớp.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-8 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center">
+              <svg id="vector-svg" viewBox="0 0 500 260" class="w-full max-w-[500px] h-auto bg-white rounded-lg border border-slate-200">
+                <defs>
+                  <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+                    <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                  </pattern>
+                  <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#1d4ed8" />
+                  </marker>
+                  <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#d97706" />
+                  </marker>
+                </defs>
+                <rect width="500" height="260" fill="url(#grid)" />
+                <text x="175" y="72" fill="#1d4ed8" font-size="14" font-weight="bold">Vectơ gốc a</text>
+                <line x1="175" y1="85" x2="275" y2="85" stroke="#1d4ed8" stroke-width="3.5" marker-end="url(#arrowBlue)" />
+                <text id="svg-ka-label" x="220" y="152" fill="#d97706" font-size="14" font-weight="bold">Vectơ 2a (Cùng hướng, dài gấp 2)</text>
+                <line id="svg-ka-line" x1="250" y1="170" x2="450" y2="170" stroke="#d97706" stroke-width="4" marker-end="url(#arrowAmber)" />
+              </svg>
+            </div>
+
+            <div class="md:col-span-4 bg-blue-50/60 border border-blue-200 rounded-xl p-4 space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-blue-950 mb-1">
+                  Hệ số thực $k = $ <span id="k-val-display" class="text-base text-amber-600 font-extrabold">2</span>
+                </label>
+                <input type="range" id="k-slider" min="-2" max="2" step="0.5" value="2" oninput="updateVectorSVG(this.value)" class="w-full accent-blue-700" />
+                <div class="flex justify-between text-[11px] text-slate-500 font-semibold mt-1">
+                  <span>-2</span><span>-1</span><span>0</span><span>1</span><span>2</span>
+                </div>
+              </div>
+              <div id="vector-explanation" class="text-xs text-slate-700 bg-white p-3 rounded-lg border border-blue-100 leading-relaxed">
+                Vì $k = 2 > 0$, vectơ $2\overrightarrow{a}$ <strong>cùng hướng</strong> với $\overrightarrow{a}$ và có độ dài $|2\overrightarrow{a}| = 2|\overrightarrow{a}|$.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: GIAO BÀI TẬP SONG NGỮ (12 MC + 2 TF x 4 Ý + 4 TRẢ LỜI NGẮN · 30% NB - 50% TH - 20% VD) -->
+      <section id="panel-assignment" class="hidden space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-6 space-y-5">
+          <!-- STUDENT AZOTA-STYLE HEADER (VISIBLE IN STUDENT MODE) -->
+          <div id="student-azota-banner" class="hidden border-b-2 border-blue-900 pb-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="bg-blue-900 text-white text-xs font-extrabold px-3 py-1 rounded-full">BÀI TẬP TRỰC TUYẾN &middot; KHÔNG CẦN ĐĂNG NHẬP</span>
+                <span id="stu-banner-variant" class="bg-rose-100 text-rose-900 text-xs font-extrabold px-3 py-1 rounded-full">Mã đề: MĐ-101</span>
+              </div>
+              <button id="btn-exit-student-preview" onclick="exitStudentMode()" class="hidden text-xs bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1 rounded-lg">
+                &larr; Quay lại chế độ Giáo viên
+              </button>
+            </div>
+            <h2 id="stu-banner-exam-title" class="text-xl md:text-2xl font-extrabold text-blue-950"></h2>
+            <p class="text-xs md:text-sm text-slate-600">
+              Hướng dẫn: Nhập <strong>Họ và tên</strong>, <strong>Lớp</strong> bên dưới &rarr; Hoàn thành đủ 3 phần (12 Trắc nghiệm · 2 Đúng/Sai · 4 Trả lời ngắn) &rarr; Bấm <strong>"Nộp bài &amp; Chấm điểm ngay"</strong> để xem điểm và lời giải chi tiết.
+            </p>
+          </div>
+
+          <!-- TEACHER CONTROLS (HIDDEN IN STUDENT MODE) -->
+          <div id="teacher-only-assign-controls" class="space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="bg-indigo-100 text-indigo-900 text-xs font-extrabold px-2.5 py-1 rounded-md">GIAO BÀI TẬP &amp; CHẤM TỰ ĐỘNG</span>
+                  <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-md">Ma trận: 30% Nhận biết · 50% Thông hiểu · 20% Vận dụng</span>
+                </div>
+                <h3 class="text-lg md:text-xl font-extrabold text-blue-950">Hệ Thống Giao Bài Tập Song Ngữ Việt – Anh (12 TN · 2 Đ/S × 4 Ý · 4 Trả Lời Ngắn)</h3>
+                <p class="text-xs text-slate-600">Học sinh mở link <strong>không cần đăng nhập tài khoản/email</strong>, chỉ hiển thị đề làm bài, sau khi nộp có điểm mới xem được đáp án chi tiết.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <button onclick="enterStudentPreviewMode()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm">
+                  &#128065; Xem thử màn hình Học sinh
+                </button>
+                <button onclick="generateUniqueExamForStudent(true)" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm">
+                  &#127922; Sinh đề khác cho HS này
+                </button>
+                <button onclick="openCreateExamModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm">
+                  + Tạo đề mới cùng cấu trúc
+                </button>
+                <button onclick="toggleAllAssignmentSolutions()" id="btn-toggle-all-sol" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm">
+                  &#128161; Hiện tất cả đáp án chi tiết
+                </button>
+                <button onclick="exportExamWordDocx()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm">
+                  &#128196; Xuất Đề &amp; Đáp án Word (.docx)
+                </button>
+                <button onclick="exportExamAndGradesGoogleSheets()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm">
+                  &#128202; Xuất Tổng hợp Google Sheets
+                </button>
+                <button onclick="printExamAndSolutions()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm">
+                  &#128424; In Đề &amp; Đáp án
+                </button>
+              </div>
+            </div>
+
+            <!-- Azota-style Direct Share Link Box (No Login Required!) -->
+            <div class="bg-indigo-50 border-2 border-indigo-300 rounded-xl p-4 space-y-2.5 no-print">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs md:text-sm font-extrabold text-indigo-950">
+                  &#128279; Link giao bài tập trực tiếp cho học sinh (Mở ngay như Azota — Không cần đăng nhập Gmail/Tài khoản):
+                </div>
+                <span class="bg-emerald-100 text-emerald-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                  &#10003; Mở công khai cho mọi HS · Tự động ẩn đáp án trước khi nộp
+                </span>
+              </div>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <input id="assignment-share-link" type="text" readonly
+                  class="flex-1 bg-white border border-indigo-300 rounded-lg px-3 py-2 text-xs font-mono font-bold text-indigo-950 select-all" />
+                <button onclick="copyAssignmentNotice()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow-xs shrink-0">
+                  &#128203; Sao chép link gửi Zalo / Teams
+                </button>
+                <button onclick="exportStandaloneStudentExamHTML()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-lg shadow-xs shrink-0" title="Tải file bài tập độc lập để gửi trực tiếp qua Zalo/Teams, học sinh mở là làm ngay kể cả khi chưa đưa lên mạng">
+                  &#128229; Tải file bài tập gửi Zalo (.html)
+                </button>
+              </div>
+              <div class="text-[11px] text-slate-700 bg-slate-100 border border-slate-300 rounded-lg px-3 py-1.5 leading-snug">&#9432; <strong>Lưu ý:</strong> các biện pháp chống gian lận (toàn màn hình, chặn chuột phải, đếm lần thoát) chỉ mang tính <em>răn đe</em>, phù hợp cho luyện tập / kiểm tra 15 phút. Không dùng làm bài kiểm tra có trọng số cao.</div>
+              <div id="local-hosting-warning" class="hidden text-[11px] text-amber-900 bg-amber-100/80 border border-amber-300 rounded-lg px-3 py-1.5">
+                <strong>Lưu ý:</strong> Cô đang mở tệp từ máy tính cá nhân (<code>file://</code> hoặc <code>localhost</code>) nên đường link trên chỉ mở được trên máy của cô. Để gửi cho học sinh làm qua mạng, cô hãy đưa tệp <code>index.html</code> lên <strong>Netlify</strong> (để có link <code>https://...netlify.app/?mode=student#giao-bai-tap</code>) HOẶC bấm nút <strong>"Tải file bài tập gửi Zalo (.html)"</strong> bên cạnh để gửi trực tiếp file cho học sinh!
+              </div>
+
+              <!-- QR CODE & GOOGLE SHEETS SYNC BAR -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-indigo-200/80 items-center">
+                <div class="md:col-span-4 bg-white border border-indigo-200 rounded-xl p-2.5 flex items-center gap-3">
+                  <img id="assignment-qr-img" alt="QR Code giao bài tập" class="w-20 h-20 rounded-lg border border-slate-200 bg-white shrink-0 object-contain" />
+                  <div class="space-y-1">
+                    <div class="text-xs font-extrabold text-blue-950">&#128241; Mã QR làm bài trên điện thoại</div>
+                    <p class="text-[11px] text-slate-600 leading-snug">Học sinh quét mã QR trên Zalo/Camera là mở thẳng giao diện làm bài.</p>
+                  </div>
+                </div>
+
+                <div class="md:col-span-8 bg-white border border-emerald-200 rounded-xl p-3 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="text-xs font-extrabold text-emerald-950">&#128202; Đồng bộ điểm trực tiếp về Google Sheets (Tùy chọn):</span>
+                    <button onclick="copyAppsScriptForSheets()" class="text-[11px] font-bold text-emerald-700 hover:underline">
+                      &#128203; Sao chép mã Google Apps Script nối Sheets
+                    </button>
+                  </div>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="gsheets-webhook-url" type="url" onchange="saveGSheetsWebhook(this.value)"
+                      placeholder="Dán link Web App Google Apps Script (https://script.google.com/macros/s/.../exec) để tự lưu điểm HS về Google Sheets..."
+                      class="flex-1 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-emerald-600" />
+                    <button onclick="saveGSheetsWebhook(document.getElementById('gsheets-webhook-url').value)"
+                      class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">
+                      Lưu kết nối Sheets
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Exam Switcher Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold text-slate-700">Chọn đề bài tập:</span>
+                <div id="exam-selector-pills" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <span id="exam-variant-badge" class="bg-rose-100 text-rose-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full">Mã đề tự sinh: #001</span>
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 cursor-pointer">
+                  <input type="checkbox" id="chk-auto-unique-per-student" checked onchange="onStudentIdentityChange()" class="accent-rose-600" />
+                  <span>Mỗi HS đổi tên/mã tự sinh đề riêng</span>
+                </label>
+                <div id="exam-matrix-summary" class="text-xs font-bold text-blue-900"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student Info Bar (For large student cohorts) -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-blue-50/60 border border-blue-200 rounded-xl p-3.5 text-xs">
+            <div>
+              <label class="font-bold text-blue-950 block mb-1">Họ và tên học sinh (Student Name) *</label>
+              <input id="stu-fullname" type="text" onchange="onStudentIdentityChange()" placeholder="Ví dụ: Nguyễn Minh Anh" class="w-full bg-white border border-blue-300 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label class="font-bold text-blue-950 block mb-1">Lớp (Class) *</label>
+              <input id="stu-class" type="text" placeholder="Ví dụ: 10A2" class="w-full bg-white border border-blue-300 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label class="font-bold text-blue-950 block mb-1">Mã HS / SBD (Student ID)</label>
+              <input id="stu-code" type="text" onchange="onStudentIdentityChange()" placeholder="Ví dụ: HS01" class="w-full bg-white border border-blue-300 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:border-blue-600" />
+            </div>
+            <div class="flex flex-col justify-end">
+              <button onclick="submitAndGradeExam()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-2 px-4 rounded-lg shadow transition">
+                &#10004; Nộp bài &amp; Chấm điểm ngay
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Grading Result Banner -->
+          <div id="exam-grading-result" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 md:p-5 space-y-2"></div>
+
+          <!-- EXAM QUESTIONS CONTAINER -->
+          <div id="exam-questions-area" class="space-y-6"></div>
+
+          <!-- Bottom Submit Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 no-print">
+            <button onclick="submitAndGradeExam()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm px-6 py-2.5 rounded-xl shadow">
+              &#10004; Nộp bài &amp; Chấm điểm ngay
+            </button>
+            <button onclick="resetExamInputs()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs px-4 py-2.5 rounded-xl">
+              &#8635; Xóa lựa chọn làm lại
+            </button>
+          </div>
+
+          <!-- LARGE COHORT SUBMISSIONS LOG -->
+          <div id="teacher-submissions-log" class="pt-5 border-t-2 border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-base font-extrabold text-blue-950">&#128202; Bảng Điểm Tự Động (Hỗ Trợ Số Lượng Học Sinh Lớn)</h4>
+                <p id="submissions-count-lbl" class="text-xs text-slate-500">Đã lưu 0 lượt nộp bài trên trình duyệt.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <input id="filter-sub-search" type="text" oninput="renderSubmissionsTable()" placeholder="Lọc theo tên / lớp / mã HS..."
+                  class="text-xs border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+                <button onclick="exportExamAndGradesGoogleSheets()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  &#128202; Xuất Google Sheets (.xlsx / Sheets)
+                </button>
+                <button onclick="exportSubmissionsCSV()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  &#128196; Xuất CSV
+                </button>
+                <button onclick="clearSubmissionsLog()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-1.5 rounded-lg">
+                  Xóa lịch sử điểm
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-[340px] overflow-y-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="navy-header text-white sticky top-0">
+                  <tr>
+                    <th class="px-3 py-2.5">STT</th>
+                    <th class="px-3 py-2.5">Họ và tên</th>
+                    <th class="px-3 py-2.5">Lớp</th>
+                    <th class="px-3 py-2.5">Mã HS</th>
+                    <th class="px-3 py-2.5">Đề bài</th>
+                    <th class="px-3 py-2.5">Điểm số</th>
+                    <th class="px-3 py-2.5">Chi tiết (TN / Đ-S / TLN)</th>
+                    <th class="px-3 py-2.5">Thời gian nộp</th>
+                  </tr>
+                </thead>
+                <tbody id="submissions-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODAL: TẠO ĐỀ BÀI TẬP MỚI CÙNG CẤU TRÚC (CHO PHÉP NHẬP / TÙY CHỈNH NỘI DUNG TỪNG PHẦN) -->
+      <div id="modal-create-exam" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-5 space-y-4 shadow-xl max-h-[92vh] overflow-y-auto">
+          <div class="flex justify-between items-center border-b pb-2">
+            <h3 class="font-extrabold text-base text-blue-950">Tạo Đề Bài Tập Mới Cùng Cấu Trúc (12 TN · 2 Đ/S × 4 Ý · 4 Trả Lời Ngắn)</h3>
+            <button onclick="closeModal('modal-create-exam')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Tên đề bài tập (Tiếng Việt) *</label>
+                <input id="ne-title-vi" type="text" placeholder="Ví dụ: Đề 2 – Kiểm tra 15 phút Vectơ & Tọa độ" class="w-full border border-slate-300 rounded-lg p-2" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Assignment Title (English) *</label>
+                <input id="ne-title-en" type="text" placeholder="e.g., Exam 2 – Vectors & Coordinates Bilingual" class="w-full border border-slate-300 rounded-lg p-2" />
+              </div>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-amber-950 space-y-1">
+              <p class="font-bold">Ma trận đề chuẩn tự động khởi tạo (30% Nhận biết · 50% Thông hiểu · 20% Vận dụng):</p>
+              <p>• <strong>Phần I (12 câu trắc nghiệm):</strong> 4 câu Nhận biết + 6 câu Thông hiểu + 2 câu Vận dụng (song ngữ Việt – Anh).</p>
+              <p>• <strong>Phần II (2 câu Đúng/Sai):</strong> Mỗi câu gồm 4 ý a, b, c, d có đúng có sai (song ngữ Việt – Anh).</p>
+              <p>• <strong>Phần III (4 câu trả lời ngắn):</strong> Chấm tự động đáp số chính xác (song ngữ Việt – Anh).</p>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-3 space-y-2 bg-slate-50">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-blue-950">Tùy chọn nguồn câu hỏi khởi tạo cho đề mới:</span>
+                <select id="ne-source-mode" onchange="toggleCustomExamEditor(this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white font-bold">
+                  <option value="template">Khởi tạo nhanh từ ngân hàng câu hỏi chuẩn (12 TN + 2 Đ/S + 4 TLN)</option>
+                  <option value="custom">Tự soạn / chỉnh sửa nội dung từng câu ngay tại đây</option>
+                </select>
+              </div>
+              <div id="ne-custom-editor" class="hidden space-y-2 pt-2 border-t border-slate-200">
+                <p class="text-[11px] text-slate-600">Bạn có thể chỉnh sửa trực tiếp JSON cấu trúc đề bên dưới (giữ nguyên 12 câu <code>mc12</code>, 2 câu <code>tf2</code>, 4 câu <code>short4</code>):</p>
+                <textarea id="ne-json-editor" rows="10" class="w-full font-mono text-[11px] p-2.5 border border-slate-300 rounded-lg bg-white"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="closeModal('modal-create-exam')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">Hủy</button>
+            <button onclick="saveNewExam()" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white">Tạo đề &amp; Mở giao bài</button>
+          </div>
+        </div>
+      </div>
+
+<!-- MODALS -->
+  <div id="modal-vocab" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-extrabold text-base text-blue-950">Bổ Sung Thuật Ngữ Toán Tiếng Anh</h3>
+        <button onclick="closeModal('modal-vocab')" class="text-slate-400 hover:text-slate-700 font-bold">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Thuật ngữ tiếng Anh (English Term) *</label>
+          <input id="new-vocab-term" type="text" oninput="autoFillIPA(this.value)" placeholder="Ví dụ: collinear vectors" class="w-full border border-slate-300 rounded-lg p-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Phiên âm quốc tế (IPA) *</label>
+            <input id="new-vocab-ipa" type="text" placeholder="/kəˈlɪniər ˈvektərz/" class="w-full border border-slate-300 rounded-lg p-2 font-mono text-rose-700" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Loại từ (POS)</label>
+            <select id="new-vocab-pos" class="w-full border border-slate-300 rounded-lg p-2">
+              <option value="n.">n. (Danh từ)</option>
+              <option value="adj.">adj. (Tính từ)</option>
+              <option value="v.">v. (Động từ)</option>
+              <option value="phr.">phr. (Cụm từ)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Nghĩa tiếng Việt *</label>
+          <input id="new-vocab-meaning" type="text" placeholder="các vectơ cùng phương" class="w-full border border-slate-300 rounded-lg p-2" />
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Câu ví dụ tiếng Anh (Example)</label>
+          <input id="new-vocab-example" type="text" placeholder="Two nonzero vectors are collinear if they have the same or opposite direction." class="w-full border border-slate-300 rounded-lg p-2" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-vocab')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">Hủy</button>
+        <button onclick="saveNewVocab()" class="px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white">Thêm vào bài học</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-question" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 space-y-3 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-extrabold text-base text-blue-950">Thêm Câu Hỏi Trắc Nghiệm Song Ngữ (Việt &amp; Anh)</h3>
+        <button onclick="closeModal('modal-question')" class="text-slate-400 hover:text-slate-700 font-bold">&times;</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Câu hỏi (Tiếng Việt) *</label>
+            <textarea id="nq-vi" rows="2" placeholder="Cho vectơ $\overrightarrow{AB} \ne \overrightarrow{0}$..." class="w-full border border-slate-300 rounded-lg p-2"></textarea>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Question (English)</label>
+            <textarea id="nq-en" rows="2" placeholder="Given a nonzero vector $\overrightarrow{AB}$..." class="w-full border border-slate-300 rounded-lg p-2"></textarea>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="nq-opt0-vi" type="text" placeholder="Đáp án A (Tiếng Việt)" class="border border-slate-300 rounded-lg p-2" />
+          <input id="nq-opt0-en" type="text" placeholder="Option A (English)" class="border border-blue-200 bg-blue-50/30 rounded-lg p-2" />
+          <input id="nq-opt1-vi" type="text" placeholder="Đáp án B (Tiếng Việt)" class="border border-slate-300 rounded-lg p-2" />
+          <input id="nq-opt1-en" type="text" placeholder="Option B (English)" class="border border-blue-200 bg-blue-50/30 rounded-lg p-2" />
+          <input id="nq-opt2-vi" type="text" placeholder="Đáp án C (Tiếng Việt)" class="border border-slate-300 rounded-lg p-2" />
+          <input id="nq-opt2-en" type="text" placeholder="Option C (English)" class="border border-blue-200 bg-blue-50/30 rounded-lg p-2" />
+          <input id="nq-opt3-vi" type="text" placeholder="Đáp án D (Tiếng Việt)" class="border border-slate-300 rounded-lg p-2" />
+          <input id="nq-opt3-en" type="text" placeholder="Option D (English)" class="border border-blue-200 bg-blue-50/30 rounded-lg p-2" />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Đáp án đúng</label>
+            <select id="nq-ans" class="w-full border border-slate-300 rounded-lg p-2">
+              <option value="0">A</option>
+              <option value="1">B</option>
+              <option value="2">C</option>
+              <option value="3">D</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Giải thích (Tiếng Việt)</label>
+            <input id="nq-exp-vi" type="text" placeholder="Vì $k < 0$ nên ngược hướng..." class="w-full border border-slate-300 rounded-lg p-2" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Explanation (English)</label>
+            <input id="nq-exp-en" type="text" placeholder="Since $k < 0$, opposite direction..." class="w-full border border-blue-200 rounded-lg p-2" />
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-question')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">Hủy</button>
+        <button onclick="saveNewQuestion()" class="px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white">Lưu câu hỏi</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-lesson" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-xl">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-extrabold text-base text-blue-950">Thêm Bài Học Mới</h3>
+        <button onclick="closeModal('modal-lesson')" class="text-slate-400 hover:text-slate-700 font-bold">&times;</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Tên chương</label>
+          <input id="nl-chapter" type="text" value="Chương IV. Vectơ" class="w-full border border-slate-300 rounded-lg p-2" />
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Tên bài học (Tiếng Việt)</label>
+          <input id="nl-title-vi" type="text" placeholder="Ví dụ: Bài 11. Tích vô hướng của hai vectơ" class="w-full border border-slate-300 rounded-lg p-2" />
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Tên bài học (English Title)</label>
+          <input id="nl-title-en" type="text" placeholder="e.g., Lesson 11. Dot Product of Two Vectors" class="w-full border border-slate-300 rounded-lg p-2" />
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Số tiết</label>
+          <input id="nl-periods" type="number" value="2" min="1" max="10" class="w-full border border-slate-300 rounded-lg p-2" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-lesson')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">Hủy</button>
+        <button onclick="saveNewLesson()" class="px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white">Tạo bài học</button>
+      </div>
+    </div>
+  </div>
+
+<script src="js/config.js"></script>
+<script src="js/constants.js"></script>
+<script src="js/data-bai11.js"></script>
+<script src="js/app.js"></script>
+<script src="js/exams-data.js"></script>
+<script src="js/exams.js"></script>
+<!-- BỘ GIÁM SÁT TOÀN MÀN HÌNH & CHỐNG GIAN LẬN CHO HỌC SINH -->
+<div id="exam-lock-overlay" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[9999] hidden items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl border-2 border-amber-400">
+    <div id="lock-icon" class="w-16 h-16 mx-auto rounded-full bg-blue-100 text-blue-900 flex items-center justify-center text-3xl font-extrabold">
+      &#128274;
+    </div>
+    <h3 id="lock-title" class="text-xl font-extrabold text-blue-950">
+      Chế độ làm bài Toàn màn hình
+    </h3>
+    <p id="lock-desc" class="text-sm text-slate-600 leading-relaxed">
+      Để đảm bảo tính nghiêm túc, bài làm yêu cầu mở <strong>Toàn màn hình</strong>. Hệ thống sẽ khóa chuột phải, phím F12 và ghi nhận cảnh báo nếu thoát màn hình hoặc chuyển sang cửa sổ khác (tối đa 3 lần).
+    </p>
+    <div id="lock-violation-badge" class="hidden bg-rose-100 border border-rose-300 text-rose-900 text-xs font-extrabold px-3 py-2 rounded-lg">
+      Cảnh báo vi phạm lần 1 / 3!
+    </div>
+    <button id="btn-enter-exam-fs" type="button" onclick="activateExamFullscreen()"
+      class="w-full bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-sm py-3 px-5 rounded-xl shadow-lg transition cursor-pointer">
+      &#9974; Bắt đầu làm bài (Toàn màn hình)
+    </button>
+  </div>
+</div>
+
+
+<script src="js/exam-guard.js"></script>
+</body>
+</html>
