@@ -24,6 +24,8 @@ assets/             hình minh họa Bài 11
 5. Link giao bài cho học sinh: `https://<tên-github>.github.io/<tên-repo>/?mode=student&exam=de-bai-11#giao-bai-tap`
    (cũng có sẵn mã QR trong tab "Giao bài tập").
 
+   
+
 ## Nhận điểm học sinh về Google Sheets
 1. Mở web → tab *Giao bài tập* → bấm **Sao chép mã Google Apps Script**.
 2. Tạo Google Sheet mới → Tiện ích mở rộng → Apps Script → dán mã → Triển khai → *Ứng dụng web*,
