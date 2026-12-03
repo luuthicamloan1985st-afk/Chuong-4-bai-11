@@ -1,5 +1,5 @@
 // State (v7 storage key for full bilingual structure + bilingual quiz options + genuine .docx export)
-let appState = JSON.parse(localStorage.getItem("math_edu_portal_v30")) || DEFAULT_DATA;
+let appState = JSON.parse(localStorage.getItem("math_edu_portal_v31")) || DEFAULT_DATA;
 let currentGrade = 10;
 let currentLessonId = "bai-11";
 let uiLang = "vi";
@@ -20,7 +20,7 @@ function getLesson() {
 }
 
 function saveAllChanges() {
-  localStorage.setItem("math_edu_portal_v30", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v31", JSON.stringify(appState));
   if (!isEditMode) renderMath();
   showToast("Đã lưu toàn bộ nội dung giáo án (Việt & Anh) vào trình duyệt!");
 }
@@ -207,7 +207,7 @@ function toggleDigitalCompBox(show) {
 function updateLessonField(field, value) {
   const lesson = getLesson();
   lesson[field] = value;
-  localStorage.setItem("math_edu_portal_v30", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v31", JSON.stringify(appState));
 }
 
 function toggleEditMode() {
@@ -607,17 +607,16 @@ const CUSTOM_PPT_SLIDES = {
       "tag": "MỞ ĐẦU · TÌNH HUỐNG KÉO VALI",
       "title": "Mở đầu: Kéo chiếc vali",
       "subtitle": "Warm-up: Pulling a suitcase",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p>Minh kéo chiếc vali bằng lực không đổi $|\\overrightarrow{F}| = 50$ N đi thẳng $10$ m trên sàn nằm ngang. Dây kéo hợp với hướng đi một góc $\\varphi$.</p><p>① $\\varphi = 0^\\circ$ (kéo song song sàn) &nbsp; ② $\\varphi = 60^\\circ$ &nbsp; ③ $\\varphi = 90^\\circ$ (kéo thẳng lên)</p><p><strong>Dự đoán nhanh (cặp đôi, 30 giây):</strong> cách nào giúp vali tiến nhiều nhất? Cách ③ có giúp vali tiến lên không?</p><hr class=\"border-sky-200\"/><p class=\"text-sky-700 italic\">Minh pulls a suitcase with a constant force of $50$ N along a straight $10$ m path. The handle makes angle $\\varphi$ with the direction of motion. Predict: which way is most effective? Does pulling straight up ($\\varphi = 90^\\circ$) move it forward?</p>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n<p>Công $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{OM}| \\cdot \\cos\\varphi$:</p><p>① $A = 50 \\cdot 10 \\cdot \\cos 0^\\circ = 500$ J &nbsp; ② $A = 50 \\cdot 10 \\cdot \\cos 60^\\circ = 250$ J &nbsp; ③ $A = 50 \\cdot 10 \\cdot \\cos 90^\\circ = 0$ J</p><p>Góc càng nhỏ, công càng lớn; lực vuông góc với hướng chuyển động không sinh công.</p>\n</div>",
-      "speakEn": "Warm-up. Minh pulls a suitcase with a constant force of 50 newtons along a straight path of 10 meters. Predict which angle, 0, 60 or 90 degrees, is most effective."
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p>Minh kéo chiếc vali đứng yên trên sàn nằm ngang bằng một lực không đổi có độ lớn $50\\text{ N}$. Dây kéo hợp với hướng đi về phía trước một góc $\\varphi$:</p><p>① $\\varphi = 0^\\circ$ (kéo ngang về phía trước) &nbsp;&nbsp; ② $\\varphi = 60^\\circ$ (kéo chếch lên) &nbsp;&nbsp; ③ $\\varphi = 90^\\circ$ (kéo thẳng đứng lên trên)</p><p><strong>Cách nào giúp vali dịch chuyển về phía trước hiệu quả nhất? Ở cách ③, vali có dịch chuyển về phía trước được không?</strong></p><hr class=\"border-sky-200\"/><p class=\"text-sky-700 italic\">Minh pulls a suitcase, initially at rest on a horizontal floor, with a constant force of magnitude $50\\text{ N}$. The handle makes angle $\\varphi$ with the forward direction: ① $\\varphi = 0^\\circ$ (pulling horizontally forward), ② $\\varphi = 60^\\circ$ (pulling upward at an angle), ③ $\\varphi = 90^\\circ$ (pulling straight up). Which way moves the suitcase forward most effectively? In case ③, can the suitcase move forward?</p>\n</div>",
+      "speakEn": "In Physics, you already know the work formula. In Mathematics, if we drop the unit, the value of this expression has its own name: the dot product of the two vectors. Before using it, let us try a familiar situation. Minh pulls a suitcase with a constant force of 50 newtons. The handle makes angle phi with the forward direction: 0, 60 or 90 degrees. Which way moves the suitcase forward most effectively? In case three, can the suitcase move forward?"
     },
     {
-      "tag": "MỞ ĐẦU · CÂU HỎI CỦA SGK",
-      "title": "Mở đầu: Biểu thức này gọi là gì?",
-      "subtitle": "Warm-up: What is this expression called?",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p>Trong Vật lí, nếu lực $\\overrightarrow{F}$ không đổi tác động vào một vật tại điểm $O$ và làm vật di chuyển một quãng đường $s = OM$ thì công của lực là $$A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{OM}| \\cdot \\cos\\varphi$$ ($\\varphi$ là góc giữa $\\overrightarrow{OM}$ và $\\overrightarrow{F}$; công $A$ tính bằng Jun).</p><p><strong>Trong toán học, giá trị của biểu thức trên (không kể đơn vị đo) được gọi là gì?</strong></p><hr class=\"border-sky-200\"/><p class=\"text-sky-700 italic\">In Physics, the work done by a constant force $\\overrightarrow{F}$ moving an object from $O$ to $M$ is $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{OM}| \\cdot \\cos\\varphi$. In Mathematics, what is this value (without units) called?</p>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n<p>Đó là <strong>tích vô hướng</strong> của hai vectơ $\\overrightarrow{F}$ và $\\overrightarrow{OM}$. Bài học hôm nay: <em>Tích vô hướng của hai vectơ</em>.</p><p class=\"text-sky-700 italic\">It is called the dot product (scalar product) of the two vectors.</p>\n</div>",
-      "speakEn": "In Mathematics, this value is called the dot product, or scalar product, of the two vectors F and OM."
+      "tag": "MỞ ĐẦU · KIỂM CHỨNG BẰNG TÍCH VÔ HƯỚNG",
+      "title": "Mở đầu: Kiểm chứng bằng tích vô hướng",
+      "subtitle": "Warm-up: Testing the prediction with the dot product",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p>Lực $\\overrightarrow{F}$ không đổi làm vật dịch chuyển từ $O$ đến $M$ thì công là $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{OM}| \\cdot \\cos\\varphi$ (J). Không kể đơn vị đo, giá trị này là tích vô hướng $\\overrightarrow{F} \\cdot \\overrightarrow{OM}$.</p><p>Giả sử ở mỗi cách, vali dịch chuyển $OM = 10$ m về phía trước. <strong>Tính $\\overrightarrow{F} \\cdot \\overrightarrow{OM}$ khi $\\varphi = 0^\\circ, 60^\\circ, 90^\\circ$ và đối chiếu với dự đoán.</strong></p><hr class=\"border-sky-200\"/><p class=\"text-sky-700 italic\">For a constant force $\\overrightarrow{F}$ moving an object from $O$ to $M$, the work is $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{OM}| \\cdot \\cos\\varphi$ (J). Without the unit, this value is the dot product $\\overrightarrow{F} \\cdot \\overrightarrow{OM}$. Suppose the suitcase moves $OM = 10$ m forward in each case. Calculate $\\overrightarrow{F} \\cdot \\overrightarrow{OM}$ for $\\varphi = 0^\\circ, 60^\\circ, 90^\\circ$ and compare with your prediction.</p>\n</div>",
+      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n<p>① $\\overrightarrow{F} \\cdot \\overrightarrow{OM} = 50 \\cdot 10 \\cdot \\cos 0^\\circ = 500$ &nbsp; ② $50 \\cdot 10 \\cdot \\cos 60^\\circ = 250$ &nbsp; ③ $50 \\cdot 10 \\cdot \\cos 90^\\circ = 0$ (tương ứng công $500$ J, $250$ J, $0$ J).</p><p>Góc $\\varphi$ càng nhỏ, giá trị càng lớn: cách ① hiệu quả nhất. Ở cách ③, $\\overrightarrow{F} \\perp \\overrightarrow{OM}$ nên $\\overrightarrow{F} \\cdot \\overrightarrow{OM} = 0$: lực không có tác dụng đẩy vali về phía trước.</p><p class=\"text-sky-700 italic\">The smaller $\\varphi$ is, the larger the value: case ① is most effective. In case ③, $\\overrightarrow{F} \\perp \\overrightarrow{OM}$, so $\\overrightarrow{F} \\cdot \\overrightarrow{OM} = 0$: the force does not push the suitcase forward.</p>\n</div>",
+      "speakEn": "Now let us test our prediction with the dot product. Suppose the suitcase moves 10 meters forward in each case. When phi is 0 degrees the value is 500, at 60 degrees it is 250, and at 90 degrees it is 0. So pulling horizontally is the most effective, and when the force is perpendicular to the motion the dot product is zero."
     },
     {
       "tag": "1. GÓC GIỮA HAI VECTƠ · HOẠT ĐỘNG 1",
