@@ -57,7 +57,7 @@
     } catch (_) {}
 
     if (typeof submitAndGradeExam === "function") {
-      submitAndGradeExam();
+      submitAndGradeExam(true, "thoát màn hình quá " + MAX_VIOLATIONS + " lần");
     } else {
       if (typeof examSubmittedByStudent !== "undefined") examSubmittedByStudent = true;
       const resBox = document.getElementById("exam-grading-result");
@@ -104,6 +104,20 @@
         }
       } catch (_) {}
     }
+  };
+
+  // Gọi khi học sinh đã nộp bài: nhả khóa, thoát toàn màn hình, tắt cảnh báo
+  window.releaseExamGuard = function() {
+    autoSubmittedDone = true;
+    examStarted = false;
+    violationCount = 0;
+    hideLockOverlay();
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exitFs) { const p = exitFs.call(document); if (p && p.catch) p.catch(() => {}); }
+      }
+    } catch (_) {}
   };
 
   document.addEventListener("contextmenu", function(e) {

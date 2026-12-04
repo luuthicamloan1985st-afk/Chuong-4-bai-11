@@ -1,5 +1,5 @@
 // State (v7 storage key for full bilingual structure + bilingual quiz options + genuine .docx export)
-let appState = JSON.parse(localStorage.getItem("math_edu_portal_v34")) || DEFAULT_DATA;
+let appState = JSON.parse(localStorage.getItem("math_edu_portal_v35")) || DEFAULT_DATA;
 let currentGrade = 10;
 let currentLessonId = "bai-11";
 let uiLang = "vi";
@@ -20,7 +20,7 @@ function getLesson() {
 }
 
 function saveAllChanges() {
-  localStorage.setItem("math_edu_portal_v34", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v35", JSON.stringify(appState));
   if (!isEditMode) renderMath();
   showToast("Đã lưu toàn bộ nội dung giáo án (Việt & Anh) vào trình duyệt!");
 }
@@ -207,7 +207,7 @@ function toggleDigitalCompBox(show) {
 function updateLessonField(field, value) {
   const lesson = getLesson();
   lesson[field] = value;
-  localStorage.setItem("math_edu_portal_v34", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v35", JSON.stringify(appState));
 }
 
 function toggleEditMode() {
@@ -732,16 +732,62 @@ const CUSTOM_PPT_SLIDES = {
       "title": "Quick Check (1/2)",
       "subtitle": "Choose the correct answer",
       "speakEn": "Quick check one. Question one: the magnitudes are 3 and 4, and the angle is 60 degrees. What is the dot product? Question two: which statement is true?",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p><strong>1.</strong> Two nonzero vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$ have $|\\overrightarrow{u}| = 3$, $|\\overrightarrow{v}| = 4$ and $(\\overrightarrow{u}, \\overrightarrow{v}) = 60^\\circ$. What is $\\overrightarrow{u} \\cdot \\overrightarrow{v}$?</p>\n<p class=\"pl-4\"><strong>A.</strong> $12$ &nbsp;&nbsp; <strong>B.</strong> $6$ &nbsp;&nbsp; <strong>C.</strong> $6\\sqrt{3}$ &nbsp;&nbsp; <strong>D.</strong> $7$</p><hr class=\"border-sky-200\"/><p><strong>2.</strong> Which statement is TRUE for two nonzero vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$?</p>\n<p class=\"pl-4\"><strong>A.</strong> $\\overrightarrow{u} \\cdot \\overrightarrow{v}$ is a vector &nbsp;&nbsp; <strong>B.</strong> $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$ if and only if $\\overrightarrow{u} \\perp \\overrightarrow{v}$ &nbsp;&nbsp; <strong>C.</strong> $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}||\\overrightarrow{v}|\\sin(\\overrightarrow{u}, \\overrightarrow{v})$ &nbsp;&nbsp; <strong>D.</strong> $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}||\\overrightarrow{v}|$ always</p>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n<p><strong>1 – B.</strong> $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 3 \\cdot 4 \\cdot \\cos 60^\\circ = 6$.</p><p><strong>2 – B.</strong> The dot product is a number, and it equals $0$ exactly when $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = 0$, i.e. the vectors are perpendicular.</p>\n</div>"
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\"><p class=\"text-sky-700 italic\">Choose the correct answer for each question. Click an option to check it.</p></div>",
+      "quiz": [
+        {
+          "q": "Two nonzero vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$ have $|\\overrightarrow{u}| = 3$, $|\\overrightarrow{v}| = 4$ and $(\\overrightarrow{u}, \\overrightarrow{v}) = 60^\\circ$. What is $\\overrightarrow{u} \\cdot \\overrightarrow{v}$?",
+          "options": [
+            "$12$",
+            "$6$",
+            "$6\\sqrt{3}$",
+            "$7$"
+          ],
+          "answer": 1,
+          "exp": "$\\overrightarrow{u} \\cdot \\overrightarrow{v} = 3 \\cdot 4 \\cdot \\cos 60^\\circ = 6$."
+        },
+        {
+          "q": "Which statement is TRUE for two nonzero vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$?",
+          "options": [
+            "$\\overrightarrow{u} \\cdot \\overrightarrow{v}$ is a vector",
+            "$\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}||\\overrightarrow{v}|\\sin(\\overrightarrow{u}, \\overrightarrow{v})$",
+            "$\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}||\\overrightarrow{v}|$ always",
+            "$\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$ if and only if $\\overrightarrow{u} \\perp \\overrightarrow{v}$"
+          ],
+          "answer": 3,
+          "exp": "The dot product is a number, and it equals $0$ exactly when $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = 0$, i.e. the vectors are perpendicular."
+        }
+      ]
     },
     {
       "tag": "2. DOT PRODUCT · QUICK CHECK 2/2",
       "title": "Quick Check (2/2)",
       "subtitle": "Choose the correct answer",
       "speakEn": "Quick check two. Question three: an equilateral triangle with side 2. Find AB dot BC. Question four: a triangle with sides 3, 4 and 5. Find AB dot AC.",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p><strong>3.</strong> $ABC$ is an equilateral triangle with side $2$. What is $\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$?</p>\n<p class=\"pl-4\"><strong>A.</strong> $4$ &nbsp;&nbsp; <strong>B.</strong> $2$ &nbsp;&nbsp; <strong>C.</strong> $-2$ &nbsp;&nbsp; <strong>D.</strong> $0$</p><hr class=\"border-sky-200\"/><p><strong>4.</strong> In triangle $ABC$, $AB = 3$, $AC = 4$ and $BC = 5$. What is $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$?</p>\n<p class=\"pl-4\"><strong>A.</strong> $0$ &nbsp;&nbsp; <strong>B.</strong> $6$ &nbsp;&nbsp; <strong>C.</strong> $12$ &nbsp;&nbsp; <strong>D.</strong> $5$</p>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n<p><strong>3 – C.</strong> $(\\overrightarrow{AB}, \\overrightarrow{BC}) = 120^\\circ$, so $\\overrightarrow{AB} \\cdot \\overrightarrow{BC} = 2 \\cdot 2 \\cdot \\cos 120^\\circ = -2$.</p><p><strong>4 – A.</strong> By Practice 2, $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\dfrac{AB^2 + AC^2 - BC^2}{2} = \\dfrac{9 + 16 - 25}{2} = 0$ (a 3-4-5 right triangle).</p>\n</div>"
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\"><p class=\"text-sky-700 italic\">Choose the correct answer for each question. Click an option to check it.</p></div>",
+      "quiz": [
+        {
+          "q": "$ABC$ is an equilateral triangle with side $2$. What is $\\overrightarrow{AB} \\cdot \\overrightarrow{BC}$?",
+          "options": [
+            "$4$",
+            "$2$",
+            "$-2$",
+            "$0$"
+          ],
+          "answer": 2,
+          "exp": "$(\\overrightarrow{AB}, \\overrightarrow{BC}) = 120^\\circ$, so $\\overrightarrow{AB} \\cdot \\overrightarrow{BC} = 2 \\cdot 2 \\cdot \\cos 120^\\circ = -2$."
+        },
+        {
+          "q": "In triangle $ABC$, $AB = 3$, $AC = 4$ and $BC = 5$. What is $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$?",
+          "options": [
+            "$0$",
+            "$6$",
+            "$12$",
+            "$5$"
+          ],
+          "answer": 0,
+          "exp": "By Practice 2, $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\dfrac{AB^2 + AC^2 - BC^2}{2} = \\dfrac{9 + 16 - 25}{2} = 0$ (a 3-4-5 right triangle)."
+        }
+      ]
     },
     {
       "tag": "3. BIỂU THỨC TỌA ĐỘ VÀ TÍNH CHẤT CỦA TÍCH VÔ HƯỚNG · HOẠT ĐỘNG 2",
@@ -854,6 +900,7 @@ const CUSTOM_PPT_SLIDES = {
 };
 
 function buildSlides() {
+  slideQuizState = {};
   const lesson = getLesson();
   const includeVocab = document.getElementById("chk-include-vocab-slide")?.checked ?? true;
   const badge = document.getElementById("slide-deck-badge");
@@ -929,7 +976,7 @@ function jumpToSlide(idx) {
   renderSlideStage();
 }
 
-function renderSlideStage() {
+function renderSlideStageBase() {
   const s = slidesData[currentSlideIdx] || slidesData[0];
   slideSolutionVisible = false;
   document.getElementById("slide-counter").textContent = `Slide ${currentSlideIdx + 1} / ${slidesData.length}`;
@@ -965,6 +1012,7 @@ function renderSlideStage() {
     .replace(/text-blue-800/g, "text-sky-600")
     .replace(/color:#93c5fd/gi, "color:#0284c7")
     .replace(/color:#cbd5e1/gi, "color:#0284c7");
+  const quizHtml = (s.quiz && s.quiz.length) ? buildSlideQuizHtml(s, currentSlideIdx) : "";
   const brightSol = normalizeGameTex(String(s.solution || ""))
     .replace(/text-emerald-200/g, "text-sky-600 font-medium");
 
@@ -980,7 +1028,7 @@ function renderSlideStage() {
       ${s.subtitle && s.subtitle.trim() ? `<p class="text-lg md:text-2xl text-sky-600 font-bold italic leading-snug">${normalizeGameTex(s.subtitle)}</p>` : ""}
     </div>
     <div class="slide-math-card rounded-2xl p-6 md:p-8 text-xl md:text-3xl text-slate-800 leading-relaxed space-y-4 [&_p]:text-lg [&_p]:md:text-2xl [&_span.italic]:text-lg [&_span.italic]:md:text-2xl">
-      ${brightBody}
+      ${brightBody}${quizHtml}
     </div>
     ${s.solution ? `
       <div id="slide-solution-box" class="hidden slide-solution-card rounded-2xl p-6 md:p-7 text-lg md:text-2xl text-slate-900 leading-relaxed space-y-2.5">
@@ -1010,6 +1058,82 @@ document.addEventListener("keydown", (e) => {
   if (tag === "input" || tag === "textarea" || tag === "select") return;
   if (e.key === "ArrowRight") { e.preventDefault(); nextSlide(); }
   else if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
+});
+
+let slideQuizState = {};
+
+function buildSlideQuizHtml(s, si) {
+  const opt = "flex items-center gap-3 text-left p-3 md:p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-blue-600 hover:bg-blue-50 text-lg md:text-2xl transition";
+  return `<div class="space-y-7 mt-3">` + s.quiz.map((q, qi) => `
+    <div class="space-y-3">
+      <p class="font-extrabold text-blue-950 text-xl md:text-3xl"><span class="inline-block bg-blue-900 text-white rounded-full px-3 mr-2">${qi + 1}</span>${normalizeGameTex(q.q)}</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${q.options.map((o, oi) => `<button type="button" id="sq-${si}-${qi}-${oi}" onclick="answerSlideQuiz(${si},${qi},${oi})" class="${opt}"><span class="inline-flex w-9 h-9 shrink-0 rounded-full bg-blue-900 text-white font-bold items-center justify-center">${"ABCD"[oi]}</span><span>${normalizeGameTex(o)}</span></button>`).join("")}
+      </div>
+      <div id="sq-fb-${si}-${qi}" class="hidden"></div>
+    </div>`).join("") + `<p class="text-sm md:text-base text-sky-700 italic">Click an answer (or press A, B, C, D) to check it.</p></div>`;
+}
+
+function answerSlideQuiz(si, qi, oi) {
+  const s = slidesData[si];
+  if (!s || !s.quiz || !s.quiz[qi]) return;
+  const key = `${si}-${qi}`;
+  if (slideQuizState[key] !== undefined) return;
+  slideQuizState[key] = oi;
+  paintSlideQuiz(si, qi);
+}
+
+function paintSlideQuiz(si, qi) {
+  const s = slidesData[si];
+  if (!s || !s.quiz) return;
+  const q = s.quiz[qi], chosen = slideQuizState[`${si}-${qi}`];
+  if (chosen === undefined) return;
+  q.options.forEach((_, oi) => {
+    const b = document.getElementById(`sq-${si}-${qi}-${oi}`);
+    if (!b) return;
+    b.disabled = true;
+    b.classList.remove("hover:border-blue-600", "hover:bg-blue-50", "border-slate-300", "bg-white");
+    if (oi === q.answer) b.classList.add("border-emerald-500", "bg-emerald-50");
+    else if (oi === chosen) b.classList.add("border-rose-500", "bg-rose-50");
+    else b.classList.add("opacity-60", "bg-white", "border-slate-300");
+  });
+  const fb = document.getElementById(`sq-fb-${si}-${qi}`);
+  if (!fb) return;
+  const ok = chosen === q.answer;
+  fb.className = `rounded-xl p-3 md:p-4 text-base md:text-2xl font-semibold border ${ok ? "bg-emerald-50 border-emerald-400 text-emerald-950" : "bg-rose-50 border-rose-400 text-rose-950"}`;
+  fb.innerHTML = (ok ? "&#10004; Correct! " : `&#10008; Not quite. The correct answer is <strong>${"ABCD"[q.answer]}</strong>. `) + normalizeGameTex(q.exp || "");
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(fb, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });
+  }
+}
+
+function renderSlideStage() {
+  renderSlideStageBase();
+  const s = slidesData[currentSlideIdx];
+  if (s && s.quiz) s.quiz.forEach((_, qi) => paintSlideQuiz(currentSlideIdx, qi));
+}
+
+function slidesDataForExport() {
+  return slidesData.map(s => {
+    if (!s.quiz) return s;
+    const list = s.quiz.map((q, qi) => `<p><strong>${qi + 1}.</strong> ${q.q}</p><p class="pl-4">${q.options.map((o, oi) => "<strong>" + "ABCD"[oi] + ".</strong> " + o).join(" &nbsp; ")}</p>`).join("");
+    const keys = s.quiz.map((q, qi) => `<p><strong>${qi + 1} – ${"ABCD"[q.answer]}.</strong> ${q.exp || ""}</p>`).join("");
+    return { ...s, body: (s.body || "") + list, solution: keys };
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  const panel = document.getElementById("panel-slides");
+  if (!panel || panel.classList.contains("hidden")) return;
+  const tag = ((e.target && e.target.tagName) || "").toLowerCase();
+  if (tag === "input" || tag === "textarea" || tag === "select") return;
+  const s = slidesData[currentSlideIdx];
+  if (!s || !s.quiz || e.ctrlKey || e.metaKey || e.altKey || (e.key || "").length !== 1) return;
+  const k = e.key.toUpperCase();
+  const oi = "ABCD".indexOf(k) >= 0 ? "ABCD".indexOf(k) : "1234".indexOf(k);
+  if (oi < 0) return;
+  const qi = s.quiz.findIndex((_, i) => slideQuizState[`${currentSlideIdx}-${i}`] === undefined);
+  if (qi >= 0) { e.preventDefault(); answerSlideQuiz(currentSlideIdx, qi, oi); }
 });
 
 function prevSlide() {
@@ -1070,16 +1194,16 @@ function renderGameMathContainer(el) {
   }
 }
 
-function getGameQuestions10(lesson) {
+function getGameQuestions10(lesson, part = "bell") {
   const englishBank = [
     {
       vi: "",
       en: "In square $ABCD$ with center $O$, what is the angle $(\\overrightarrow{OB}, \\overrightarrow{BD})$?",
       optionsVi: [],
       optionsEn: ["$0^\\circ$", "$45^\\circ$", "$90^\\circ$", "$180^\\circ$"],
-      answer: 0,
+      answer: 3,
       expVi: "",
-      expEn: "Vectors $\\overrightarrow{OB}$ and $\\overrightarrow{BD}$ point in the same direction, so $(\\overrightarrow{OB}, \\overrightarrow{BD}) = 0^\\circ$."
+      expEn: "Since $\\overrightarrow{BD} = -2\\overrightarrow{OB}$, the two vectors point in opposite directions, so $(\\overrightarrow{OB}, \\overrightarrow{BD}) = 180^\\circ$."
     },
     {
       vi: "",
@@ -1174,15 +1298,165 @@ function getGameQuestions10(lesson) {
     }
   ];
 
+  const wheelBank = [
+  {
+    "en": "Two nonzero vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$ are perpendicular, with $|\\overrightarrow{u}| = 3$ and $|\\overrightarrow{v}| = 4$. What is $\\overrightarrow{u} \\cdot \\overrightarrow{v}$?",
+    "optionsEn": [
+      "$12$",
+      "$7$",
+      "$0$",
+      "$-12$"
+    ],
+    "answer": 2,
+    "expEn": "Perpendicular vectors give $\\cos 90^\\circ = 0$, so $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$.",
+    "vi": "",
+    "optionsVi": [],
+    "expVi": ""
+  },
+  {
+    "en": "For two nonzero vectors, $\\overrightarrow{u} \\cdot \\overrightarrow{v} > 0$. What can we say about the angle $(\\overrightarrow{u}, \\overrightarrow{v})$?",
+    "optionsEn": [
+      "It is acute ($0^\\circ \\le (\\overrightarrow{u}, \\overrightarrow{v}) < 90^\\circ$)",
+      "It is exactly $90^\\circ$",
+      "It is obtuse ($90^\\circ < (\\overrightarrow{u}, \\overrightarrow{v}) \\le 180^\\circ$)",
+      "It is always $0^\\circ$"
+    ],
+    "answer": 0,
+    "expEn": "Since $|\\overrightarrow{u}||\\overrightarrow{v}| > 0$, the dot product has the sign of $\\cos(\\overrightarrow{u}, \\overrightarrow{v})$; a positive cosine means an angle below $90^\\circ$.",
+    "vi": "",
+    "optionsVi": [],
+    "expVi": ""
+  },
+  {
+    "en": "In $Oxy$, let $\\overrightarrow{a} = (2; 3)$ and $\\overrightarrow{b} = (4; -1)$. Find $\\overrightarrow{a} \\cdot \\overrightarrow{b}$.",
+    "optionsEn": [
+      "$11$",
+      "$5$",
+      "$-5$",
+      "$7$"
+    ],
+    "answer": 1,
+    "expEn": "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = 2 \\cdot 4 + 3 \\cdot (-1) = 8 - 3 = 5$.",
+    "vi": "",
+    "optionsVi": [],
+    "expVi": ""
+  },
+  {
+    "en": "In $Oxy$, the vectors $\\overrightarrow{a} = (1; -2)$ and $\\overrightarrow{b} = (k; 3)$ are perpendicular. Find $k$.",
+    "optionsEn": [
+      "$k = -6$",
+      "$k = 6$",
+      "$k = 2$",
+      "$k = -2$"
+    ],
+    "answer": 1,
+    "expEn": "$\\overrightarrow{a} \\cdot \\overrightarrow{b} = k + (-2) \\cdot 3 = k - 6 = 0$, so $k = 6$.",
+    "vi": "",
+    "optionsVi": [],
+    "expVi": ""
+  },
+  {
+    "en": "Find the length $|\\overrightarrow{a}|$ of the vector $\\overrightarrow{a} = (3; -4)$.",
+    "optionsEn": [
+      "$7$",
+      "$1$",
+      "$5$",
+      "$25$"
+    ],
+    "answer": 2,
+    "expEn": "$|\\overrightarrow{a}| = \\sqrt{3^2 + (-4)^2} = \\sqrt{25} = 5$.",
+    "vi": "",
+    "optionsVi": [],
+    "expVi": ""
+  },
+  {
+    "en": "In $Oxy$, find the angle between $\\overrightarrow{a} = (1; 1)$ and $\\overrightarrow{b} = (1; 0)$.",
+    "optionsEn": [
+      "$30^\\circ$",
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "$90^\\circ$"
+    ],
+    "answer": 1,
+    "expEn": "$\\cos(\\overrightarrow{a}, \\overrightarrow{b}) = \\dfrac{1 \\cdot 1 + 1 \\cdot 0}{\\sqrt{2} \\cdot 1} = \\dfrac{\\sqrt{2}}{2}$, so the angle is $45^\\circ$.",
+    "vi": "",
+    "optionsVi": [],
+    "expVi": ""
+  },
+  {
+    "en": "Which identity is true for all vectors $\\overrightarrow{a}$ and $\\overrightarrow{b}$?",
+    "optionsEn": [
+      "$(\\overrightarrow{a} + \\overrightarrow{b})^2 = \\overrightarrow{a}^2 + \\overrightarrow{b}^2$",
+      "$(\\overrightarrow{a} + \\overrightarrow{b})^2 = \\overrightarrow{a}^2 + 2\\overrightarrow{a} \\cdot \\overrightarrow{b} + \\overrightarrow{b}^2$",
+      "$(\\overrightarrow{a} + \\overrightarrow{b})^2 = \\overrightarrow{a}^2 - 2\\overrightarrow{a} \\cdot \\overrightarrow{b} + \\overrightarrow{b}^2$",
+      "$(\\overrightarrow{a} + \\overrightarrow{b})^2 = 2(\\overrightarrow{a}^2 + \\overrightarrow{b}^2)$"
+    ],
+    "answer": 1,
+    "expEn": "Expand $(\\overrightarrow{a} + \\overrightarrow{b}) \\cdot (\\overrightarrow{a} + \\overrightarrow{b})$ with the distributive and commutative properties.",
+    "vi": "",
+    "optionsVi": [],
+    "expVi": ""
+  },
+  {
+    "en": "Given $|\\overrightarrow{a}| = 1$, $|\\overrightarrow{b}| = 2$ and $\\overrightarrow{a} \\cdot \\overrightarrow{b} = 1$. Find $|\\overrightarrow{a} - \\overrightarrow{b}|^2$.",
+    "optionsEn": [
+      "$5$",
+      "$1$",
+      "$7$",
+      "$3$"
+    ],
+    "answer": 3,
+    "expEn": "$|\\overrightarrow{a} - \\overrightarrow{b}|^2 = \\overrightarrow{a}^2 - 2\\overrightarrow{a} \\cdot \\overrightarrow{b} + \\overrightarrow{b}^2 = 1 - 2 + 4 = 3$.",
+    "vi": "",
+    "optionsVi": [],
+    "expVi": ""
+  },
+  {
+    "en": "$ABC$ is an equilateral triangle with side $4$. Find $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$.",
+    "optionsEn": [
+      "$16$",
+      "$-8$",
+      "$8\\sqrt{3}$",
+      "$8$"
+    ],
+    "answer": 3,
+    "expEn": "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 4 \\cdot 4 \\cdot \\cos 60^\\circ = 8$.",
+    "vi": "",
+    "optionsVi": [],
+    "expVi": ""
+  },
+  {
+    "en": "A force of $20\\text{ N}$ moves an object $5\\text{ m}$ in a direction that makes $60^\\circ$ with the force. Find the work done.",
+    "optionsEn": [
+      "$100\\text{ J}$",
+      "$50\\sqrt{3}\\text{ J}$",
+      "$0\\text{ J}$",
+      "$50\\text{ J}$"
+    ],
+    "answer": 3,
+    "expEn": "$A = 20 \\cdot 5 \\cdot \\cos 60^\\circ = 50\\text{ J}$.",
+    "vi": "",
+    "optionsVi": [],
+    "expVi": ""
+  }
+];
+
+  const bank = part === "wheel" ? wheelBank : englishBank;
   const base = (lesson && lesson.id === "bai-11") ? [] : [...(lesson?.questions || [])];
-  const combined = [...base, ...englishBank];
-  return combined.slice(0, 10).map(q => {
+  const combined = [...base, ...bank];
+  // Đáp án đúng đặt ở vị trí A/B/C/D thay đổi cố định (không phải lúc nào cũng là A)
+  const SLOTS = [2, 0, 3, 1, 1, 3, 0, 2, 3, 1];
+  return combined.slice(0, 10).map((q, idx) => {
     const enPrompt = normalizeGameTex(q.en || q.vi || "");
     const rawOpts = (q.optionsEn && q.optionsEn.length === 4) ? q.optionsEn : (q.optionsVi || q.options || []);
+    const opts = rawOpts.map(o => normalizeGameTex(o));
+    const correct = opts.splice(Number(q.answer) || 0, 1)[0];
+    const slot = Math.min(SLOTS[(idx + (part === "wheel" ? 3 : 0)) % SLOTS.length], opts.length);
+    opts.splice(slot, 0, correct);
     return {
       en: enPrompt,
-      options: rawOpts.map(o => normalizeGameTex(o)),
-      answer: Number(q.answer) || 0,
+      options: opts,
+      answer: slot,
       expEn: normalizeGameTex(q.expEn || q.explanationEn || q.explanationVi || q.explanation || "")
     };
   });
@@ -1294,7 +1568,7 @@ function renderGameArena() {
   const lesson = getLesson();
 
   if (activeGame === "bell") {
-    const qList = getGameQuestions10(lesson);
+    const qList = getGameQuestions10(lesson, "bell");
     if (gameQuestionIdx >= qList.length) {
       arena.innerHTML = `
         <div class="text-center py-8 space-y-5">
@@ -1383,7 +1657,7 @@ function renderGameArena() {
       </div>
     `;
   } else {
-    const qList = getGameQuestions10(lesson);
+    const qList = getGameQuestions10(lesson, "wheel");
     const qIdx = wheelAnsweredCount % qList.length;
     const q = qList[qIdx];
     const teamLabel = wheelSelectedStudent || "Chưa chọn đội";
@@ -1438,7 +1712,7 @@ function renderGameArena() {
 
 function answerBellGame(optIdx) {
   const lesson = getLesson();
-  const qList = getGameQuestions10(lesson);
+  const qList = getGameQuestions10(lesson, "bell");
   const q = qList[gameQuestionIdx];
   const st = document.getElementById("bell-status");
   if (!st || !q) return;
@@ -1460,7 +1734,7 @@ let wheelLastAnswerStatus = "";
 
 function answerWheelGame(optIdx) {
   const lesson = getLesson();
-  const qList = getGameQuestions10(lesson);
+  const qList = getGameQuestions10(lesson, "wheel");
   const q = qList[wheelAnsweredCount % qList.length];
   const st = document.getElementById("wheel-q-status");
   if (!st || !q) return;
@@ -2691,7 +2965,7 @@ function exportSlidesHTML() {
   const lesson = getLesson();
   if (!slidesData || !slidesData.length) buildSlides();
   const assetBase = new URL("assets/", window.location.href).href;
-  const deckJson = JSON.stringify(slidesData).replace(/<\/script/gi, "<\\/script").split("assets/bai11-").join(assetBase + "bai11-");
+  const deckJson = JSON.stringify(slidesDataForExport()).replace(/<\/script/gi, "<\\/script").split("assets/bai11-").join(assetBase + "bai11-");
   const titleStr = `${lesson.titleVi} — ${lesson.titleEn}`;
   const slideHtml = `<!DOCTYPE html>
 <html lang="vi">

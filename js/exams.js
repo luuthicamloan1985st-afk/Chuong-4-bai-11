@@ -1,4 +1,4 @@
-let examState = JSON.parse(localStorage.getItem("math_exams_v8")) || {
+let examState = JSON.parse(localStorage.getItem("math_exams_v9")) || {
   exams: DEFAULT_EXAMS,
   currentExamId: "de-bai-11",
   submissions: []
@@ -6,7 +6,7 @@ let examState = JSON.parse(localStorage.getItem("math_exams_v8")) || {
 let showAllSolutionsMode = false;
 
 function saveExamState() {
-  localStorage.setItem("math_exams_v8", JSON.stringify(examState));
+  localStorage.setItem("math_exams_v9", JSON.stringify(examState));
 }
 
 function getCurrentExam() {
@@ -96,12 +96,32 @@ function shuffleWithRng(arr, rng) {
   return copy;
 }
 
+function uniqOpt(txt, seen) {
+  let t = String(txt), g = 0;
+  while (seen.has(t) && g < 40) {
+    const mm = t.match(/^\$(m = )?(-?\d+)\$$/);
+    if (!mm) break;
+    g++;
+    t = "$" + (mm[1] || "") + (Number(mm[2]) + g) + "$";
+  }
+  seen.add(t);
+  return t;
+}
+
 function makeMcQ(level, vi, en, correctVi, correctEn, wrongsVi, wrongsEn, expVi, expEn, rng) {
+  // Bảo đảm 4 phương án khác nhau (tránh trùng đáp án đúng)
+  const seen = new Set([String(correctVi)]);
+  const wv = [], we = [];
+  for (let i = 0; i < 3; i++) {
+    const nv = uniqOpt(wrongsVi[i], seen);
+    wv.push(nv);
+    we.push(wrongsEn[i] === wrongsVi[i] ? nv : wrongsEn[i]);
+  }
   const packed = [
     { vi: correctVi, en: correctEn, ok: true },
-    { vi: wrongsVi[0], en: wrongsEn[0], ok: false },
-    { vi: wrongsVi[1], en: wrongsEn[1], ok: false },
-    { vi: wrongsVi[2], en: wrongsEn[2], ok: false }
+    { vi: wv[0], en: we[0], ok: false },
+    { vi: wv[1], en: we[1], ok: false },
+    { vi: wv[2], en: we[2], ok: false }
   ];
   const sh = shuffleWithRng(packed, rng);
   return {
@@ -778,11 +798,10 @@ function generateDynamicBai11Exam(baseExam, rng) {
   const dotEqBC = -(sideEq * sideEq) / 2;
 
   const mAns = randNonZero(rng, -4, 4);
-  const a1 = randNonZero(rng, 2, 5);
-  const b2 = randNonZero(rng, -4, 4);
-  // a1 * b1 + mAns * b2 = 0 => pick k such that b1 = -k*b2, a1 = k*mAns
-  const kScale = pickOne(rng, [2, 3]);
-  const pU1 = kScale * mAns, pV1 = -kScale * b2, pV2 = b2; // pU1*pV1 + m*pV2 = 0 => m = mAns
+  const pU1 = randInt(rng, 2, 5);
+  const tScale = pickOne(rng, [1, -1, 2]);
+  // pU1*pV1 + m*pV2 = 0 với pV1 = -mAns*t, pV2 = pU1*t  =>  m = mAns
+  const pV1 = -mAns * tScale, pV2 = pU1 * tScale;
 
   const triples = [[3, 4, 5], [5, 12, 13], [6, 8, 10]];
   const [la, lb, lc] = pickOne(rng, triples);
@@ -795,11 +814,26 @@ function generateDynamicBai11Exam(baseExam, rng) {
   // Choose A(xA, yA), B(xB, yB) with yA*yB = r1*r2 - xA*xB and xA+xB = r1+r2
   const mPresets = [
     { ax: 1, ay: 2, bx: -4, by: 3, r1: -1, r2: -2, sumR: -3 },
-    { ax: 2, ay: 1, bx: -5, by: 6, r1: -1, r2: -2, sumR: -3 },
+    { ax: 2, ay: 3, bx: -5, by: 4, r1: -1, r2: -2, sumR: -3 },
     { ax: 0, ay: 2, bx: 5, by: 3, r1: 2, r2: 3, sumR: 5 },
     { ax: -1, ay: 3, bx: 6, by: 2, r1: 0, r2: 5, sumR: 5 }
   ];
   const mp = pickOne(rng, mPresets);
+  // ---- Phần III (trả lời ngắn): dữ liệu RIÊNG, khác hẳn Phần I ----
+  const saPairs = [[2, 3], [2, 5], [4, 3], [4, 5], [2, 4]];
+  const [sp, sq] = pickOne(rng, saPairs);
+  const sAB = (sp * sq) / 2;                       // a·b khi góc 60°
+  const sa1 = 2 * sp * sp + sAB - sq * sq;         // (2a - b)·(a + b)
+  const sumPresets = [[5, 5, 7, 8], [6, 8, 22, 12], [4, 4, 16, 8]];
+  const [pa, pb, pab, psum] = pickOne(rng, sumPresets);
+  const tx = randInt(rng, -3, 3), ty = randInt(rng, -3, 3);
+  const d1 = randNonZero(rng, -4, 4), d2 = randNonZero(rng, -4, 4);
+  const e1 = randNonZero(rng, -4, 4), e2 = randNonZero(rng, -4, 4);
+  const sa3 = d1 * e1 + d2 * e2;                   // AB·AC
+  const oyP = pickOne(rng, [{"ax":-4,"ay":-2,"bx":1,"by":1,"r1":-3,"r2":2},{"ax":-2,"ay":3,"bx":3,"by":4,"r1":1,"r2":6},{"ax":2,"ay":-2,"bx":-3,"by":-1,"r1":-4,"r2":1},{"ax":4,"ay":-1,"bx":-1,"by":2,"r1":-2,"r2":3}]);
+  const oyS = oyP.ay + oyP.by;
+  const oyQ = oyP.ay * oyP.by + oyP.ax * oyP.bx;
+
 
   const mc12 = [
     makeMcQ("NB",
@@ -1029,38 +1063,39 @@ function generateDynamicBai11Exam(baseExam, rng) {
     });
   });
 
+  const sgn = (n) => (n < 0 ? `- ${-n}` : `+ ${n}`);
   const short4 = [
     {
       level: "NB",
-      vi: `Câu 1: Trong mặt phẳng $Oxy$, cho $\\overrightarrow{u} = (${u1}; ${u2})$ và $\\overrightarrow{v} = (${v1}; ${v2})$. Tính tích vô hướng $\\overrightarrow{u} \\cdot \\overrightarrow{v}$.`,
-      en: `Question 1: In $Oxy$, given $\\overrightarrow{u} = (${u1}; ${u2})$ and $\\overrightarrow{v} = (${v1}; ${v2})$. Compute $\\overrightarrow{u} \\cdot \\overrightarrow{v}$.`,
-      answers: [String(dotUV)],
-      expVi: `$\\overrightarrow{u} \\cdot \\overrightarrow{v} = (${u1})(${v1}) + (${u2})(${v2}) = ${dotUV}$.`,
-      expEn: `$\\overrightarrow{u} \\cdot \\overrightarrow{v} = ${dotUV}$.`
+      vi: `Câu 1: Trong mặt phẳng $Oxy$, cho $A(${tx}; ${ty})$, $B(${tx + d1}; ${ty + d2})$ và $C(${tx + e1}; ${ty + e2})$. Tính tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$.`,
+      en: `Question 1: In $Oxy$, given $A(${tx}; ${ty})$, $B(${tx + d1}; ${ty + d2})$ and $C(${tx + e1}; ${ty + e2})$. Compute $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$.`,
+      answers: [String(sa3)],
+      expVi: `$\\overrightarrow{AB} = (${d1}; ${d2})$, $\\overrightarrow{AC} = (${e1}; ${e2})$ nên $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = (${d1})(${e1}) + (${d2})(${e2}) = ${sa3}$.`,
+      expEn: `$\\overrightarrow{AB} = (${d1}; ${d2})$, $\\overrightarrow{AC} = (${e1}; ${e2})$, so $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = ${sa3}$.`
     },
     {
       level: "TH",
-      vi: `Câu 2: Trong mặt phẳng $Oxy$, cho $\\overrightarrow{a} = (${pU1}; m)$ và $\\overrightarrow{b} = (${pV1}; ${pV2})$. Tìm $m$ để $\\overrightarrow{a} \\perp \\overrightarrow{b}$.`,
-      en: `Question 2: In $Oxy$, given $\\overrightarrow{a} = (${pU1}; m)$ and $\\overrightarrow{b} = (${pV1}; ${pV2})$. Find $m$ so that $\\overrightarrow{a} \\perp \\overrightarrow{b}$.`,
-      answers: [String(mAns)],
-      expVi: `$\\overrightarrow{a} \\cdot \\overrightarrow{b} = 0 \\Leftrightarrow m = ${mAns}$.`,
-      expEn: `$\\overrightarrow{a} \\cdot \\overrightarrow{b} = 0 \\Leftrightarrow m = ${mAns}$.`
+      vi: `Câu 2: Cho hai vectơ $\\overrightarrow{a}, \\overrightarrow{b}$ có $|\\overrightarrow{a}| = ${sp}$, $|\\overrightarrow{b}| = ${sq}$ và $(\\overrightarrow{a}, \\overrightarrow{b}) = 60^\\circ$. Tính $(2\\overrightarrow{a} - \\overrightarrow{b}) \\cdot (\\overrightarrow{a} + \\overrightarrow{b})$.`,
+      en: `Question 2: Given $|\\overrightarrow{a}| = ${sp}$, $|\\overrightarrow{b}| = ${sq}$ and $(\\overrightarrow{a}, \\overrightarrow{b}) = 60^\\circ$. Compute $(2\\overrightarrow{a} - \\overrightarrow{b}) \\cdot (\\overrightarrow{a} + \\overrightarrow{b})$.`,
+      answers: [String(sa1)],
+      expVi: `$\\overrightarrow{a} \\cdot \\overrightarrow{b} = ${sp} \\cdot ${sq} \\cdot \\cos 60^\\circ = ${sAB}$ nên $(2\\overrightarrow{a} - \\overrightarrow{b}) \\cdot (\\overrightarrow{a} + \\overrightarrow{b}) = 2|\\overrightarrow{a}|^2 + \\overrightarrow{a} \\cdot \\overrightarrow{b} - |\\overrightarrow{b}|^2 = ${2 * sp * sp} + ${sAB} - ${sq * sq} = ${sa1}$.`,
+      expEn: `$\\overrightarrow{a} \\cdot \\overrightarrow{b} = ${sAB}$, so the expression equals $2|\\overrightarrow{a}|^2 + \\overrightarrow{a} \\cdot \\overrightarrow{b} - |\\overrightarrow{b}|^2 = ${sa1}$.`
+    },
+    {
+      level: "TH",
+      vi: `Câu 3: Cho hai vectơ $\\overrightarrow{a}, \\overrightarrow{b}$ có $|\\overrightarrow{a}| = ${pa}$, $|\\overrightarrow{b}| = ${pb}$ và $\\overrightarrow{a} \\cdot \\overrightarrow{b} = ${pab}$. Tính $|\\overrightarrow{a} + \\overrightarrow{b}|$.`,
+      en: `Question 3: Given $|\\overrightarrow{a}| = ${pa}$, $|\\overrightarrow{b}| = ${pb}$ and $\\overrightarrow{a} \\cdot \\overrightarrow{b} = ${pab}$. Compute $|\\overrightarrow{a} + \\overrightarrow{b}|$.`,
+      answers: [String(psum)],
+      expVi: `$|\\overrightarrow{a} + \\overrightarrow{b}|^2 = ${pa * pa} + 2 \\cdot ${pab} + ${pb * pb} = ${psum * psum}$ nên $|\\overrightarrow{a} + \\overrightarrow{b}| = ${psum}$.`,
+      expEn: `$|\\overrightarrow{a} + \\overrightarrow{b}|^2 = ${psum * psum}$, so $|\\overrightarrow{a} + \\overrightarrow{b}| = ${psum}$.`
     },
     {
       level: "VD",
-      vi: `Câu 3: Trong mặt phẳng $Oxy$, cho $A(${mp.ax}; ${mp.ay}), B(${mp.bx}; ${mp.by})$ và $M(t; 0) \\in Ox$. Tính tổng các giá trị của $t$ để $\\widehat{AMB} = 90^\\circ$.`,
-      en: `Question 3: In $Oxy$, given $A(${mp.ax}; ${mp.ay}), B(${mp.bx}; ${mp.by})$, and $M(t; 0) \\in Ox$. Find the sum of all values of $t$ for which $\\angle AMB = 90^\\circ$.`,
-      answers: [String(mp.sumR)],
-      expVi: `$\\overrightarrow{AM} \\cdot \\overrightarrow{BM} = 0$ có hai nghiệm $t = ${mp.r1}, t = ${mp.r2}$, tổng bằng $${mp.sumR}$.`,
-      expEn: `Sum of roots is $${mp.sumR}$.`
-    },
-    {
-      level: "VD",
-      vi: "Câu 4: Trong mặt phẳng $Oxy$, cho $\\triangle ABC$ có $A(-4; 1), B(2; 4), C(2; -2)$ và trực tâm $H(x_H; y_H)$. Tính $2x_H + y_H$.",
-      en: "Question 4: In $Oxy$, $\\triangle ABC$ has $A(-4; 1), B(2; 4), C(2; -2)$, and orthocenter $H(x_H; y_H)$. Compute $2x_H + y_H$.",
-      answers: ["2"],
-      expVi: "Trực tâm $H\\left(\\frac{1}{2}; 1\\right) \\Rightarrow 2x_H + y_H = 2$.",
-      expEn: "Orthocenter $H\\left(\\frac{1}{2}; 1\\right) \\Rightarrow 2x_H + y_H = 2$."
+      vi: `Câu 4: Trong mặt phẳng $Oxy$, cho $A(${oyP.ax}; ${oyP.ay}), B(${oyP.bx}; ${oyP.by})$ và $M(0; t) \\in Oy$. Tính tích các giá trị của $t$ để $\\widehat{AMB} = 90^\\circ$.`,
+      en: `Question 4: In $Oxy$, given $A(${oyP.ax}; ${oyP.ay}), B(${oyP.bx}; ${oyP.by})$ and $M(0; t) \\in Oy$. Find the product of all values of $t$ for which $\\angle AMB = 90^\\circ$.`,
+      answers: [String(oyP.r1 * oyP.r2)],
+      expVi: `$\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = ${-oyP.ax * -oyP.bx} + (${oyP.ay} - t)(${oyP.by} - t) = t^2 ${sgn(-oyS)}t ${sgn(oyQ)} = 0$ có hai nghiệm $t = ${oyP.r1}$ và $t = ${oyP.r2}$ nên tích bằng $${oyP.r1 * oyP.r2}$.`,
+      expEn: `$\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0$ gives $t = ${oyP.r1}$ and $t = ${oyP.r2}$, product $= ${oyP.r1 * oyP.r2}$.`
     }
   ];
 
@@ -1111,6 +1146,8 @@ function generateUniqueExamForStudent(forceRandom = true) {
 }
 
 function onStudentIdentityChange() {
+  // Chế độ học sinh: không đổi đề khi nhập tên (tránh mất bài đang làm)
+  if (typeof isStudentMode !== "undefined" && isStudentMode) return;
   const autoChk = document.getElementById("chk-auto-unique-per-student");
   if (!autoChk || !autoChk.checked) return;
   const stuName = (document.getElementById("stu-fullname")?.value || "").trim().toLowerCase();
@@ -1637,9 +1674,66 @@ window.addEventListener("keyup", (e) => {
 });
 
 
+function escHtmlSafe(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function buildSubmitNotice(enOnly, fullName, sentToTeacher) {
+  const nm = escHtmlSafe(fullName);
+  const note = sentToTeacher
+    ? (enOnly
+        ? `&#10004; The result of <strong>${nm}</strong> has been sent to your teacher.`
+        : `&#10004; Kết quả của <strong>${nm}</strong> đã được gửi cho giáo viên.`)
+    : (enOnly
+        ? `&#9888; Your teacher has not enabled automatic score collection, so this result is saved on this device only. Please press <strong>Copy my result</strong> and send it to your teacher.`
+        : `&#9888; Giáo viên chưa bật nhận điểm tự động nên kết quả chỉ lưu trên máy này. Hãy bấm <strong>Sao chép kết quả</strong> rồi gửi cho thầy/cô.`);
+  const cls = sentToTeacher ? "bg-sky-50 border-sky-300 text-sky-950" : "bg-amber-50 border-amber-400 text-amber-950";
+  return `<div class="mt-2 ${cls} border text-xs md:text-sm font-bold px-3.5 py-2 rounded-xl">${note}</div>
+    <button type="button" onclick="copySubmissionResult()" class="mt-2 bg-blue-700 hover:bg-blue-800 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg">&#128203; ${enOnly ? "Copy my result" : "Sao chép kết quả"}</button>`;
+}
+
+function copySubmissionResult() {
+  const r = examState.submissions[0];
+  if (!r) return;
+  const txt = `Họ tên: ${r.name} | Lớp: ${r.stuClass} | Mã HS: ${r.stuCode} | ${r.examTitle} | Điểm: ${r.score}/10 | ${r.detail} | ${r.time}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast("Đã sao chép kết quả! Hãy dán và gửi cho giáo viên.")).catch(() => showToast(txt));
+  } else {
+    showToast(txt);
+  }
+}
+
+function lockExamAfterSubmit() {
+  examSubmittedByStudent = true;
+  if (typeof window.releaseExamGuard === "function") window.releaseExamGuard();
+  document.querySelectorAll("#exam-questions-area input, #stu-fullname, #stu-class, #stu-code").forEach(el => { el.disabled = true; });
+  document.querySelectorAll('button[onclick="submitAndGradeExam()"]').forEach(b => {
+    b.disabled = true;
+    b.classList.add("opacity-50", "cursor-not-allowed");
+  });
+}
+
+function unlockExamForRetry() {
+  examSubmittedByStudent = false;
+  document.querySelectorAll("#exam-questions-area input, #stu-fullname, #stu-class, #stu-code").forEach(el => { el.disabled = false; });
+  document.querySelectorAll('button[onclick="submitAndGradeExam()"]').forEach(b => {
+    b.disabled = false;
+    b.classList.remove("opacity-50", "cursor-not-allowed");
+  });
+}
+
 function submitAndGradeExam(isAutoSubmit = false, autoReason = "") {
+  if (examIsSubmitted) return;
   const exam = getActiveExamForRender();
   const enOnly = isEnglishStudentExam(exam);
+  const nameEl = document.getElementById("stu-fullname"), classEl = document.getElementById("stu-class");
+  if (!isAutoSubmit && (!nameEl.value.trim() || !classEl.value.trim())) {
+    showToast(enOnly ? "Please enter your Full Name and Class before submitting." : "Vui lòng nhập Họ và tên và Lớp trước khi nộp bài!");
+    const miss = !nameEl.value.trim() ? nameEl : classEl;
+    miss.scrollIntoView({ behavior: "smooth", block: "center" });
+    miss.focus();
+    return;
+  }
   const fullName = document.getElementById("stu-fullname").value.trim() || (enOnly ? "Anonymous Student" : "Học sinh ẩn danh");
   const stuClass = document.getElementById("stu-class").value.trim() || (enOnly ? "N/A" : "Chưa ghi lớp");
   const stuCode = document.getElementById("stu-code").value.trim() || "-";
@@ -1781,7 +1875,7 @@ function submitAndGradeExam(isAutoSubmit = false, autoReason = "") {
     fetch(webhookUrl, {
       method: "POST",
       mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(subRecord)
     }).catch(() => {});
   }
@@ -1792,10 +1886,14 @@ function submitAndGradeExam(isAutoSubmit = false, autoReason = "") {
       throwOnError: false
     });
   }
+  resBox.insertAdjacentHTML("beforeend", buildSubmitNotice(enOnly, fullName, !!webhookUrl));
+  lockExamAfterSubmit();
+  resBox.scrollIntoView({ behavior: "smooth", block: "center" });
   showToast(`Đã chấm xong cho ${fullName}: ${totalScore}/10 điểm!`);
 }
 
 function resetExamInputs() {
+  unlockExamForRetry();
   document.getElementById("exam-grading-result").classList.add("hidden");
   resetExamSessionTimerAndViolations();
   renderAssignmentTab();
