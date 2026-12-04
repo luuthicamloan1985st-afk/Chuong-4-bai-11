@@ -1,5 +1,5 @@
 // State (v7 storage key for full bilingual structure + bilingual quiz options + genuine .docx export)
-let appState = JSON.parse(localStorage.getItem("math_edu_portal_v35")) || DEFAULT_DATA;
+let appState = JSON.parse(localStorage.getItem("math_edu_portal_v36")) || DEFAULT_DATA;
 let currentGrade = 10;
 let currentLessonId = "bai-11";
 let uiLang = "vi";
@@ -20,7 +20,7 @@ function getLesson() {
 }
 
 function saveAllChanges() {
-  localStorage.setItem("math_edu_portal_v35", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v36", JSON.stringify(appState));
   if (!isEditMode) renderMath();
   showToast("Đã lưu toàn bộ nội dung giáo án (Việt & Anh) vào trình duyệt!");
 }
@@ -207,7 +207,7 @@ function toggleDigitalCompBox(show) {
 function updateLessonField(field, value) {
   const lesson = getLesson();
   lesson[field] = value;
-  localStorage.setItem("math_edu_portal_v35", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v36", JSON.stringify(appState));
 }
 
 function toggleEditMode() {
@@ -614,37 +614,15 @@ const CUSTOM_PPT_SLIDES = {
       "tag": "MỞ ĐẦU · TÌNH HUỐNG KÉO VALI",
       "title": "Mở đầu: Kéo chiếc vali (1/2)",
       "subtitle": "Warm-up: Pulling a suitcase",
-      "speakEn": "Before the new lesson, let's try a familiar situation: pulling a suitcase. Which of these three ways do you think moves the suitcase forward most effectively? Minh pulls a suitcase with a constant force of 50 newtons. The handle makes angle phi with the forward direction: 0, 60 or 90 degrees. In case three, can the suitcase move forward?",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\"><p>Minh kéo chiếc vali đứng yên trên sàn nằm ngang bằng một lực không đổi có độ lớn $50\\text{ N}$. Dây kéo hợp với hướng đi về phía trước một góc $\\varphi$:</p><p>① $\\varphi = 0^\\circ$ (kéo ngang về phía trước) &nbsp;&nbsp; ② $\\varphi = 60^\\circ$ (kéo chếch lên) &nbsp;&nbsp; ③ $\\varphi = 90^\\circ$ (kéo thẳng đứng lên trên)</p><p><strong>Cách nào giúp vali dịch chuyển về phía trước hiệu quả nhất? Ở cách ③, vali có dịch chuyển về phía trước được không?</strong></p></div>"
+      "speakEn": "Before the new lesson, let us try a familiar situation: pulling a suitcase. Minh pulls a suitcase with a constant force of 50 newtons. The handle makes angle phi with the forward direction: 0, 60 or 90 degrees. Which way moves the suitcase forward most effectively? In case three, can the suitcase move forward? Write down your prediction. After we learn a new concept, we will test it with a calculation.",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\"><p>Minh kéo chiếc vali đứng yên trên sàn nằm ngang bằng một lực không đổi có độ lớn $50\\text{ N}$. Dây kéo hợp với hướng đi về phía trước một góc $\\varphi$:</p><p>① $\\varphi = 0^\\circ$ (kéo ngang về phía trước) &nbsp;&nbsp; ② $\\varphi = 60^\\circ$ (kéo chếch lên) &nbsp;&nbsp; ③ $\\varphi = 90^\\circ$ (kéo thẳng đứng lên trên)</p><p><strong>Cách nào giúp vali dịch chuyển về phía trước hiệu quả nhất? Ở cách ③, vali có dịch chuyển về phía trước được không?</strong></p><p class=\"text-slate-700\"><strong>Hãy ghi lại dự đoán của em.</strong> Sau khi học khái niệm mới, ta sẽ kiểm chứng bằng tính toán.</p>\n</div>"
     },
     {
       "tag": "MỞ ĐẦU · TÌNH HUỐNG KÉO VALI",
       "title": "Mở đầu: Kéo chiếc vali (2/2)",
       "subtitle": "Warm-up: Pulling a suitcase",
-      "speakEn": "Before the new lesson, let's try a familiar situation: pulling a suitcase. Which of these three ways do you think moves the suitcase forward most effectively? Minh pulls a suitcase with a constant force of 50 newtons. The handle makes angle phi with the forward direction: 0, 60 or 90 degrees. In case three, can the suitcase move forward?",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\"><p class=\"text-sky-700 italic\">Minh pulls a suitcase, initially at rest on a horizontal floor, with a constant force of magnitude $50\\text{ N}$. The handle makes angle $\\varphi$ with the forward direction: ① $\\varphi = 0^\\circ$ (pulling horizontally forward), ② $\\varphi = 60^\\circ$ (pulling upward at an angle), ③ $\\varphi = 90^\\circ$ (pulling straight up). Which way moves the suitcase forward most effectively? In case ③, can the suitcase move forward?</p></div>"
-    },
-    {
-      "tag": "MỞ ĐẦU · KIỂM CHỨNG BẰNG CÔNG THỨC TÍNH CÔNG",
-      "title": "Mở đầu: Kiểm chứng dự đoán",
-      "subtitle": "Warm-up: Testing the prediction",
-      "speakEn": "In Physics, you are already familiar with the work formula, where phi is the angle between the displacement OM and the force F. Let us use it to test your prediction, assuming the suitcase moves 10 meters forward. When phi is 0 degrees the work is 500 joules, at 60 degrees it is 250 joules, and at 90 degrees it is 0. So pulling horizontally is most effective, and a force perpendicular to the motion does no work.",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p>Dùng công thức tính công đã học ở Vật lí: $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{OM}| \\cdot \\cos\\varphi$ (J), với $\\varphi$ là góc giữa $\\overrightarrow{OM}$ và $\\overrightarrow{F}$.</p><p>Giả sử ở mỗi cách, vali dịch chuyển $OM = 10$ m về phía trước. <strong>Tính công $A$ khi $\\varphi = 0^\\circ, 60^\\circ, 90^\\circ$ và đối chiếu với dự đoán.</strong></p><hr class=\"border-sky-200\"/><p class=\"text-sky-700 italic\">Use the work formula from Physics, $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{OM}| \\cdot \\cos\\varphi$ (J), where $\\varphi$ is the angle between $\\overrightarrow{OM}$ and $\\overrightarrow{F}$. Suppose the suitcase moves $OM = 10$ m forward in each case. Calculate the work $A$ for $\\varphi = 0^\\circ, 60^\\circ, 90^\\circ$ and compare with your prediction.</p>\n</div>",
-      "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n<p>① $A = 50 \\cdot 10 \\cdot \\cos 0^\\circ = 500$ J &nbsp; ② $A = 50 \\cdot 10 \\cdot \\cos 60^\\circ = 250$ J &nbsp; ③ $A = 50 \\cdot 10 \\cdot \\cos 90^\\circ = 0$ J.</p><p>Góc $\\varphi$ càng nhỏ, công càng lớn: cách ① hiệu quả nhất. Ở cách ③, lực vuông góc với hướng đi nên $A = 0$: lực không đẩy vali tiến về phía trước.</p>\n</div>"
-    },
-    {
-      "tag": "MỞ ĐẦU · GIỚI THIỆU TÍCH VÔ HƯỚNG",
-      "title": "Mở đầu: Tích vô hướng của hai vectơ (1/2)",
-      "subtitle": "Warm-up: Introducing the dot product",
-      "speakEn": "The three results are built from two vectors, yet each is a number. Without the unit, this value is called the dot product of the force F and the displacement OM. When phi is 0 degrees the dot product is 500, at 60 degrees it is 250, and at 90 degrees it is 0. Today we study the dot product of two vectors. To calculate it we need the angle between the vectors, so we start with Section 1.",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\"><p>Ba kết quả $500$, $250$, $0$ đều được tạo từ hai vectơ $\\overrightarrow{F}$ và $\\overrightarrow{OM}$ nhưng là <strong>một số</strong>.</p><p>Không kể đơn vị đo, giá trị này gọi là <strong>tích vô hướng</strong> của hai vectơ $\\overrightarrow{F}$ và $\\overrightarrow{OM}$, kí hiệu $\\overrightarrow{F} \\cdot \\overrightarrow{OM}$.</p><p>$\\varphi = 0^\\circ$: $\\overrightarrow{F} \\cdot \\overrightarrow{OM} = 500$ &nbsp;&nbsp; $\\varphi = 60^\\circ$: $\\overrightarrow{F} \\cdot \\overrightarrow{OM} = 250$ &nbsp;&nbsp; $\\varphi = 90^\\circ$: $\\overrightarrow{F} \\cdot \\overrightarrow{OM} = 0$</p><p><strong>Bài học hôm nay: Tích vô hướng của hai vectơ.</strong> Để tính nó cần góc $\\varphi$ giữa hai vectơ nên ta bắt đầu từ mục 1.</p></div>"
-    },
-    {
-      "tag": "MỞ ĐẦU · GIỚI THIỆU TÍCH VÔ HƯỚNG",
-      "title": "Mở đầu: Tích vô hướng của hai vectơ (2/2)",
-      "subtitle": "Warm-up: Introducing the dot product",
-      "speakEn": "The three results are built from two vectors, yet each is a number. Without the unit, this value is called the dot product of the force F and the displacement OM. When phi is 0 degrees the dot product is 500, at 60 degrees it is 250, and at 90 degrees it is 0. Today we study the dot product of two vectors. To calculate it we need the angle between the vectors, so we start with Section 1.",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\"><p class=\"text-sky-700 italic\">The three results $500$, $250$, $0$ are built from two vectors $\\overrightarrow{F}$ and $\\overrightarrow{OM}$, yet each is a <strong>number</strong>. Without the unit, this value is called the <strong>dot product</strong> of $\\overrightarrow{F}$ and $\\overrightarrow{OM}$, written $\\overrightarrow{F} \\cdot \\overrightarrow{OM}$. Today's lesson: the dot product of two vectors. To calculate it we need the angle $\\varphi$ between the vectors, so we start with Section 1.</p></div>"
+      "speakEn": "Before the new lesson, let us try a familiar situation: pulling a suitcase. Minh pulls a suitcase with a constant force of 50 newtons. The handle makes angle phi with the forward direction: 0, 60 or 90 degrees. Which way moves the suitcase forward most effectively? In case three, can the suitcase move forward? Write down your prediction. After we learn a new concept, we will test it with a calculation.",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\"><p class=\"text-sky-700 italic\">Minh pulls a suitcase, initially at rest on a horizontal floor, with a constant force of magnitude $50\\text{ N}$. The handle makes angle $\\varphi$ with the forward direction: ① $\\varphi = 0^\\circ$ (pulling horizontally forward), ② $\\varphi = 60^\\circ$ (pulling upward at an angle), ③ $\\varphi = 90^\\circ$ (pulling straight up). Which way moves the suitcase forward most effectively? In case ③, can the suitcase move forward?</p><p class=\"text-slate-700\"><strong>Write down your prediction.</strong> After we learn a new concept, we will test it with a calculation.</p>\n</div>"
     },
     {
       "tag": "1. GÓC GIỮA HAI VECTƠ · HOẠT ĐỘNG 1",
@@ -691,11 +669,32 @@ const CUSTOM_PPT_SLIDES = {
       "solution": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n  <p>Vẽ vectơ $\\overrightarrow{BD} = \\overrightarrow{AB}$. Ta có:</p>\n  <p>$(\\overrightarrow{AB}, \\overrightarrow{BC}) = (\\overrightarrow{BD}, \\overrightarrow{BC}) = \\widehat{DBC} = 180^\\circ - 60^\\circ = 120^\\circ$.</p>\n</div>"
     },
     {
-      "tag": "2. TÍCH VÔ HƯỚNG CỦA HAI VECTƠ · TỪ TÌNH HUỐNG ĐẾN ĐỊNH NGHĨA",
-      "title": "2. Tích vô hướng – Từ tình huống đến định nghĩa",
-      "subtitle": "2. The dot product of two vectors",
-      "speakEn": "In the warm-up, two vectors gave us a number that depends on the lengths of the vectors and the angle between them. What if they are any two vectors u and v? We need their lengths and the angle between them.",
-      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n<p>Ở phần mở đầu, từ hai vectơ (lực $\\overrightarrow{F}$ và độ dời) ta thu được một <strong>số</strong> ($500$; $250$; $0$) phụ thuộc vào <strong>độ dài hai vectơ</strong> và <strong>góc giữa chúng</strong>.</p><p><strong>Câu hỏi:</strong> nếu thay chúng bằng hai vectơ $\\overrightarrow{u}$, $\\overrightarrow{v}$ bất kì thì sao? Ta cần độ dài của $\\overrightarrow{u}$, $\\overrightarrow{v}$ và góc $(\\overrightarrow{u}, \\overrightarrow{v})$ ở mục 1.</p><hr class=\"border-sky-200\"/><p class=\"text-sky-700 italic\">In the warm-up, two vectors (the force $\\overrightarrow{F}$ and the displacement) gave us a <strong>number</strong> ($500$; $250$; $0$) that depends on the <strong>lengths of the vectors</strong> and the <strong>angle between them</strong>. What if they are any two vectors $\\overrightarrow{u}$, $\\overrightarrow{v}$? We need their lengths and the angle $(\\overrightarrow{u}, \\overrightarrow{v})$ from Section 1.</p>\n  </div>\n  <div class=\"md:col-span-5 flex flex-col items-center\">\n    <svg viewBox=\"0 0 380 215\" class=\"max-h-52 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <defs>\n    <marker id=\"arrForceF\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L8,3 z\" fill=\"#dc2626\"/></marker>\n    <marker id=\"arrDispMN\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L8,3 z\" fill=\"#1d4ed8\"/></marker>\n  </defs>\n  <line x1=\"25\" y1=\"168\" x2=\"355\" y2=\"168\" stroke=\"#64748b\" stroke-width=\"2.5\"/>\n  <rect x=\"52\" y=\"114\" width=\"66\" height=\"54\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2.2\"/>\n  <text x=\"85\" y=\"146\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">Vật / Object</text>\n  <rect x=\"232\" y=\"114\" width=\"66\" height=\"54\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"85\" y1=\"141\" x2=\"262\" y2=\"141\" stroke=\"#1d4ed8\" stroke-width=\"3\" marker-end=\"url(#arrDispMN)\"/>\n  <circle cx=\"85\" cy=\"141\" r=\"4\" fill=\"#1d4ed8\"/>\n  <text x=\"76\" y=\"188\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">M</text>\n  <text x=\"260\" y=\"188\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">N</text>\n  <line x1=\"85\" y1=\"141\" x2=\"205\" y2=\"66\" stroke=\"#dc2626\" stroke-width=\"3.2\" marker-end=\"url(#arrForceF)\"/>\n  <path d=\"M 130,141 A 45,45 0 0,0 123,117\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.2\"/>\n  <text x=\"142\" y=\"128\" font-size=\"14\" font-weight=\"bold\" fill=\"#059669\">&phi;</text>\n  <text x=\"195\" y=\"56\" font-size=\"16\" font-weight=\"bold\" fill=\"#dc2626\">F</text>\n  <line x1=\"193\" y1=\"41\" x2=\"207\" y2=\"41\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <polygon points=\"207,38 213,41 207,44\" fill=\"#dc2626\"/>\n</svg>\n  </div>\n</div>"
+      "tag": "2. TÍCH VÔ HƯỚNG · CÔNG CỦA MỘT LỰC",
+      "title": "2. Tích vô hướng – Công của một lực",
+      "subtitle": "Work done by a force – back to the suitcase",
+      "body": "<div class=\"grid grid-cols-1 md:grid-cols-12 gap-4 items-center\">\n  <div class=\"md:col-span-7 space-y-3 text-lg md:text-2xl\">\n<p>Quay lại chiếc vali. Để đo <strong>hiệu quả</strong> của một lực khi làm vật dịch chuyển, Vật lí dùng đại lượng <strong>công</strong>.</p><p>Lực $\\overrightarrow{F}$ không đổi tác động vào vật tại $O$ và làm vật dịch chuyển từ $O$ đến $M$ thì công của lực là $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{OM}| \\cdot \\cos\\varphi$ (J), với $\\varphi$ là góc giữa $\\overrightarrow{OM}$ và $\\overrightarrow{F}$.</p><p><strong>Tính công với $|\\overrightarrow{F}| = 50$ N, $OM = 10$ m khi $\\varphi = 0^\\circ, 60^\\circ, 90^\\circ$ rồi đối chiếu dự đoán.</strong></p><hr class=\"border-sky-200\"/><p class=\"text-sky-700 italic\">In Physics, the work done by a constant force $\\overrightarrow{F}$ moving an object from $O$ to $M$ is $A = |\\overrightarrow{F}| \\cdot |\\overrightarrow{OM}| \\cdot \\cos\\varphi$ (J), where $\\varphi$ is the angle between $\\overrightarrow{OM}$ and $\\overrightarrow{F}$. Calculate $A$ for $|\\overrightarrow{F}| = 50$ N, $OM = 10$ m and $\\varphi = 0^\\circ, 60^\\circ, 90^\\circ$.</p>\n  </div>\n  <div class=\"md:col-span-5 flex flex-col items-center\">\n    <svg viewBox=\"0 0 380 215\" class=\"max-h-52 w-auto mx-auto rounded-xl border border-sky-200 bg-white p-2 shadow-2xs\">\n  <defs>\n    <marker id=\"arrForceF\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L8,3 z\" fill=\"#dc2626\"/></marker>\n    <marker id=\"arrDispMN\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L8,3 z\" fill=\"#1d4ed8\"/></marker>\n  </defs>\n  <line x1=\"25\" y1=\"168\" x2=\"355\" y2=\"168\" stroke=\"#64748b\" stroke-width=\"2.5\"/>\n  <rect x=\"52\" y=\"114\" width=\"66\" height=\"54\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2.2\"/>\n  <text x=\"85\" y=\"146\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">Vật / Object</text>\n  <rect x=\"232\" y=\"114\" width=\"66\" height=\"54\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"85\" y1=\"141\" x2=\"262\" y2=\"141\" stroke=\"#1d4ed8\" stroke-width=\"3\" marker-end=\"url(#arrDispMN)\"/>\n  <circle cx=\"85\" cy=\"141\" r=\"4\" fill=\"#1d4ed8\"/>\n  <text x=\"76\" y=\"188\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">O</text>\n  <text x=\"260\" y=\"188\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">M</text>\n  <line x1=\"85\" y1=\"141\" x2=\"205\" y2=\"66\" stroke=\"#dc2626\" stroke-width=\"3.2\" marker-end=\"url(#arrForceF)\"/>\n  <path d=\"M 130,141 A 45,45 0 0,0 123,117\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.2\"/>\n  <text x=\"142\" y=\"128\" font-size=\"14\" font-weight=\"bold\" fill=\"#059669\">&phi;</text>\n  <text x=\"195\" y=\"56\" font-size=\"16\" font-weight=\"bold\" fill=\"#dc2626\">F</text>\n  <line x1=\"193\" y1=\"41\" x2=\"207\" y2=\"41\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n  <polygon points=\"207,38 213,41 207,44\" fill=\"#dc2626\"/>\n</svg>\n  </div>\n</div>",
+      "speakEn": "Back to the suitcase. To measure how effective a force is at moving an object, Physics uses the work. If a constant force F moves an object from O to M, the work is A equals the magnitude of F times the length of OM times cosine phi, where phi is the angle between OM and F. For 50 newtons and 10 meters, the work is 500 joules, 250 joules and 0 joules for phi equal to 0, 60 and 90 degrees."
+    },
+    {
+      "tag": "2. TÍCH VÔ HƯỚNG · CÔNG CỦA MỘT LỰC",
+      "title": "2. Tích vô hướng – Công của một lực – Lời giải",
+      "subtitle": "Work done by a force – back to the suitcase – Solution",
+      "body": "<div class=\"space-y-2 text-lg md:text-2xl leading-relaxed\">\n<p>① $A = 50 \\cdot 10 \\cdot \\cos 0^\\circ = 500$ J &nbsp; ② $A = 50 \\cdot 10 \\cdot \\cos 60^\\circ = 250$ J &nbsp; ③ $A = 50 \\cdot 10 \\cdot \\cos 90^\\circ = 0$ J.</p><p>Góc $\\varphi$ càng nhỏ, công càng lớn: cách ① hiệu quả nhất. Ở cách ③, lực vuông góc với hướng đi nên $A = 0$: lực không giúp vali tiến về phía trước. Dự đoán của chúng ta được kiểm chứng.</p>\n</div>",
+      "speakEn": "The work is 500 joules, 250 joules and 0 joules. The smaller the angle, the larger the work. When the force is perpendicular to the motion, the work is zero. Our prediction is confirmed."
+    },
+    {
+      "tag": "2. TÍCH VÔ HƯỚNG · GIỚI THIỆU KHÁI NIỆM",
+      "title": "2. Tích vô hướng – Giới thiệu khái niệm (1/2)",
+      "subtitle": "The dot product – introducing the concept",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p>Ba kết quả $500$, $250$, $0$ đều được tạo từ hai vectơ $\\overrightarrow{F}$ và $\\overrightarrow{OM}$ nhưng là <strong>một số</strong>, không phải một vectơ.</p><p>Trong toán học, không kể đơn vị đo, giá trị này gọi là <strong>tích vô hướng</strong> của hai vectơ $\\overrightarrow{F}$ và $\\overrightarrow{OM}$, kí hiệu $\\overrightarrow{F} \\cdot \\overrightarrow{OM}$.</p><p><strong>Tổng quát:</strong> với hai vectơ $\\overrightarrow{u}$, $\\overrightarrow{v}$ bất kì, ta cần <em>độ dài</em> của chúng và <em>góc giữa chúng</em> (đã học ở mục 1) để định nghĩa $\\overrightarrow{u} \\cdot \\overrightarrow{v}$.</p></div>",
+      "speakEn": "The three results are built from two vectors, yet each is a number. In Mathematics, without the unit, this value is called the dot product of the two vectors F and OM. For any two vectors u and v, we need their lengths and the angle between them to define the dot product."
+    },
+    {
+      "tag": "2. TÍCH VÔ HƯỚNG · GIỚI THIỆU KHÁI NIỆM",
+      "title": "2. Tích vô hướng – Giới thiệu khái niệm (2/2)",
+      "subtitle": "The dot product – introducing the concept",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n<p class=\"text-sky-700 italic\">The three results $500$, $250$, $0$ are built from two vectors $\\overrightarrow{F}$ and $\\overrightarrow{OM}$, yet each is a <strong>number</strong>. Without the unit, this value is called the <strong>dot product</strong> of $\\overrightarrow{F}$ and $\\overrightarrow{OM}$, written $\\overrightarrow{F} \\cdot \\overrightarrow{OM}$. For any two vectors $\\overrightarrow{u}$, $\\overrightarrow{v}$ we need their lengths and the angle between them (Section 1) to define $\\overrightarrow{u} \\cdot \\overrightarrow{v}$.</p>\n</div>",
+      "speakEn": "The three results are built from two vectors, yet each is a number. In Mathematics, without the unit, this value is called the dot product of the two vectors F and OM. For any two vectors u and v, we need their lengths and the angle between them to define the dot product."
     },
     {
       "tag": "2. TÍCH VÔ HƯỚNG CỦA HAI VECTƠ · ĐỊNH NGHĨA & CHÚ Ý",
@@ -1064,10 +1063,10 @@ let slideQuizState = {};
 
 function buildSlideQuizHtml(s, si) {
   const opt = "flex items-center gap-3 text-left p-3 md:p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-blue-600 hover:bg-blue-50 text-lg md:text-2xl transition";
-  return `<div class="space-y-7 mt-3">` + s.quiz.map((q, qi) => `
-    <div class="space-y-3">
+  return `<div class="space-y-9 mt-3">` + s.quiz.map((q, qi) => `
+    <div class="space-y-4 pb-6 border-b border-slate-200 last:border-0">
       <p class="font-extrabold text-blue-950 text-xl md:text-3xl"><span class="inline-block bg-blue-900 text-white rounded-full px-3 mr-2">${qi + 1}</span>${normalizeGameTex(q.q)}</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 ${q.options.some(o => o.replace(/\$[^$]*\$/g, "mmmmmm").length > 24) ? "" : "md:grid-cols-2"} gap-3">
         ${q.options.map((o, oi) => `<button type="button" id="sq-${si}-${qi}-${oi}" onclick="answerSlideQuiz(${si},${qi},${oi})" class="${opt}"><span class="inline-flex w-9 h-9 shrink-0 rounded-full bg-blue-900 text-white font-bold items-center justify-center">${"ABCD"[oi]}</span><span>${normalizeGameTex(o)}</span></button>`).join("")}
       </div>
       <div id="sq-fb-${si}-${qi}" class="hidden"></div>
@@ -3047,3 +3046,11 @@ function exportSlidesHTML() {
   showToast("Đã xuất tệp trình chiếu HTML song ngữ!");
 }
 
+
+
+(function () {
+  const b = document.createElement("div");
+  b.textContent = "Phiên bản 7 · 04/12/2026";
+  b.style.cssText = "position:fixed;left:8px;bottom:4px;font-size:10px;opacity:.55;z-index:5;pointer-events:none";
+  document.body.appendChild(b);
+})();

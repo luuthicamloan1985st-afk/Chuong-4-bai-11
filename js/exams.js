@@ -1689,7 +1689,7 @@ function buildSubmitNotice(enOnly, fullName, sentToTeacher) {
         : `&#9888; Giáo viên chưa bật nhận điểm tự động nên kết quả chỉ lưu trên máy này. Hãy bấm <strong>Sao chép kết quả</strong> rồi gửi cho thầy/cô.`);
   const cls = sentToTeacher ? "bg-sky-50 border-sky-300 text-sky-950" : "bg-amber-50 border-amber-400 text-amber-950";
   return `<div class="mt-2 ${cls} border text-xs md:text-sm font-bold px-3.5 py-2 rounded-xl">${note}</div>
-    <button type="button" onclick="copySubmissionResult()" class="mt-2 bg-blue-700 hover:bg-blue-800 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg">&#128203; ${enOnly ? "Copy my result" : "Sao chép kết quả"}</button>`;
+    <div class="mt-2 flex flex-wrap gap-2"><button type="button" onclick="exitFullscreenAndReview()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg">&#128275; ${enOnly ? "Exit fullscreen &amp; review my answers" : "Thoát toàn màn hình &amp; Xem lại bài làm"}</button><button type="button" onclick="copySubmissionResult()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs md:text-sm font-bold px-4 py-2 rounded-lg">&#128203; ${enOnly ? "Copy my result" : "Sao chép kết quả"}</button></div>`;
 }
 
 function copySubmissionResult() {
@@ -1703,8 +1703,30 @@ function copySubmissionResult() {
   }
 }
 
-function lockExamAfterSubmit() {
+function exitFullscreenAndReview() {
+  if (typeof window.releaseExamGuard === "function") window.releaseExamGuard();
+  const fab = document.getElementById("exam-review-fab");
+  if (fab) fab.remove();
+  const area = document.getElementById("exam-questions-area");
+  if (area) {
+    area.classList.remove("exam-blur-active");
+    setTimeout(() => area.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+  }
+  showToast("Đã thoát toàn màn hình. Cuộn xuống để xem lại bài làm và lời giải.");
+}
+
+function lockExamAfterSubmit(enOnly) {
   examSubmittedByStudent = true;
+  if (!document.getElementById("exam-review-fab")) {
+    const fab = document.createElement("button");
+    fab.id = "exam-review-fab";
+    fab.type = "button";
+    fab.onclick = exitFullscreenAndReview;
+    fab.className = "fixed bottom-4 right-4 bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm md:text-base px-4 py-3 rounded-full shadow-2xl";
+    fab.style.zIndex = "100000";
+    fab.innerHTML = enOnly ? "&#128275; Exit fullscreen &amp; review my answers" : "&#128275; Thoát toàn màn hình &amp; Xem lại bài làm";
+    document.body.appendChild(fab);
+  }
   if (typeof window.releaseExamGuard === "function") window.releaseExamGuard();
   document.querySelectorAll("#exam-questions-area input, #stu-fullname, #stu-class, #stu-code").forEach(el => { el.disabled = true; });
   document.querySelectorAll('button[onclick="submitAndGradeExam()"]').forEach(b => {
@@ -1715,6 +1737,8 @@ function lockExamAfterSubmit() {
 
 function unlockExamForRetry() {
   examSubmittedByStudent = false;
+  const fab = document.getElementById("exam-review-fab");
+  if (fab) fab.remove();
   document.querySelectorAll("#exam-questions-area input, #stu-fullname, #stu-class, #stu-code").forEach(el => { el.disabled = false; });
   document.querySelectorAll('button[onclick="submitAndGradeExam()"]').forEach(b => {
     b.disabled = false;
@@ -1887,7 +1911,7 @@ function submitAndGradeExam(isAutoSubmit = false, autoReason = "") {
     });
   }
   resBox.insertAdjacentHTML("beforeend", buildSubmitNotice(enOnly, fullName, !!webhookUrl));
-  lockExamAfterSubmit();
+  lockExamAfterSubmit(enOnly);
   resBox.scrollIntoView({ behavior: "smooth", block: "center" });
   showToast(`Đã chấm xong cho ${fullName}: ${totalScore}/10 điểm!`);
 }
