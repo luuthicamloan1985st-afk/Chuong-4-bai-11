@@ -1659,11 +1659,11 @@ function renderGameArena() {
     const qList = getGameQuestions10(lesson, "wheel");
     const qIdx = wheelAnsweredCount % qList.length;
     const q = qList[qIdx];
-    const teamLabel = wheelSelectedStudent || "Chưa chọn đội";
+    const teamLabel = wheelSelectedStudent || "Chưa chọn nhóm";
     arena.innerHTML = `
       <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-purple-50 px-4 py-3 rounded-xl border border-purple-200">
-          <h4 class="font-extrabold text-purple-950 text-sm md:text-lg">&#127905; Chọn Đội &amp; Trả Lời Câu Hỏi (${qIdx + 1} / ${qList.length})</h4>
+          <h4 class="font-extrabold text-purple-950 text-sm md:text-lg">&#127905; Chọn Nhóm &amp; Trả Lời Câu Hỏi (${qIdx + 1} / ${qList.length})</h4>
           <span class="text-xs md:text-sm font-extrabold text-purple-800 bg-white px-3.5 py-1 rounded-full border border-purple-300">Câu hỏi: ${qIdx + 1} / ${qList.length}</span>
         </div>
 
@@ -1673,13 +1673,13 @@ function renderGameArena() {
               ${teamLabel}
             </div>
             <button type="button" id="btn-spin-wheel" onclick="spinStudentWheel()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs md:text-sm px-6 py-3 rounded-full shadow">
-              &#127905; Bấm chọn đội cho câu này
+              &#127905; Bấm chọn nhóm cho câu này
             </button>
           </div>
 
           <div class="md:col-span-8 space-y-4">
             <div class="game-question-box p-5 bg-slate-900 text-white rounded-2xl space-y-1.5">
-              <span class="text-xs md:text-sm font-bold uppercase text-amber-400">Câu ${qIdx + 1}/${qList.length} &middot; Đội được chọn: ${teamLabel}</span>
+              <span class="text-xs md:text-sm font-bold uppercase text-amber-400">Câu ${qIdx + 1}/${qList.length} &middot; Nhóm được chọn: ${teamLabel}</span>
               <p class="game-question-text text-base md:text-2xl font-bold leading-relaxed">${q.en}</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1694,7 +1694,7 @@ function renderGameArena() {
             <div id="wheel-q-status" class="text-sm md:text-lg font-bold text-center min-h-[30px] p-2 rounded-xl">${wheelLastAnswerStatus}</div>
             <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
               <span class="text-xs md:text-sm text-slate-600">
-                ${wheelAnsweredCurrent ? "Đã hiện đáp án. Bấm nút bên phải khi sẵn sàng qua câu mới." : "Bước 1: Hiện câu hỏi &rarr; Bước 2: Bấm chọn đội &rarr; Bước 3: Trả lời &rarr; Bước 4: Xem đáp án &rarr; Qua câu mới."}
+                ${wheelAnsweredCurrent ? "Đã hiện đáp án. Bấm nút bên phải khi sẵn sàng qua câu mới." : "Bước 1: Hiện câu hỏi &rarr; Bước 2: Bấm chọn nhóm &rarr; Bước 3: Trả lời &rarr; Bước 4: Xem đáp án &rarr; Qua câu mới."}
               </span>
               <button type="button" onclick="goNextWheelQuestion()"
                 class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs md:text-base px-5 py-2.5 rounded-xl shadow transition">
@@ -1737,7 +1737,7 @@ function answerWheelGame(optIdx) {
   const q = qList[wheelAnsweredCount % qList.length];
   const st = document.getElementById("wheel-q-status");
   if (!st || !q) return;
-  const teamName = wheelSelectedStudent || "đội chơi";
+  const teamName = wheelSelectedStudent || "nhóm";
   wheelAnsweredCurrent = true;
   if (optIdx === q.answer) {
     wheelLastAnswerStatus = `<span class="text-emerald-700">&#127881; Chính xác! Chúc mừng ${teamName}! Đáp án đúng: <strong>${String.fromCharCode(65 + q.answer)}</strong>. ${q.expEn}</span>`;
@@ -1779,11 +1779,7 @@ function pickMatchVi(term) {
 }
 
 function spinStudentWheel() {
-  const groups = [
-    "Team Alpha", "Team Beta", "Team Gamma",
-    "Team Delta", "Team Omega", "Team Sigma",
-    "Row 1", "Row 2", "Row 3", "Whole Class"
-  ];
+  const groups = ["Nhóm 1", "Nhóm 2", "Nhóm 3", "Nhóm 4", "Nhóm 5", "Nhóm 6"];
   const box = document.getElementById("wheel-result");
   const btn = document.getElementById("btn-spin-wheel");
   if (btn) btn.disabled = true;
@@ -1796,7 +1792,7 @@ function spinStudentWheel() {
       const chosen = groups[Math.floor(Math.random() * groups.length)];
       wheelSelectedStudent = chosen;
       renderGameArena();
-      speakText(chosen);
+      speakText("Group " + chosen.replace(/\D+/g, ""));
     }
   }, 75);
 }
@@ -3050,7 +3046,7 @@ function exportSlidesHTML() {
 
 (function () {
   const b = document.createElement("div");
-  b.textContent = "Phiên bản 7 · 04/12/2026";
+  b.textContent = "Phiên bản 8 · 04/12/2026";
   b.style.cssText = "position:fixed;left:8px;bottom:4px;font-size:10px;opacity:.55;z-index:5;pointer-events:none";
   document.body.appendChild(b);
 })();
