@@ -14,6 +14,8 @@ js/exams-data.js    đề bài tập gốc của Bài 11
 js/exams.js         sinh đề ngẫu nhiên, làm bài, chấm điểm
 js/exam-guard.js    chế độ toàn màn hình khi học sinh làm bài
 assets/             hình minh họa Bài 11
+apps-script/Code.gs mã Google Apps Script nhận điểm + trả điểm về web
+HUONG-DAN-XEM-DIEM.md  hướng dẫn xem điểm và xuất Excel
 ```
 
 ## Đưa lên GitHub Pages
@@ -24,10 +26,5 @@ assets/             hình minh họa Bài 11
 5. Link giao bài cho học sinh: `https://<tên-github>.github.io/<tên-repo>/?mode=student&exam=de-bai-11#giao-bai-tap`
    (cũng có sẵn mã QR trong tab "Giao bài tập").
 
-   
-
-## Nhận điểm học sinh về Google Sheets
-1. Mở web → tab *Giao bài tập* → bấm **Sao chép mã Google Apps Script**.
-2. Tạo Google Sheet mới → Tiện ích mở rộng → Apps Script → dán mã → Triển khai → *Ứng dụng web*,
-   "Người có quyền truy cập: Bất kỳ ai" → sao chép URL (kết thúc bằng `/exec`).
-3. Dán URL vào `js/config.js` (`gsheetsWebhookUrl`), commit lại. Học sinh nộp bài là điểm về Sheet.
+## Nhận và xem điểm học sinh
+Xem hướng dẫn chi tiết trong **HUONG-DAN-XEM-DIEM.md** (nhận điểm vào Google Sheets, xem cả lớp ngay trong web, tải Excel).

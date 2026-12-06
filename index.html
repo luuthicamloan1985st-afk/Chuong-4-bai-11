@@ -689,10 +689,24 @@
                 <button onclick="exportSubmissionsCSV()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
                   &#128196; Xuất CSV
                 </button>
+                <button onclick="exportSubmissionsXLSX()" class="bg-green-700 hover:bg-green-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                  &#128215; Tải Excel (.xlsx)
+                </button>
                 <button onclick="clearSubmissionsLog()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-1.5 rounded-lg">
                   Xóa lịch sử điểm
                 </button>
               </div>
+            </div>
+
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-2 no-print">
+              <div class="font-extrabold text-sky-950 text-sm md:text-base">&#9729; Xem điểm của TẤT CẢ học sinh (đọc từ Google Sheets)</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="teacher-key-input" type="password" autocomplete="off" placeholder="Mã giáo viên (TEACHER_KEY trong Apps Script)"
+                  class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white w-72 max-w-full" />
+                <button type="button" onclick="loadCloudScores()" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold px-3.5 py-2 rounded-lg">&#9729; Tải điểm từ Google Sheets</button>
+                <button type="button" onclick="showLocalScores()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold px-3.5 py-2 rounded-lg">Xem điểm trên máy này</button>
+              </div>
+              <p id="cloud-status" class="text-xs md:text-sm font-bold text-slate-600">Bấm "Tải điểm" để xem tên và điểm của cả lớp. Cần dán đường dẫn Google Sheets vào js/config.js (xem hướng dẫn).</p>
             </div>
 
             <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-[340px] overflow-y-auto">

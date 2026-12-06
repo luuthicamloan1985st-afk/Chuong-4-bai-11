@@ -966,7 +966,7 @@ function generateDynamicBai11Exam(baseExam, rng) {
         `$${lc}$`
       ],
       `Vì $|\\overrightarrow{a}|^2 + |\\overrightarrow{b}|^2 = ${la}^2 + ${lb}^2 = ${lc}^2 = |\\overrightarrow{a} + \\overrightarrow{b}|^2$ nên $\\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$.`,
-      `Since ${la}^2 + ${lb}^2 = ${lc}^2$, $\\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$.`,
+      `Since $${la}^2 + ${lb}^2 = ${lc}^2$, $\\overrightarrow{a} \\cdot \\overrightarrow{b} = 0$.`,
       rng
     ),
     makeMcQ("TH",
@@ -1051,6 +1051,41 @@ function generateDynamicBai11Exam(baseExam, rng) {
   ];
 
   const tf2 = JSON.parse(JSON.stringify(baseExam.tf2));
+
+  // Câu Đúng/Sai về hai vectơ a, b: cho 1–2 ý SAI (ngẫu nhiên) để học sinh không thể đoán "tất cả đều Đúng"
+  const TF_FALSE = {
+    perp: {
+      vi: `a) Hai vectơ $2\\overrightarrow{a} - 3\\overrightarrow{b}$ và $\\overrightarrow{b}$ vuông góc với nhau.`,
+      en: `a) Vectors $2\\overrightarrow{a} - 3\\overrightarrow{b}$ and $\\overrightarrow{b}$ are perpendicular.`,
+      expVi: `Sai. $(2\\overrightarrow{a} - 3\\overrightarrow{b}) \\cdot \\overrightarrow{b} = 2(6) - 3(16) = -36 \\neq 0$.`,
+      expEn: `False. $(2\\overrightarrow{a} - 3\\overrightarrow{b}) \\cdot \\overrightarrow{b} = 2(6) - 3(16) = -36 \\neq 0$.`
+    },
+    square: {
+      vi: `b) Bình phương vô hướng $(\\overrightarrow{a} + \\overrightarrow{b})^2 = 25$.`,
+      en: `b) The scalar square $(\\overrightarrow{a} + \\overrightarrow{b})^2 = 25$.`,
+      expVi: `Sai. $(\\overrightarrow{a} + \\overrightarrow{b})^2 = 9 + 2(6) + 16 = 37 \\neq 25$.`,
+      expEn: `False. $(\\overrightarrow{a} + \\overrightarrow{b})^2 = 9 + 2(6) + 16 = 37 \\neq 25$.`
+    },
+    dot: {
+      vi: `c) Tích vô hướng $\\overrightarrow{a} \\cdot \\overrightarrow{b} = 12$.`,
+      en: `c) The dot product $\\overrightarrow{a} \\cdot \\overrightarrow{b} = 12$.`,
+      expVi: `Sai. $\\overrightarrow{a} \\cdot \\overrightarrow{b} = 3(4)\\cos 60^\\circ = 6 \\neq 12$.`,
+      expEn: `False. $\\overrightarrow{a} \\cdot \\overrightarrow{b} = 3(4)\\cos 60^\\circ = 6 \\neq 12$.`
+    },
+    mag: {
+      vi: `d) Độ dài vectơ $\\overrightarrow{a} - \\overrightarrow{b}$ bằng $5$.`,
+      en: `d) The magnitude of $\\overrightarrow{a} - \\overrightarrow{b}$ is $5$.`,
+      expVi: `Sai. $|\\overrightarrow{a} - \\overrightarrow{b}|^2 = 9 - 12 + 16 = 13$ nên $|\\overrightarrow{a} - \\overrightarrow{b}| = \\sqrt{13} \\neq 5$.`,
+      expEn: `False. $|\\overrightarrow{a} - \\overrightarrow{b}|^2 = 9 - 12 + 16 = 13$, so $|\\overrightarrow{a} - \\overrightarrow{b}| = \\sqrt{13} \\neq 5$.`
+    }
+  };
+  const tfKind = (en) => /perpendicular/.test(en) ? "perp" : /scalar square/.test(en) ? "square" : /dot product/.test(en) ? "dot" : /magnitude/.test(en) ? "mag" : "";
+  tf2.forEach(tfQ => {
+    if (!tfQ.items.every(it => tfKind(it.en) && it.answer === true)) return;
+    const nFalse = rng() < 0.5 ? 1 : 2;
+    const chosen = shuffleWithRng(["perp", "square", "dot", "mag"], rng).slice(0, nFalse);
+    tfQ.items = tfQ.items.map(it => chosen.includes(tfKind(it.en)) ? { ...it, ...TF_FALSE[tfKind(it.en)], answer: false } : it);
+  });
   tf2.forEach(tfQ => {
     tfQ.items = shuffleWithRng(tfQ.items, rng).map((it, idx) => {
       const letter = String.fromCharCode(97 + idx);
@@ -1923,12 +1958,154 @@ function resetExamInputs() {
   renderAssignmentTab();
 }
 
+// ===== Xem điểm tất cả học sinh từ Google Sheets + xuất Excel =====
+let cloudSubmissions = null;
+let cloudLoadedAt = "";
+
+function getSubmissionSource() {
+  return cloudSubmissions || examState.submissions;
+}
+
+function getWebhookUrlNow() {
+  return ((window.APP_CONFIG && window.APP_CONFIG.gsheetsWebhookUrl) ||
+    localStorage.getItem("math_gsheets_webhook_v1") ||
+    (document.getElementById("gsheets-webhook-url") || {}).value || "").trim();
+}
+
+function setCloudStatus(html, cls) {
+  const el = document.getElementById("cloud-status");
+  if (!el) return;
+  el.className = "text-xs md:text-sm font-bold " + cls;
+  el.innerHTML = html;
+}
+
+async function loadCloudScores() {
+  const url = getWebhookUrlNow();
+  const keyInp = document.getElementById("teacher-key-input");
+  const key = ((keyInp && keyInp.value) || localStorage.getItem("math_teacher_key_v1") || "").trim();
+  if (!url) {
+    setCloudStatus("Chưa có đường dẫn Google Sheets. Hãy dán vào file js/config.js (xem hướng dẫn).", "text-rose-700");
+    return;
+  }
+  if (!key) {
+    setCloudStatus("Hãy nhập Mã giáo viên (chính là TEACHER_KEY trong Apps Script).", "text-rose-700");
+    if (keyInp) keyInp.focus();
+    return;
+  }
+  localStorage.setItem("math_teacher_key_v1", key);
+  setCloudStatus("Đang tải điểm từ Google Sheets...", "text-sky-700");
+  try {
+    const res = await fetch(url + (url.indexOf("?") >= 0 ? "&" : "?") + "action=list&key=" + encodeURIComponent(key), { method: "GET" });
+    const data = await res.json();
+    if (!data || !data.ok) throw new Error((data && data.error) || "Không đọc được dữ liệu.");
+    cloudSubmissions = data.rows.map(r => ({
+      name: String(r.name || ""),
+      stuClass: String(r.stuClass || ""),
+      stuCode: String(r.stuCode || ""),
+      examTitle: String(r.examTitle || ""),
+      score: Number(r.score || 0).toFixed(2),
+      detail: String(r.detail || ""),
+      time: String(r.time || "")
+    })).reverse();
+    cloudLoadedAt = new Date().toLocaleTimeString("vi-VN");
+    renderSubmissionsTable();
+    setCloudStatus("&#10004; Đã tải " + cloudSubmissions.length + " lượt nộp của tất cả học sinh từ Google Sheets lúc " + cloudLoadedAt + ".", "text-emerald-700");
+  } catch (err) {
+    setCloudStatus("Không tải được: " + escHtmlSafe(String((err && err.message) || err).replace(/\.+$/, "")) + ". Kiểm tra: đường dẫn kết thúc bằng /exec, quyền truy cập là 'Bất kỳ ai', đã triển khai phiên bản mới, và mã giáo viên đúng.", "text-rose-700");
+  }
+}
+
+function showLocalScores() {
+  cloudSubmissions = null;
+  renderSubmissionsTable();
+  setCloudStatus("Đang xem điểm lưu trên trình duyệt này (chỉ gồm bài nộp làm trên máy này).", "text-slate-600");
+}
+
+function csvSafe(v) {
+  const s = String(v === undefined || v === null ? "" : v);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+function crc32Bytes(bytes) {
+  if (!crc32Bytes.table) {
+    crc32Bytes.table = [];
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      crc32Bytes.table[n] = c >>> 0;
+    }
+  }
+  let crc = -1;
+  for (let i = 0; i < bytes.length; i++) crc = crc32Bytes.table[(crc ^ bytes[i]) & 255] ^ (crc >>> 8);
+  return (crc ^ -1) >>> 0;
+}
+
+function zipStore(files) {
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  let offset = 0;
+  const u16 = n => [n & 255, (n >>> 8) & 255];
+  const u32 = n => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
+  const time = 0, date = ((2025 - 1980) << 9) | (1 << 5) | 1;
+  for (const name of Object.keys(files)) {
+    const nameB = enc.encode(name), data = enc.encode(files[name]), crc = crc32Bytes(data);
+    const local = [0x50, 0x4b, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(time), ...u16(date), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(nameB.length), ...u16(0)];
+    parts.push(new Uint8Array(local), nameB, data);
+    central.push({ nameB, crc, size: data.length, offset });
+    offset += local.length + nameB.length + data.length;
+  }
+  let cdSize = 0;
+  const cdParts = [];
+  for (const c of central) {
+    const h = [0x50, 0x4b, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(time), ...u16(date), ...u32(c.crc), ...u32(c.size), ...u32(c.size), ...u16(c.nameB.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(c.offset)];
+    cdParts.push(new Uint8Array(h), c.nameB);
+    cdSize += h.length + c.nameB.length;
+  }
+  const end = [0x50, 0x4b, 5, 6, ...u16(0), ...u16(0), ...u16(central.length), ...u16(central.length), ...u32(cdSize), ...u32(offset), ...u16(0)];
+  return new Blob([...parts, ...cdParts, new Uint8Array(end)]);
+}
+
+function buildXlsxBlob(rows) {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+  const colName = n => { let s = ""; n++; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+  const widths = [6, 28, 10, 12, 40, 16, 32, 22];
+  const sheetRows = rows.map((r, ri) => '<row r="' + (ri + 1) + '">' + r.map((v, ci) => {
+    const ref = colName(ci) + (ri + 1);
+    if (typeof v === "number" && isFinite(v)) return '<c r="' + ref + '"><v>' + v + '</v></c>';
+    return '<c r="' + ref + '" t="inlineStr"' + (ri === 0 ? ' s="1"' : "") + '><is><t xml:space="preserve">' + esc(v) + '</t></is></c>';
+  }).join("") + "</row>").join("");
+  const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const files = {
+    "[Content_Types].xml": head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+    "_rels/.rels": head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    "xl/workbook.xml": head + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Bang diem" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    "xl/_rels/workbook.xml.rels": head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+    "xl/styles.xml": head + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+    "xl/worksheets/sheet1.xml": head + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>' + widths.map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join("") + '</cols><sheetData>' + sheetRows + '</sheetData></worksheet>'
+  };
+  return new Blob([zipStore(files)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+
+function exportSubmissionsXLSX() {
+  const list = getSubmissionSource();
+  if (!list.length) {
+    showToast("Chưa có dữ liệu điểm nào để xuất!");
+    return;
+  }
+  const rows = [["STT", "Họ và tên", "Lớp", "Mã HS", "Đề bài", "Điểm (thang 10)", "Chi tiết", "Thời gian nộp"]]
+    .concat(list.map((s, i) => [i + 1, csvSafe(s.name), csvSafe(s.stuClass), csvSafe(s.stuCode), csvSafe(s.examTitle), Number(s.score), csvSafe(s.detail), csvSafe(s.time)]));
+  downloadBlob("bang-diem-" + new Date().toISOString().slice(0, 10) + ".xlsx", buildXlsxBlob(rows));
+  showToast("Đã tải bảng điểm Excel (.xlsx)!");
+}
+
 function renderSubmissionsTable() {
+  const keyInp = document.getElementById("teacher-key-input");
+  if (keyInp && !keyInp.value) keyInp.value = localStorage.getItem("math_teacher_key_v1") || "";
   const tbody = document.getElementById("submissions-tbody");
   const countLbl = document.getElementById("submissions-count-lbl");
   const filter = (document.getElementById("filter-sub-search")?.value || "").toLowerCase().trim();
 
-  const list = examState.submissions.filter(s =>
+  const list = getSubmissionSource().filter(s =>
     !filter ||
     s.name.toLowerCase().includes(filter) ||
     s.stuClass.toLowerCase().includes(filter) ||
@@ -1937,7 +2114,9 @@ function renderSubmissionsTable() {
   );
 
   if (countLbl) {
-    countLbl.textContent = `Tổng số lượt nộp đã lưu: ${examState.submissions.length} lượt (hiển thị ${list.length} lượt).`;
+    const nums = list.map(s => Number(s.score)).filter(x => isFinite(x));
+    const stat = nums.length ? ` · Điểm TB: ${(nums.reduce((a, c) => a + c, 0) / nums.length).toFixed(2)} · Cao nhất: ${Math.max(...nums).toFixed(2)} · Thấp nhất: ${Math.min(...nums).toFixed(2)}` : "";
+    countLbl.textContent = `${cloudSubmissions ? "Nguồn: Google Sheets (tất cả học sinh)" : "Nguồn: trình duyệt này"} · ${getSubmissionSource().length} lượt nộp (hiển thị ${list.length})${stat}`;
   }
 
   if (!tbody) return;
@@ -1949,13 +2128,13 @@ function renderSubmissionsTable() {
   tbody.innerHTML = list.map((s, idx) => `
     <tr class="hover:bg-blue-50/40">
       <td class="px-3 py-2 font-bold text-slate-500">${idx + 1}</td>
-      <td class="px-3 py-2 font-bold text-slate-900">${s.name}</td>
-      <td class="px-3 py-2 font-semibold text-blue-800">${s.stuClass}</td>
-      <td class="px-3 py-2 text-slate-700">${s.stuCode}</td>
-      <td class="px-3 py-2 text-slate-700">${s.examTitle}</td>
-      <td class="px-3 py-2 font-extrabold text-emerald-700">${s.score}</td>
-      <td class="px-3 py-2 text-slate-600">${s.detail}</td>
-      <td class="px-3 py-2 text-slate-500">${s.time}</td>
+      <td class="px-3 py-2 font-bold text-slate-900">${escHtmlSafe(s.name)}</td>
+      <td class="px-3 py-2 font-semibold text-blue-800">${escHtmlSafe(s.stuClass)}</td>
+      <td class="px-3 py-2 text-slate-700">${escHtmlSafe(s.stuCode)}</td>
+      <td class="px-3 py-2 text-slate-700">${escHtmlSafe(s.examTitle)}</td>
+      <td class="px-3 py-2 font-extrabold text-emerald-700">${escHtmlSafe(s.score)}</td>
+      <td class="px-3 py-2 text-slate-600">${escHtmlSafe(s.detail)}</td>
+      <td class="px-3 py-2 text-slate-500">${escHtmlSafe(s.time)}</td>
     </tr>
   `).join("");
 }
@@ -2126,20 +2305,20 @@ function exportExamAndGradesGoogleSheets() {
 }
 
 function exportSubmissionsCSV() {
-  if (examState.submissions.length === 0) {
+  if (getSubmissionSource().length === 0) {
     showToast("Chưa có dữ liệu điểm nào để xuất!");
     return;
   }
   const header = ["STT", "Ho va ten", "Lop", "Ma HS", "De bai", "Diem (thang 10)", "Chi tiet", "Thoi gian nop"];
-  const rows = examState.submissions.map((s, i) => [
+  const rows = getSubmissionSource().map((s, i) => [
     i + 1,
-    `"${s.name.replace(/"/g, '""')}"`,
-    `"${s.stuClass.replace(/"/g, '""')}"`,
-    `"${s.stuCode.replace(/"/g, '""')}"`,
-    `"${s.examTitle.replace(/"/g, '""')}"`,
+    `"${csvSafe(s.name).replace(/"/g, '""')}"`,
+    `"${csvSafe(s.stuClass).replace(/"/g, '""')}"`,
+    `"${csvSafe(s.stuCode).replace(/"/g, '""')}"`,
+    `"${csvSafe(s.examTitle).replace(/"/g, '""')}"`,
     s.score,
-    `"${s.detail.replace(/"/g, '""')}"`,
-    `"${s.time.replace(/"/g, '""')}"`
+    `"${csvSafe(s.detail).replace(/"/g, '""')}"`,
+    `"${csvSafe(s.time).replace(/"/g, '""')}"`
   ].join(","));
 
   const csvContent = "\ufeff" + [header.join(","), ...rows].join("\n");
@@ -2224,16 +2403,11 @@ function saveGSheetsWebhook(url) {
 }
 
 function copyAppsScriptForSheets() {
-  const code = `function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = JSON.parse(e.postData.contents);
-  sheet.appendRow([data.name, data.stuClass, data.stuCode, data.examTitle, Number(data.score), data.detail, data.time]);
-  return ContentService.createTextOutput("OK");
-}`;
+  const code = "// ===== NHẬN ĐIỂM & XEM ĐIỂM HỌC SINH – Toán 10, Bài 11 =====\n// BƯỚC 1: ĐỔI mã bí mật dưới đây thành mã riêng của thầy/cô (chỉ thầy/cô biết).\n//         Mã này dùng để XEM bảng điểm trên web. Học sinh không cần biết mã.\nvar TEACHER_KEY = \"DOI-MA-BI-MAT-O-DAY\";\n\nvar HEADER = [\"Họ và tên\", \"Lớp\", \"Mã HS\", \"Đề\", \"Điểm\", \"Chi tiết\", \"Thời gian nộp\"];\n\nfunction sheet_() {\n  return SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];\n}\n\n// Chặn công thức độc hại (ô bắt đầu bằng = + - @)\nfunction safe_(v) {\n  var s = String(v === undefined || v === null ? \"\" : v);\n  return /^[=+\\-@]/.test(s) ? \"'\" + s : s;\n}\n\nfunction json_(obj) {\n  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);\n}\n\n// Học sinh nộp bài -> ghi 1 dòng vào bảng tính\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  lock.waitLock(15000);\n  try {\n    var sh = sheet_();\n    if (sh.getLastRow() === 0) sh.appendRow(HEADER);\n    var d = JSON.parse(e.postData.contents);\n    var row = sh.getLastRow() + 1;\n    sh.getRange(row, 1, 1, 4).setNumberFormat(\"@\");   // giữ nguyên dạng chữ\n    sh.getRange(row, 6, 1, 2).setNumberFormat(\"@\");\n    sh.getRange(row, 1, 1, 7).setValues([[\n      safe_(d.name), safe_(d.stuClass), safe_(d.stuCode), safe_(d.examTitle),\n      Number(d.score), safe_(d.detail), safe_(d.time)\n    ]]);\n    return ContentService.createTextOutput(\"OK\");\n  } finally {\n    lock.releaseLock();\n  }\n}\n\n// Giáo viên bấm \"Tải điểm\" trên web -> trả danh sách điểm (cần đúng TEACHER_KEY)\nfunction doGet(e) {\n  var p = (e && e.parameter) || {};\n  if (p.action !== \"list\") return ContentService.createTextOutput(\"Webhook đang hoạt động.\");\n  if (TEACHER_KEY === \"DOI-MA-BI-MAT-O-DAY\") {\n    return json_({ ok: false, error: \"Thầy/cô chưa đổi TEACHER_KEY trong Apps Script.\" });\n  }\n  if (!p.key || p.key !== TEACHER_KEY) {\n    return json_({ ok: false, error: \"Sai mã giáo viên.\" });\n  }\n  var values = sheet_().getDataRange().getDisplayValues();\n  var rows = [];\n  for (var i = 0; i < values.length; i++) {\n    var r = values[i];\n    if (i === 0 && r[0] === HEADER[0]) continue;\n    if (!r[0] && !r[3]) continue;\n    rows.push({\n      name: r[0], stuClass: r[1], stuCode: r[2], examTitle: r[3],\n      score: parseFloat(String(r[4]).replace(\",\", \".\")) || 0,\n      detail: r[5], time: r[6]\n    });\n  }\n  return json_({ ok: true, rows: rows });\n}\n";
   navigator.clipboard?.writeText(code).then(() => {
-    showToast("Đã sao chép mã Google Apps Script! Dán vào Tiện ích mở rộng > Apps Script trong Google Sheets.");
+    showToast("Đã sao chép mã Google Apps Script! Nhớ ĐỔI TEACHER_KEY trước khi triển khai (xem hướng dẫn).");
   }).catch(() => {
-    showToast("Vui lòng dán mã Apps Script vào Google Sheets.");
+    showToast("Không sao chép được. Hãy mở file apps-script/Code.gs trong repo và sao chép thủ công.");
   });
 }
 
