@@ -61,6 +61,22 @@ Trình duyệt sẽ nhớ mã giáo viên trên máy của thầy/cô. Nếu mu�
 
 ---
 
+## Kiểm tra kết nối bằng một nút bấm (khuyên dùng)
+
+Trong tab **Giao bài tập** (chế độ giáo viên), khung "Xem điểm của TẤT CẢ học sinh" có nút vàng **🔌 Kiểm tra kết nối Google Sheets**. Nhập mã giáo viên rồi bấm nút; web tự kiểm tra từng bước và báo kết quả:
+
+| Dòng báo | Ý nghĩa |
+|---|---|
+| ✔ Đường dẫn đúng định dạng | `js/config.js` đã có đường dẫn dạng `.../exec` |
+| ✔ Apps Script đang chạy và truy cập được từ web | Quyền truy cập "Bất kỳ ai" đã đúng |
+| ✔ Mã giáo viên đúng. Đọc được N lượt nộp | Mã Apps Script là **bản mới** và mã giáo viên khớp |
+| ✔ **KẾT NỐI HOÀN CHỈNH** | Web gửi được 1 dòng thử vào Google Sheets và đọc lại được. Có thể xóa dòng "KIEM TRA KET NOI" trong bảng tính |
+| ✘ Mã Apps Script là BẢN CŨ | Cần thay mã bằng `apps-script/Code.gs` rồi Triển khai → Phiên bản mới |
+| ✘ Đường dẫn trả về trang đăng nhập | Quyền truy cập chưa là **Bất kỳ ai** |
+| ✘ Không kết nối được | Đường dẫn sai/chép thiếu, hoặc chưa triển khai |
+
+Nút này gửi **1 dòng thử** (có hỏi xác nhận trước khi gửi).
+
 ## Kiểm thử một lần cho chắc
 
 1. Mở link học sinh `https://<tên>.github.io/<repo>/?mode=student&exam=de-bai-11#giao-bai-tap`.

@@ -1760,7 +1760,7 @@ function lockExamAfterSubmit(enOnly) {
     fab.className = "fixed bottom-4 right-4 bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm md:text-base px-4 py-3 rounded-full shadow-2xl";
     fab.style.zIndex = "100000";
     fab.innerHTML = enOnly ? "&#128275; Exit fullscreen &amp; review my answers" : "&#128275; Thoát toàn màn hình &amp; Xem lại bài làm";
-    document.body.appendChild(fab);
+    (document.getElementById("panel-assignment") || document.body).appendChild(fab);
   }
   if (typeof window.releaseExamGuard === "function") window.releaseExamGuard();
   document.querySelectorAll("#exam-questions-area input, #stu-fullname, #stu-class, #stu-code").forEach(el => { el.disabled = true; });
@@ -1996,8 +1996,11 @@ async function loadCloudScores() {
   setCloudStatus("Đang tải điểm từ Google Sheets...", "text-sky-700");
   try {
     const res = await fetch(url + (url.indexOf("?") >= 0 ? "&" : "?") + "action=list&key=" + encodeURIComponent(key), { method: "GET" });
-    const data = await res.json();
-    if (!data || !data.ok) throw new Error((data && data.error) || "Không đọc được dữ liệu.");
+    const rawText = await res.text();
+    let data = null;
+    try { data = JSON.parse(rawText); } catch (_) { data = null; }
+    if (!data) throw new Error("Mã Apps Script đang là bản CŨ (chưa trả điểm về web). Hãy thay bằng apps-script/Code.gs và triển khai Phiên bản mới");
+    if (!data.ok) throw new Error(data.error || "Không đọc được dữ liệu.");
     cloudSubmissions = data.rows.map(r => ({
       name: String(r.name || ""),
       stuClass: String(r.stuClass || ""),
@@ -2013,6 +2016,57 @@ async function loadCloudScores() {
   } catch (err) {
     setCloudStatus("Không tải được: " + escHtmlSafe(String((err && err.message) || err).replace(/\.+$/, "")) + ". Kiểm tra: đường dẫn kết thúc bằng /exec, quyền truy cập là 'Bất kỳ ai', đã triển khai phiên bản mới, và mã giáo viên đúng.", "text-rose-700");
   }
+}
+
+async function testSheetsConnection() {
+  const url = getWebhookUrlNow();
+  const keyInp = document.getElementById("teacher-key-input");
+  const key = ((keyInp && keyInp.value) || localStorage.getItem("math_teacher_key_v1") || "").trim();
+  const lines = [];
+  const say = (ok, msg) => {
+    lines.push(`<div class="${ok === true ? "text-emerald-700" : ok === false ? "text-rose-700" : "text-amber-700"}">${ok === true ? "&#10004;" : ok === false ? "&#10008;" : "&#9888;"} ${msg}</div>`);
+    setCloudStatus(lines.join(""), "text-slate-700");
+  };
+  const fetchText = async (u, opts) => { const r = await fetch(u, opts); return r.text(); };
+  const tryJson = (t) => { try { return JSON.parse(t); } catch (_) { return null; } };
+  setCloudStatus("Đang kiểm tra kết nối...", "text-sky-700");
+  if (!url) { say(false, "Chưa có đường dẫn Google Sheets. Hãy dán vào file <b>js/config.js</b> (xem HUONG-DAN-XEM-DIEM.md)."); return; }
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)) {
+    say(false, "Đường dẫn chưa đúng dạng <code>https://script.google.com/macros/s/.../exec</code> (phải kết thúc bằng <b>/exec</b>).");
+    return;
+  }
+  say(true, "Đường dẫn đúng định dạng.");
+  let txt;
+  try { txt = await fetchText(url); } catch (err) {
+    say(false, "Không kết nối được tới Apps Script. Kiểm tra: đã <b>Triển khai</b> ứng dụng web, quyền truy cập là <b>Bất kỳ ai</b>, và đường dẫn chép đủ.");
+    return;
+  }
+  if (/hoạt động/i.test(txt)) say(true, "Apps Script đang chạy và truy cập được từ web.");
+  else { say(false, "Đường dẫn trả về trang khác (thường là trang đăng nhập Google). Hãy đặt quyền truy cập là <b>Bất kỳ ai</b> rồi triển khai lại."); return; }
+  if (!key) { say(null, "Nhập <b>Mã giáo viên</b> rồi bấm lại để kiểm tra việc gửi và đọc điểm đầy đủ."); return; }
+  const listUrl = url + "?action=list&key=" + encodeURIComponent(key);
+  let listTxt;
+  try { listTxt = await fetchText(listUrl); } catch (_) { say(false, "Không đọc được danh sách điểm."); return; }
+  let data = tryJson(listTxt);
+  if (!data) { say(false, "Mã Apps Script là <b>BẢN CŨ</b> (chưa có chức năng trả điểm về web). Hãy thay bằng nội dung file <b>apps-script/Code.gs</b> rồi <b>Triển khai → Phiên bản mới</b>."); return; }
+  if (!data.ok) { say(false, escHtmlSafe(String(data.error || "Không đọc được dữ liệu").replace(/\.+$/, "")) + "."); return; }
+  say(true, "Mã giáo viên đúng. Đọc được " + data.rows.length + " lượt nộp hiện có trong Google Sheets.");
+  if (!confirm("Hệ thống sẽ gửi thử 1 dòng 'KIEM TRA KET NOI' vào Google Sheets để kiểm tra (thầy/cô có thể xóa dòng này sau). Tiếp tục?")) return;
+  const testCode = "T" + String(Date.now()).slice(-6);
+  try {
+    await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ name: "KIEM TRA KET NOI", stuClass: "TEST", stuCode: testCode, examTitle: "Dòng kiểm tra - có thể xóa", score: "0.00", detail: "test", time: new Date().toLocaleString("vi-VN") }) });
+  } catch (_) { say(false, "Gửi dòng kiểm tra thất bại (lỗi mạng)."); return; }
+  say(null, "Đã gửi dòng kiểm tra, đang chờ Google Sheets cập nhật...");
+  await new Promise(r => setTimeout(r, 2500));
+  try {
+    const d2 = tryJson(await fetchText(listUrl));
+    if (d2 && d2.ok && d2.rows.some(r => r.stuCode === testCode)) {
+      say(true, "<b>KẾT NỐI HOÀN CHỈNH:</b> học sinh nộp bài → điểm vào Google Sheets → thầy/cô tải về web đều thành công. (Có thể xóa dòng 'KIEM TRA KET NOI' trong bảng tính.)");
+    } else {
+      say(false, "Đã gửi nhưng chưa thấy dòng kiểm tra trong Google Sheets. Hãy đợi vài giây rồi bấm lại; nếu vẫn không thấy, kiểm tra quyền <b>Bất kỳ ai</b> và đã triển khai <b>Phiên bản mới</b>.");
+    }
+  } catch (_) { say(false, "Không đọc lại được dữ liệu sau khi gửi thử."); }
 }
 
 function showLocalScores() {

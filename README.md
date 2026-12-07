@@ -27,4 +27,4 @@ HUONG-DAN-XEM-DIEM.md  hướng dẫn xem điểm và xuất Excel
    (cũng có sẵn mã QR trong tab "Giao bài tập").
 
 ## Nhận và xem điểm học sinh
-Xem hướng dẫn chi tiết trong **HUONG-DAN-XEM-DIEM.md** (nhận điểm vào Google Sheets, xem cả lớp ngay trong web, tải Excel).
+Xem hướng dẫn chi tiết trong **HUONG-DAN-XEM-DIEM.md** (nhận điểm vào Google Sheets, xem cả lớp ngay trong web, nút kiểm tra kết nối, tải Excel).

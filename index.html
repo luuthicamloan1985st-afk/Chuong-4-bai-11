@@ -704,6 +704,7 @@
                 <input id="teacher-key-input" type="password" autocomplete="off" placeholder="Mã giáo viên (TEACHER_KEY trong Apps Script)"
                   class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white w-72 max-w-full" />
                 <button type="button" onclick="loadCloudScores()" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold px-3.5 py-2 rounded-lg">&#9729; Tải điểm từ Google Sheets</button>
+                <button type="button" onclick="testSheetsConnection()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-lg">&#128268; Kiểm tra kết nối Google Sheets</button>
                 <button type="button" onclick="showLocalScores()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold px-3.5 py-2 rounded-lg">Xem điểm trên máy này</button>
               </div>
               <p id="cloud-status" class="text-xs md:text-sm font-bold text-slate-600">Bấm "Tải điểm" để xem tên và điểm của cả lớp. Cần dán đường dẫn Google Sheets vào js/config.js (xem hướng dẫn).</p>

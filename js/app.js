@@ -1,5 +1,5 @@
 // State (v7 storage key for full bilingual structure + bilingual quiz options + genuine .docx export)
-let appState = JSON.parse(localStorage.getItem("math_edu_portal_v36")) || DEFAULT_DATA;
+let appState = JSON.parse(localStorage.getItem("math_edu_portal_v37")) || DEFAULT_DATA;
 let currentGrade = 10;
 let currentLessonId = "bai-11";
 let uiLang = "vi";
@@ -20,7 +20,7 @@ function getLesson() {
 }
 
 function saveAllChanges() {
-  localStorage.setItem("math_edu_portal_v36", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v37", JSON.stringify(appState));
   if (!isEditMode) renderMath();
   showToast("Đã lưu toàn bộ nội dung giáo án (Việt & Anh) vào trình duyệt!");
 }
@@ -207,7 +207,7 @@ function toggleDigitalCompBox(show) {
 function updateLessonField(field, value) {
   const lesson = getLesson();
   lesson[field] = value;
-  localStorage.setItem("math_edu_portal_v36", JSON.stringify(appState));
+  localStorage.setItem("math_edu_portal_v37", JSON.stringify(appState));
 }
 
 function toggleEditMode() {
@@ -687,7 +687,7 @@ const CUSTOM_PPT_SLIDES = {
       "tag": "2. DOT PRODUCT · DEFINITION & REMARKS",
       "title": "Definition and remarks",
       "subtitle": "2. The dot product of two vectors",
-      "body": "<div class=\"space-y-4 text-lg md:text-2xl\">\n<div class=\"space-y-3 text-lg md:text-2xl\"><div class=\"bg-blue-50 border-l-4 border-blue-700 p-4 rounded-r-xl space-y-2\">\n    \n    <div class=\"text-center font-extrabold text-blue-950\">\n      $$\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |\\overrightarrow{v}| \\cdot \\cos(\\overrightarrow{u}, \\overrightarrow{v})$$\n    </div>\n    \n    <p class=\"\"><strong>Definition:</strong> The dot product of two vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$ is a scalar, denoted $\\overrightarrow{u} \\cdot \\overrightarrow{v}$, defined by the formula above.</p>\n  </div></div>\n<div class=\"space-y-3 text-lg md:text-2xl\"><div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2\">\n    \n    \n    <div class=\"space-y-1\">\n      <div class=\"font-extrabold not-italic text-sky-800\">Note:</div>\n      <p>• $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$.</p>\n      <p>• The scalar square of vector $\\overrightarrow{u}$ is $\\overrightarrow{u}^2 = \\overrightarrow{u} \\cdot \\overrightarrow{u} = |\\overrightarrow{u}|^2$, which equals the square of its magnitude.</p>\n    </div>\n  </div></div>\n</div>",
+      "body": "<div class=\"space-y-4 text-lg md:text-2xl\">\n<div class=\"space-y-3 text-lg md:text-2xl\"><div class=\"bg-blue-50 border-l-4 border-blue-700 p-4 rounded-r-xl space-y-2\">\n    \n    <div class=\"text-center font-extrabold text-blue-950\">\n      $$\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |\\overrightarrow{v}| \\cdot \\cos(\\overrightarrow{u}, \\overrightarrow{v})$$\n    </div>\n    \n    <p class=\"\"><strong>Definition:</strong> The dot product of two vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$ is a scalar, denoted $\\overrightarrow{u} \\cdot \\overrightarrow{v}$, defined by the formula above.</p>\n  </div></div>\n<div class=\"space-y-3 text-lg md:text-2xl\"><div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2\">\n    \n    \n    <div class=\"space-y-1\">\n      <div class=\"font-extrabold not-italic text-sky-800\">Note:</div>\n      <p>• $\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$.</p>\n      <p>• The scalar square of vector $\\overrightarrow{u}$ is $\\overrightarrow{u}^2 = \\overrightarrow{u} \\cdot \\overrightarrow{u} = |\\overrightarrow{u}|^2$, which equals the square of its magnitude.</p>\n      <p>&bull; For nonzero vectors, $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\dfrac{\\overrightarrow{u} \\cdot \\overrightarrow{v}}{|\\overrightarrow{u}| \\cdot |\\overrightarrow{v}|}$. So $\\overrightarrow{u} \\cdot \\overrightarrow{v} > 0$ gives an acute angle, $= 0$ a right angle, and $< 0$ an obtuse angle.</p>\n    </div>\n  </div></div>\n</div>",
       "speakEn": "Definition. The dot product of two vectors u and v is a number, written u dot v, equal to the length of u times the length of v times the cosine of the angle between them. Remarks. Two vectors are perpendicular if and only if their dot product is zero, and the scalar square of a vector equals the square of its length."
     },
     {
@@ -722,7 +722,7 @@ const CUSTOM_PPT_SLIDES = {
             "$7$"
           ],
           "answer": 1,
-          "exp": "$\\overrightarrow{u} \\cdot \\overrightarrow{v} = 3 \\cdot 4 \\cdot \\cos 60^\\circ = 6$."
+          "exp": "Use $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}||\\overrightarrow{v}|\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = 3 \\cdot 4 \\cdot \\cos 60^\\circ = 12 \\cdot \\tfrac{1}{2} = 6$."
         },
         {
           "q": "Which statement is TRUE for two nonzero vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$?",
@@ -735,7 +735,8 @@ const CUSTOM_PPT_SLIDES = {
           "answer": 3,
           "exp": "The dot product is a number, and it equals $0$ exactly when $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = 0$, i.e. the vectors are perpendicular."
         }
-      ]
+      ],
+      "solution": "<div class=\"space-y-3 text-lg md:text-2xl leading-relaxed\">\n<p><strong>Question 1 – B.</strong> By definition $\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}||\\overrightarrow{v}|\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = 3 \\cdot 4 \\cdot \\cos 60^\\circ = 12 \\cdot \\tfrac{1}{2} = 6$. &nbsp; <em>Why not the others?</em> A ($12$) forgets $\\cos 60^\\circ = \\tfrac{1}{2}$; C ($6\\sqrt{3}$) uses $\\sin 60^\\circ$ instead of $\\cos 60^\\circ$; D ($7$) adds the lengths instead of multiplying.</p><p><strong>Question 2 – D.</strong> Since $|\\overrightarrow{u}| > 0$ and $|\\overrightarrow{v}| > 0$: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = 0 \\Leftrightarrow \\cos(\\overrightarrow{u}, \\overrightarrow{v}) = 0 \\Leftrightarrow (\\overrightarrow{u}, \\overrightarrow{v}) = 90^\\circ \\Leftrightarrow \\overrightarrow{u} \\perp \\overrightarrow{v}$. &nbsp; <em>Why not the others?</em> A is false: the dot product is a <u>number</u>, not a vector. B is false: the definition uses $\\cos$, not $\\sin$. C is false: $|\\overrightarrow{u}||\\overrightarrow{v}|$ is only the value when $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = 1$, i.e. the vectors have the same direction.</p>\n</div>"
     },
     {
       "tag": "2. DOT PRODUCT · QUICK CHECK 2/2",
@@ -753,7 +754,7 @@ const CUSTOM_PPT_SLIDES = {
             "$0$"
           ],
           "answer": 2,
-          "exp": "$(\\overrightarrow{AB}, \\overrightarrow{BC}) = 120^\\circ$, so $\\overrightarrow{AB} \\cdot \\overrightarrow{BC} = 2 \\cdot 2 \\cdot \\cos 120^\\circ = -2$."
+          "exp": "Draw both vectors from $B$: $(\\overrightarrow{AB}, \\overrightarrow{BC}) = 180^\\circ - 60^\\circ = 120^\\circ$, so $\\overrightarrow{AB} \\cdot \\overrightarrow{BC} = 2 \\cdot 2 \\cdot \\cos 120^\\circ = -2$."
         },
         {
           "q": "In triangle $ABC$, $AB = 3$, $AC = 4$ and $BC = 5$. What is $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$?",
@@ -766,7 +767,9 @@ const CUSTOM_PPT_SLIDES = {
           "answer": 0,
           "exp": "By Practice 2, $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\dfrac{AB^2 + AC^2 - BC^2}{2} = \\dfrac{9 + 16 - 25}{2} = 0$ (a 3-4-5 right triangle)."
         }
-      ]
+      ],
+      "quizStart": 3,
+      "solution": "<div class=\"space-y-3 text-lg md:text-2xl leading-relaxed\">\n<p><strong>Question 3 – C.</strong> $\\overrightarrow{AB}$ and $\\overrightarrow{BC}$ do not start at the same point. Move them to start at $B$: $\\overrightarrow{AB}$ is opposite to $\\overrightarrow{BA}$ and $\\widehat{ABC} = 60^\\circ$, so $(\\overrightarrow{AB}, \\overrightarrow{BC}) = 180^\\circ - 60^\\circ = 120^\\circ$. Then $\\overrightarrow{AB} \\cdot \\overrightarrow{BC} = 2 \\cdot 2 \\cdot \\cos 120^\\circ = -2$. &nbsp; <em>Common mistake:</em> using $60^\\circ$ gives $2$ (answer B), but that is $\\overrightarrow{BA} \\cdot \\overrightarrow{BC}$.</p><p><strong>Question 4 – A.</strong> Since $AB^2 + AC^2 = 9 + 16 = 25 = BC^2$, the triangle is right-angled at $A$, so $\\overrightarrow{AB} \\perp \\overrightarrow{AC}$ and $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 0$. &nbsp; <em>Check with Practice 2:</em> $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\dfrac{AB^2 + AC^2 - BC^2}{2} = \\dfrac{9 + 16 - 25}{2} = 0$. &nbsp; <em>Why not the others?</em> C ($12$) is only $AB \\cdot AC$ (the product of lengths) with $\\cos$ forgotten; D ($5$) is just $BC$.</p>\n</div>"
     },
     {
       "tag": "3. COORDINATES & PROPERTIES · ACTIVITY 2",
@@ -788,7 +791,7 @@ const CUSTOM_PPT_SLIDES = {
       "tag": "3. COORDINATES & PROPERTIES · COORDINATE EXPRESSION",
       "title": "Coordinate expression",
       "subtitle": "3. Coordinate Expression and Properties of the Dot Product",
-      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-blue-50 border-l-4 border-blue-700 p-4 rounded-r-xl space-y-2\">\n    \n    <div class=\"text-center font-extrabold text-blue-950\">\n      $$\\overrightarrow{u} \\cdot \\overrightarrow{v} = xx' + yy'$$\n    </div>\n    \n    <p class=\"\">The dot product of two vectors $\\overrightarrow{u} = (x; y)$ and $\\overrightarrow{v} = (x'; y')$ is calculated by the formula above.</p>\n  </div>\n  <div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2\">\n    \n    \n    <div class=\"space-y-1\">\n      <div class=\"font-extrabold not-italic text-sky-800\">Note:</div>\n      <p>• Two vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$ are perpendicular if and only if $xx' + yy' = 0$.</p>\n      <p>• The scalar square of $\\overrightarrow{u}(x; y)$ is $\\overrightarrow{u}^2 = x^2 + y^2$.</p>\n    </div>\n  </div>\n</div>",
+      "body": "<div class=\"space-y-3 text-lg md:text-2xl\">\n  <div class=\"bg-blue-50 border-l-4 border-blue-700 p-4 rounded-r-xl space-y-2\">\n    \n    <div class=\"text-center font-extrabold text-blue-950\">\n      $$\\overrightarrow{u} \\cdot \\overrightarrow{v} = xx' + yy'$$\n    </div>\n    \n    <p class=\"\">The dot product of two vectors $\\overrightarrow{u} = (x; y)$ and $\\overrightarrow{v} = (x'; y')$ is calculated by the formula above.</p>\n  </div>\n  <div class=\"bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2\">\n    \n    \n    <div class=\"space-y-1\">\n      <div class=\"font-extrabold not-italic text-sky-800\">Note:</div>\n      <p>• Two vectors $\\overrightarrow{u}$ and $\\overrightarrow{v}$ are perpendicular if and only if $xx' + yy' = 0$.</p>\n      <p>• The scalar square of $\\overrightarrow{u}(x; y)$ is $\\overrightarrow{u}^2 = x^2 + y^2$, so the magnitude is $|\\overrightarrow{u}| = \\sqrt{x^2 + y^2}$.</p>\n      <p>&bull; <strong>Application – angle between two vectors.</strong> If $\\overrightarrow{u}, \\overrightarrow{v} \\ne \\overrightarrow{0}$, then $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\dfrac{\\overrightarrow{u} \\cdot \\overrightarrow{v}}{|\\overrightarrow{u}| \\cdot |\\overrightarrow{v}|} = \\dfrac{xx' + yy'}{\\sqrt{x^2 + y^2} \\cdot \\sqrt{x'^2 + y'^2}}$. Use $\\arccos$ (calculator) to find $(\\overrightarrow{u}, \\overrightarrow{v})$.</p>\n    </div>\n  </div>\n</div>",
       "speakEn": "Coordinate expression: The dot product of vectors u and v equals x times x prime plus y times y prime. Two vectors are perpendicular if and only if x times x prime plus y times y prime equals zero."
     },
     {
@@ -868,6 +871,14 @@ const CUSTOM_PPT_SLIDES = {
       "subtitle": "Lesson 11 – The dot product of two vectors",
       "body": "<div class=\"grid grid-cols-1 md:grid-cols-2 gap-3 text-base md:text-xl\">\n<div class=\"bg-blue-50 border-blue-700 border-l-4 p-3 rounded-r-xl space-y-1\"><div class=\"font-extrabold text-blue-950 text-base md:text-xl\">Angle between two vectors</div><p>$(\\overrightarrow{u}, \\overrightarrow{v}) = \\widehat{AOB}$, $0^\\circ \\le (\\overrightarrow{u}, \\overrightarrow{v}) \\le 180^\\circ$</p></div>\n<div class=\"bg-blue-50 border-blue-700 border-l-4 p-3 rounded-r-xl space-y-1\"><div class=\"font-extrabold text-blue-950 text-base md:text-xl\">Definition</div><p>$\\overrightarrow{u} \\cdot \\overrightarrow{v} = |\\overrightarrow{u}| \\cdot |\\overrightarrow{v}| \\cdot \\cos(\\overrightarrow{u}, \\overrightarrow{v})$</p><p>$\\overrightarrow{u}^2 = |\\overrightarrow{u}|^2$</p></div>\n<div class=\"bg-amber-50 border-amber-500 border-l-4 p-3 rounded-r-xl space-y-1\"><div class=\"font-extrabold text-blue-950 text-base md:text-xl\">Perpendicular and sign</div><p>$\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0$</p><p>$\\overrightarrow{u} \\cdot \\overrightarrow{v} > 0$: acute angle; $\\overrightarrow{u} \\cdot \\overrightarrow{v} < 0$: obtuse angle</p></div>\n<div class=\"bg-amber-50 border-amber-500 border-l-4 p-3 rounded-r-xl space-y-1\"><div class=\"font-extrabold text-blue-950 text-base md:text-xl\">Coordinates</div><p>$\\overrightarrow{u} = (x; y)$, $\\overrightarrow{v} = (x'; y')$: $\\overrightarrow{u} \\cdot \\overrightarrow{v} = xx' + yy'$</p><p>$|\\overrightarrow{u}| = \\sqrt{x^2 + y^2}$; $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\dfrac{xx' + yy'}{\\sqrt{x^2 + y^2} \\cdot \\sqrt{x'^2 + y'^2}}$</p></div>\n<div class=\"bg-blue-50 border-blue-700 border-l-4 p-3 rounded-r-xl space-y-1\"><div class=\"font-extrabold text-blue-950 text-base md:text-xl\">Properties</div><p>$\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\overrightarrow{v} \\cdot \\overrightarrow{u}$; $\\overrightarrow{u} \\cdot (\\overrightarrow{v} + \\overrightarrow{w}) = \\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{u} \\cdot \\overrightarrow{w}$</p><p>$(k\\overrightarrow{u}) \\cdot \\overrightarrow{v} = k(\\overrightarrow{u} \\cdot \\overrightarrow{v}) = \\overrightarrow{u} \\cdot (k\\overrightarrow{v})$</p></div>\n<div class=\"bg-blue-50 border-blue-700 border-l-4 p-3 rounded-r-xl space-y-1\"><div class=\"font-extrabold text-blue-950 text-base md:text-xl\">Identities</div><p>$(\\overrightarrow{u} \\pm \\overrightarrow{v})^2 = \\overrightarrow{u}^2 \\pm 2\\overrightarrow{u} \\cdot \\overrightarrow{v} + \\overrightarrow{v}^2$; $(\\overrightarrow{u} + \\overrightarrow{v}) \\cdot (\\overrightarrow{u} - \\overrightarrow{v}) = \\overrightarrow{u}^2 - \\overrightarrow{v}^2$</p><p>$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\dfrac{AB^2 + AC^2 - BC^2}{2}$</p></div>\n</div>\n<p class=\"mt-3 text-base md:text-xl text-sky-800\"><strong>Physics:</strong> the work done by a force is $A = \\overrightarrow{F} \\cdot \\overrightarrow{AB}$ (J).</p>",
       "speakEn": "Summary of formulas. The angle between two vectors is between 0 and 180 degrees. The dot product of u and v equals the product of their lengths and the cosine of the angle between them. Two vectors are perpendicular if and only if the dot product is zero. In coordinates, the dot product is x times x prime plus y times y prime. The dot product is commutative and distributive, and the work done by a force is the dot product of the force and the displacement."
+    },
+    {
+      "tag": "EXIT TICKET",
+      "title": "Exit ticket: What did I learn?",
+      "subtitle": "Self-assessment and reflection",
+      "body": "<div class=\"space-y-4 text-lg md:text-2xl\">\n<p><strong>1. Self-check.</strong> Rate yourself: &#128512; I can do it &nbsp; &#128578; I need a little help &nbsp; &#128533; I need more practice</p><div class=\"bg-sky-50 border-l-4 border-sky-600 p-3 rounded-r-xl space-y-1\"><p>&bull; I can find the angle between two vectors.</p><p>&bull; I can calculate $\\overrightarrow{u} \\cdot \\overrightarrow{v}$ from the lengths and the angle.</p><p>&bull; I can calculate $\\overrightarrow{u} \\cdot \\overrightarrow{v}$ from coordinates.</p><p>&bull; I can decide whether two vectors are perpendicular.</p><p>&bull; I can use the dot product to find an angle and the work done by a force.</p></div><p><strong>2. One-minute question.</strong> A force is perpendicular to the direction of motion. What is the work done by the force? Answer in <em>one English sentence</em> using the words “dot product”.</p><p><strong>3. Think – pair – share.</strong> Make up your own problem: choose two vectors with coordinates and ask your partner to find the angle between them. Swap roles and check each other’s answer.</p>\n</div>",
+      "solution": "<div class=\"space-y-3 text-lg md:text-2xl leading-relaxed\">\n<p><strong>Sample answer (question 2):</strong> The work is zero because the force and the displacement are perpendicular, so their dot product is $|\\overrightarrow{F}||\\overrightarrow{s}|\\cos 90^\\circ = 0$.</p><p><strong>Check for question 3:</strong> $\\cos(\\overrightarrow{u}, \\overrightarrow{v}) = \\dfrac{xx' + yy'}{\\sqrt{x^2 + y^2} \\cdot \\sqrt{x'^2 + y'^2}}$.</p>\n</div>",
+      "speakEn": "Exit ticket. Rate yourself on five skills. Then answer in one English sentence: a force is perpendicular to the direction of motion, what is the work done? Finally, make up your own problem and ask your partner to find the angle between your two vectors."
     }
   ]
 };
@@ -1005,7 +1016,7 @@ function renderSlideStageBase() {
     </div>
     ${s.solution ? `
       <div id="slide-solution-box" class="hidden slide-solution-card rounded-2xl p-6 md:p-7 text-lg md:text-2xl text-slate-900 leading-relaxed space-y-2.5">
-        <div class="text-xs uppercase tracking-wider font-extrabold text-emerald-800">&#128161; Lời giải chi tiết</div>
+        <div class="text-xs uppercase tracking-wider font-extrabold text-emerald-800">&#128161; ${/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(String(s.title) + String(s.tag)) ? "Lời giải chi tiết" : "Detailed solution"}</div>
         <div>${brightSol}</div>
       </div>
     ` : ""}
@@ -1037,14 +1048,21 @@ let slideQuizState = {};
 
 function buildSlideQuizHtml(s, si) {
   const opt = "flex items-center gap-3 text-left p-3 md:p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-blue-600 hover:bg-blue-50 text-lg md:text-2xl transition";
-  return `<div class="space-y-9 mt-3">` + s.quiz.map((q, qi) => `
-    <div class="space-y-4 pb-6 border-b border-slate-200 last:border-0">
-      <p class="font-extrabold text-blue-950 text-xl md:text-3xl"><span class="inline-block bg-blue-900 text-white rounded-full px-3 mr-2">${qi + 1}</span>${normalizeGameTex(q.q)}</p>
+  const nav = "mt-1 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-sm md:text-base font-bold px-4 py-2 rounded-lg";
+  const start = s.quizStart || 1, n = s.quiz.length;
+  const go = (qi) => `document.getElementById('sq-block-${si}-${qi}').scrollIntoView({behavior:'smooth',block:'start'})`;
+  return `<div class="space-y-6 mt-3">` + s.quiz.map((q, qi) => `
+    <div id="sq-block-${si}-${qi}" class="space-y-4 pb-6 border-b-2 border-slate-200" style="min-height:68vh;scroll-margin-top:8px">
+      <p class="font-extrabold text-blue-950 text-xl md:text-3xl"><span class="inline-block bg-blue-900 text-white rounded-full px-3 mr-2">${start + qi}</span>${normalizeGameTex(q.q)}</p>
       <div class="grid grid-cols-1 ${q.options.some(o => o.replace(/\$[^$]*\$/g, "mmmmmm").length > 24) ? "" : "md:grid-cols-2"} gap-3">
         ${q.options.map((o, oi) => `<button type="button" id="sq-${si}-${qi}-${oi}" onclick="answerSlideQuiz(${si},${qi},${oi})" class="${opt}"><span class="inline-flex w-9 h-9 shrink-0 rounded-full bg-blue-900 text-white font-bold items-center justify-center">${"ABCD"[oi]}</span><span>${normalizeGameTex(o)}</span></button>`).join("")}
       </div>
       <div id="sq-fb-${si}-${qi}" class="hidden"></div>
-    </div>`).join("") + `<p class="text-sm md:text-base text-sky-700 italic">Click an answer (or press A, B, C, D) to check it.</p></div>`;
+      <div class="flex flex-wrap gap-2">
+        ${qi > 0 ? `<button type="button" onclick="${go(qi - 1)}" class="${nav}">&#8593; Previous question</button>` : ""}
+        ${qi < n - 1 ? `<button type="button" onclick="${go(qi + 1)}" class="${nav}">Next question &#8595;</button>` : ""}
+      </div>
+    </div>`).join("") + `<p class="text-sm md:text-base text-sky-700 italic">Click an answer (or press A, B, C, D) to check it. Scroll down for the next question.</p></div>`;
 }
 
 function answerSlideQuiz(si, qi, oi) {
@@ -1106,7 +1124,12 @@ document.addEventListener("keydown", (e) => {
   const oi = "ABCD".indexOf(k) >= 0 ? "ABCD".indexOf(k) : "1234".indexOf(k);
   if (oi < 0) return;
   const qi = s.quiz.findIndex((_, i) => slideQuizState[`${currentSlideIdx}-${i}`] === undefined);
-  if (qi >= 0) { e.preventDefault(); answerSlideQuiz(currentSlideIdx, qi, oi); }
+  if (qi >= 0) {
+    e.preventDefault();
+    const blk = document.getElementById(`sq-block-${currentSlideIdx}-${qi}`);
+    if (blk) blk.scrollIntoView({ behavior: "smooth", block: "start" });
+    answerSlideQuiz(currentSlideIdx, qi, oi);
+  }
 });
 
 function prevSlide() {
@@ -3020,7 +3043,7 @@ function exportSlidesHTML() {
 
 (function () {
   const b = document.createElement("div");
-  b.textContent = "Phiên bản 10 · 04/12/2026";
+  b.textContent = "Phiên bản 11 · 04/12/2026";
   b.style.cssText = "position:fixed;left:8px;bottom:4px;font-size:10px;opacity:.55;z-index:5;pointer-events:none";
   document.body.appendChild(b);
 })();

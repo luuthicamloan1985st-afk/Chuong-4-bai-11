@@ -242,6 +242,13 @@ const DEFAULT_DATA = {
               "gvEn": "<strong>Step 1: Assigning the task:</strong> Ask students to work in pairs to complete Exercises 4.25 and 4.26 (Textbook p. 70).<br/><strong>Steps 2, 3 &amp; 4: Monitoring, Reporting &amp; Conclusion:</strong> Monitor, support pairs, evaluate presentations, and highlight common mistakes to avoid.",
               "hs": "HS thảo luận trao đổi nhóm 2, thực hiện bài tập 4.25, 4.26; trả lời nhanh và giải thích, chú ý lắng nghe sửa lỗi sai.",
               "hsEn": "Students discuss in pairs, solve Exercises 4.25 and 4.26, explain their reasoning, and correct mistakes."
+            },
+            {
+              "time": "5'",
+              "gv": "<strong>Phiếu ra cửa (Exit ticket) – tự đánh giá và phản ánh:</strong><br/>- HS tự đánh giá 5 kĩ năng bằng 3 mức (😀/🙂/😕); trả lời trong 1 phút bằng 1 câu tiếng Anh: \"Lực vuông góc với hướng chuyển động thì công bằng bao nhiêu? Vì sao?\" (dùng cụm \"dot product\").<br/>- <strong>Think – pair – share:</strong> mỗi HS tự đặt một bài toán tìm góc giữa hai vectơ bằng tọa độ, đổi cho bạn giải và kiểm tra chéo.<br/>- GV thu phiếu để điều chỉnh tiết sau (đánh giá quá trình, phát triển năng lực giao tiếp toán học và sử dụng ngôn ngữ).",
+              "gvEn": "<strong>Exit ticket – self-assessment and reflection:</strong><br/>- Students rate five skills (😀/🙂/😕) and answer in one English sentence: \"A force is perpendicular to the motion: what is the work done, and why?\" (using \"dot product\").<br/>- <strong>Think – pair – share:</strong> each student writes a problem on the angle between two vectors in coordinates; partners swap, solve and cross-check.<br/>- The teacher collects the tickets to adjust the next lesson (formative assessment; mathematical communication and language use).",
+              "hs": "HS tự đánh giá, viết 1 câu tiếng Anh, tự đặt bài toán và kiểm tra chéo.",
+              "hsEn": "Students self-assess, write one English sentence, create a problem and cross-check."
             }
           ]
         }
