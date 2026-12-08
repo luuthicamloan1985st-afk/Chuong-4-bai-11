@@ -1918,13 +1918,24 @@ function submitAndGradeExam(isAutoSubmit = false, autoReason = "") {
   if (qAreaEl) qAreaEl.classList.remove("exam-blur-active");
   if (examTimerInterval) clearInterval(examTimerInterval);
   const autoTag = isAutoSubmit ? ` [Tự động nộp: ${autoReason || "Chống gian lận/Hết giờ"}]` : "";
+  const durationSec = Math.max(0, Math.round(EXAM_DURATION_SECONDS - examRemainingSeconds));
   const subRecord = {
     name: fullName,
     stuClass,
     stuCode,
     examTitle: `${exam.titleVi} [${activeVariantCode}]${autoTag}`,
+    variant: activeVariantCode,
     score: totalScore,
-    detail: `TN ${mcCorrect}/12 · Đ/S ${tfSubCorrect}/${tfSubTotal} · TLN ${shortCorrect}/4 · Thoát màn: ${screenViolationCount}/${MAX_SCREEN_VIOLATIONS}`,
+    total: Number(totalScore),
+    ptMC: Number(ptMC.toFixed(2)),
+    ptTF: Number(ptTF.toFixed(2)),
+    ptSA: Number(ptShort.toFixed(2)),
+    mcCorrect,
+    tfCorrect: tfSubCorrect,
+    saCorrect: shortCorrect,
+    violations: screenViolationCount,
+    durationSec,
+    detail: `Tổng ${totalScore}/10 · TN ${mcCorrect}/12 (${ptMC.toFixed(2)}đ) · Đ/S ${tfSubCorrect}/${tfSubTotal} (${ptTF.toFixed(2)}đ) · TLN ${shortCorrect}/4 (${ptShort.toFixed(2)}đ) · Thoát màn: ${screenViolationCount}/${MAX_SCREEN_VIOLATIONS}`,
     time: new Date().toLocaleString("vi-VN")
   };
   examState.submissions.unshift(subRecord);
@@ -2008,7 +2019,10 @@ async function loadCloudScores() {
       examTitle: String(r.examTitle || ""),
       score: Number(r.score || 0).toFixed(2),
       detail: String(r.detail || ""),
-      time: String(r.time || "")
+      time: String(r.time || ""),
+      ptMC: r.ptMC, ptTF: r.ptTF, ptSA: r.ptSA,
+      mcCorrect: r.mcCorrect, tfCorrect: r.tfCorrect, saCorrect: r.saCorrect,
+      violations: r.violations, durationMin: r.durationMin
     })).reverse();
     cloudLoadedAt = new Date().toLocaleTimeString("vi-VN");
     renderSubmissionsTable();
@@ -2122,7 +2136,7 @@ function zipStore(files) {
 function buildXlsxBlob(rows) {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
   const colName = n => { let s = ""; n++; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
-  const widths = [6, 28, 10, 12, 40, 16, 32, 22];
+  const widths = [6, 26, 9, 10, 34, 16, 14, 14, 14, 11, 12, 11, 13, 13, 20];
   const sheetRows = rows.map((r, ri) => '<row r="' + (ri + 1) + '">' + r.map((v, ci) => {
     const ref = colName(ci) + (ri + 1);
     if (typeof v === "number" && isFinite(v)) return '<c r="' + ref + '"><v>' + v + '</v></c>';
@@ -2140,14 +2154,21 @@ function buildXlsxBlob(rows) {
   return new Blob([zipStore(files)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
 }
 
+const SUBMISSION_HEADER = ["STT", "Họ và tên", "Lớp", "Mã HS", "Mã đề / Đề", "TỔNG ĐIỂM (/10)", "Điểm trắc nghiệm (/3)", "Điểm Đúng/Sai (/2)", "Điểm trả lời ngắn (/5)", "Đúng TN (/12)", "Đúng Đ/S (/8 ý)", "Đúng TLN (/4)", "Thoát màn hình (lần)", "Thời gian làm (phút)", "Nộp lúc"];
+
+function submissionRowValues(s, i) {
+  const n = (x) => (x === undefined || x === null || x === "" || !isFinite(Number(x))) ? "" : Number(x);
+  const dur = s.durationMin !== undefined ? n(s.durationMin) : (s.durationSec !== undefined ? Math.round(Number(s.durationSec) / 6) / 10 : "");
+  return [i + 1, csvSafe(s.name), csvSafe(s.stuClass), csvSafe(s.stuCode), csvSafe(s.examTitle), n(s.score), n(s.ptMC), n(s.ptTF), n(s.ptSA), n(s.mcCorrect), n(s.tfCorrect), n(s.saCorrect), n(s.violations), dur, csvSafe(s.time)];
+}
+
 function exportSubmissionsXLSX() {
   const list = getSubmissionSource();
   if (!list.length) {
     showToast("Chưa có dữ liệu điểm nào để xuất!");
     return;
   }
-  const rows = [["STT", "Họ và tên", "Lớp", "Mã HS", "Đề bài", "Điểm (thang 10)", "Chi tiết", "Thời gian nộp"]]
-    .concat(list.map((s, i) => [i + 1, csvSafe(s.name), csvSafe(s.stuClass), csvSafe(s.stuCode), csvSafe(s.examTitle), Number(s.score), csvSafe(s.detail), csvSafe(s.time)]));
+  const rows = [SUBMISSION_HEADER].concat(list.map((s, i) => submissionRowValues(s, i)));
   downloadBlob("bang-diem-" + new Date().toISOString().slice(0, 10) + ".xlsx", buildXlsxBlob(rows));
   showToast("Đã tải bảng điểm Excel (.xlsx)!");
 }
@@ -2363,19 +2384,9 @@ function exportSubmissionsCSV() {
     showToast("Chưa có dữ liệu điểm nào để xuất!");
     return;
   }
-  const header = ["STT", "Ho va ten", "Lop", "Ma HS", "De bai", "Diem (thang 10)", "Chi tiet", "Thoi gian nop"];
-  const rows = getSubmissionSource().map((s, i) => [
-    i + 1,
-    `"${csvSafe(s.name).replace(/"/g, '""')}"`,
-    `"${csvSafe(s.stuClass).replace(/"/g, '""')}"`,
-    `"${csvSafe(s.stuCode).replace(/"/g, '""')}"`,
-    `"${csvSafe(s.examTitle).replace(/"/g, '""')}"`,
-    s.score,
-    `"${csvSafe(s.detail).replace(/"/g, '""')}"`,
-    `"${csvSafe(s.time).replace(/"/g, '""')}"`
-  ].join(","));
-
-  const csvContent = "\ufeff" + [header.join(","), ...rows].join("\n");
+  const q = (v) => typeof v === "number" ? String(v) : `"${String(v).replace(/"/g, '""')}"`;
+  const rows = getSubmissionSource().map((s, i) => submissionRowValues(s, i).map(q).join(","));
+  const csvContent = "\ufeff" + [SUBMISSION_HEADER.map(q).join(","), ...rows].join("\n");
   const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
   downloadBlob("bang-diem-giao-bai-tap.csv", blob);
 }
@@ -2457,9 +2468,9 @@ function saveGSheetsWebhook(url) {
 }
 
 function copyAppsScriptForSheets() {
-  const code = "// ===== NHẬN ĐIỂM & XEM ĐIỂM HỌC SINH – Toán 10, Bài 11 =====\n// BƯỚC 1: ĐỔI mã bí mật dưới đây thành mã riêng của thầy/cô (chỉ thầy/cô biết).\n//         Mã này dùng để XEM bảng điểm trên web. Học sinh không cần biết mã.\nvar TEACHER_KEY = \"DOI-MA-BI-MAT-O-DAY\";\n\nvar HEADER = [\"Họ và tên\", \"Lớp\", \"Mã HS\", \"Đề\", \"Điểm\", \"Chi tiết\", \"Thời gian nộp\"];\n\nfunction sheet_() {\n  return SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];\n}\n\n// Chặn công thức độc hại (ô bắt đầu bằng = + - @)\nfunction safe_(v) {\n  var s = String(v === undefined || v === null ? \"\" : v);\n  return /^[=+\\-@]/.test(s) ? \"'\" + s : s;\n}\n\nfunction json_(obj) {\n  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);\n}\n\n// Học sinh nộp bài -> ghi 1 dòng vào bảng tính\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  lock.waitLock(15000);\n  try {\n    var sh = sheet_();\n    if (sh.getLastRow() === 0) sh.appendRow(HEADER);\n    var d = JSON.parse(e.postData.contents);\n    var row = sh.getLastRow() + 1;\n    sh.getRange(row, 1, 1, 4).setNumberFormat(\"@\");   // giữ nguyên dạng chữ\n    sh.getRange(row, 6, 1, 2).setNumberFormat(\"@\");\n    sh.getRange(row, 1, 1, 7).setValues([[\n      safe_(d.name), safe_(d.stuClass), safe_(d.stuCode), safe_(d.examTitle),\n      Number(d.score), safe_(d.detail), safe_(d.time)\n    ]]);\n    return ContentService.createTextOutput(\"OK\");\n  } finally {\n    lock.releaseLock();\n  }\n}\n\n// Giáo viên bấm \"Tải điểm\" trên web -> trả danh sách điểm (cần đúng TEACHER_KEY)\nfunction doGet(e) {\n  var p = (e && e.parameter) || {};\n  if (p.action !== \"list\") return ContentService.createTextOutput(\"Webhook đang hoạt động.\");\n  if (TEACHER_KEY === \"DOI-MA-BI-MAT-O-DAY\") {\n    return json_({ ok: false, error: \"Thầy/cô chưa đổi TEACHER_KEY trong Apps Script.\" });\n  }\n  if (!p.key || p.key !== TEACHER_KEY) {\n    return json_({ ok: false, error: \"Sai mã giáo viên.\" });\n  }\n  var values = sheet_().getDataRange().getDisplayValues();\n  var rows = [];\n  for (var i = 0; i < values.length; i++) {\n    var r = values[i];\n    if (i === 0 && r[0] === HEADER[0]) continue;\n    if (!r[0] && !r[3]) continue;\n    rows.push({\n      name: r[0], stuClass: r[1], stuCode: r[2], examTitle: r[3],\n      score: parseFloat(String(r[4]).replace(\",\", \".\")) || 0,\n      detail: r[5], time: r[6]\n    });\n  }\n  return json_({ ok: true, rows: rows });\n}\n";
+  const code = "// ===== NHẬN & XEM ĐIỂM HỌC SINH – Toán 10, Bài 11 (phiên bản 2: có TỔNG ĐIỂM + điểm thành phần) =====\n// BƯỚC 1: ĐỔI mã bí mật dưới đây thành mã riêng của thầy/cô (chỉ thầy/cô biết).\n//         Mã này dùng để XEM bảng điểm trên web. Học sinh không cần biết mã.\nvar TEACHER_KEY = \"DOI-MA-BI-MAT-O-DAY\";\n\n// Điểm được ghi vào trang tính riêng tên \"Bang diem\" (tự tạo). Dữ liệu cũ ở các trang khác không bị ảnh hưởng.\nvar SHEET_NAME = \"Bang diem\";\nvar HEADER = [\n  \"Họ và tên\", \"Lớp\", \"Mã HS\", \"Mã đề / Đề\",\n  \"TỔNG ĐIỂM (/10)\", \"Điểm trắc nghiệm (/3)\", \"Điểm Đúng/Sai (/2)\", \"Điểm trả lời ngắn (/5)\",\n  \"Đúng TN (/12)\", \"Đúng Đ/S (/8 ý)\", \"Đúng TLN (/4)\",\n  \"Thoát màn hình (lần)\", \"Thời gian làm (phút)\", \"Nộp lúc\"\n];\n\nfunction sheet_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName(SHEET_NAME);\n  if (!sh) sh = ss.insertSheet(SHEET_NAME);\n  if (sh.getLastRow() === 0) {\n    sh.getRange(1, 1, 1, HEADER.length).setValues([HEADER]).setFontWeight(\"bold\").setBackground(\"#dbeafe\").setWrap(true);\n    sh.getRange(1, 5).setBackground(\"#fde68a\");\n    sh.setFrozenRows(1);\n  }\n  return sh;\n}\n\n// Chặn công thức độc hại (ô bắt đầu bằng = + - @)\nfunction safe_(v) {\n  var s = String(v === undefined || v === null ? \"\" : v);\n  return /^[=+\\-@]/.test(s) ? \"'\" + s : s;\n}\n\nfunction num_(v) {\n  var n = parseFloat(String(v === undefined || v === null ? \"\" : v).replace(\",\", \".\"));\n  return isFinite(n) ? n : 0;\n}\n\nfunction json_(obj) {\n  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);\n}\n\n// Học sinh nộp bài -> ghi 1 dòng vào bảng tính\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  lock.waitLock(15000);\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var sh = sheet_();\n    var row = sh.getLastRow() + 1;\n    var total = d.total !== undefined ? num_(d.total) : num_(d.score);   // tương thích bản web cũ (chỉ có \"score\")\n    var minutes = Math.round(num_(d.durationSec) / 6) / 10;\n    sh.getRange(row, 1, 1, 4).setNumberFormat(\"@\");\n    sh.getRange(row, 14).setNumberFormat(\"@\");\n    sh.getRange(row, 1, 1, HEADER.length).setValues([[\n      safe_(d.name), safe_(d.stuClass), safe_(d.stuCode), safe_(d.examTitle),\n      total, num_(d.ptMC), num_(d.ptTF), num_(d.ptSA),\n      num_(d.mcCorrect), num_(d.tfCorrect), num_(d.saCorrect),\n      num_(d.violations), minutes, safe_(d.time)\n    ]]);\n    sh.getRange(row, 5).setNumberFormat(\"0.00\").setFontWeight(\"bold\");\n    sh.getRange(row, 6, 1, 3).setNumberFormat(\"0.00\");\n    return ContentService.createTextOutput(\"OK\");\n  } finally {\n    lock.releaseLock();\n  }\n}\n\n// Giáo viên bấm \"Tải điểm\" trên web -> trả danh sách điểm (cần đúng TEACHER_KEY)\nfunction doGet(e) {\n  var p = (e && e.parameter) || {};\n  if (p.action !== \"list\") return ContentService.createTextOutput(\"Webhook đang hoạt động.\");\n  if (TEACHER_KEY === \"DOI-MA-BI-MAT-O-DAY\") {\n    return json_({ ok: false, error: \"Thầy/cô chưa đổi TEACHER_KEY trong Apps Script.\" });\n  }\n  if (!p.key || p.key !== TEACHER_KEY) {\n    return json_({ ok: false, error: \"Sai mã giáo viên.\" });\n  }\n  var values = sheet_().getDataRange().getDisplayValues();\n  var rows = [];\n  for (var i = 1; i < values.length; i++) {          // dòng 1 là tiêu đề\n    var r = values[i];\n    if (!r[0] && !r[3]) continue;\n    var o = {\n      name: r[0], stuClass: r[1], stuCode: r[2], examTitle: r[3],\n      score: num_(r[4]), ptMC: num_(r[5]), ptTF: num_(r[6]), ptSA: num_(r[7]),\n      mcCorrect: num_(r[8]), tfCorrect: num_(r[9]), saCorrect: num_(r[10]),\n      violations: num_(r[11]), durationMin: num_(r[12]), time: r[13]\n    };\n    o.detail = \"Tổng \" + o.score.toFixed(2) + \"/10 · TN \" + o.mcCorrect + \"/12 (\" + o.ptMC.toFixed(2) + \"đ) · Đ/S \" +\n      o.tfCorrect + \"/8 (\" + o.ptTF.toFixed(2) + \"đ) · TLN \" + o.saCorrect + \"/4 (\" + o.ptSA.toFixed(2) + \"đ) · Thoát màn: \" +\n      o.violations + \" · \" + o.durationMin + \" phút\";\n    rows.push(o);\n  }\n  return json_({ ok: true, rows: rows });\n}\n";
   navigator.clipboard?.writeText(code).then(() => {
-    showToast("Đã sao chép mã Google Apps Script! Nhớ ĐỔI TEACHER_KEY trước khi triển khai (xem hướng dẫn).");
+    showToast("Đã sao chép mã Google Apps Script (bản 2)! Nhớ ĐỔI TEACHER_KEY trước khi triển khai (xem hướng dẫn).");
   }).catch(() => {
     showToast("Không sao chép được. Hãy mở file apps-script/Code.gs trong repo và sao chép thủ công.");
   });
